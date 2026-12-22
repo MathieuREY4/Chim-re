@@ -243,26 +243,114 @@
       sender: "DSI – Sécurité informatique",
       subject: "Incident de sécurité sur votre poste GPD-4471",
       body: "Chef Sélina,<br><br>Sentinelle a bloqué une connexion non autorisée sur votre poste (hôte 10.66.6.13). L’origine n’est pas identifiée.<br><br>En cas de nouvelle intrusion, Sentinelle vous demandera le <strong>code d’urgence</strong> de votre unité : <strong>SEN-0912</strong>.<br><br>Ne redémarrez pas le poste. Un technicien passera.<br><br>— DSI, poste 2200",
+      replies: [
+        {
+          "label": "« Qui est 10.66.6.13 ? »",
+          "text": "Reçu. Qui se cache derrière l’adresse 10.66.6.13 ?",
+          "follow": {
+            "delay": 45,
+            "sender": "DSI – Sécurité informatique",
+            "subject": "RE: Incident de sécurité sur votre poste GPD-4471",
+            "body": "Personne, chef. Cette adresse n’est attribuée à aucun équipement du commissariat.<br><br>Et pourtant, elle répond quand on l’interroge. Notre technicien a préféré ne pas insister."
+          }
+        },
+        {
+          "label": "« Merci, c’est noté. »",
+          "text": "Merci, c’est noté. Je ne redémarre pas le poste."
+        }
+      ],
     },
     earl: {
       sender: "Earl",
       subject: "Dossier PVDS",
       body: "Aaron,<br><br>La préfecture m’appelle à 3 h du matin pour me demander pourquoi tu viens d’ouvrir un dossier PVDS de niveau 4.<br><br>Je te couvre jusqu’à demain midi. Après, je ne pourrai plus rien pour toi. Qui que soit la personne qui te guide, méfie-toi d’elle.",
+      replies: [
+        {
+          "label": "« Je sais ce que je fais. »",
+          "text": "Je sais ce que je fais, Earl.",
+          "follow": {
+            "delay": 45,
+            "sender": "Earl",
+            "subject": "RE: Dossier PVDS",
+            "body": "Non. Mais tu le fais bien, c’est tout le problème.<br><br>Midi, Aaron. Pas une minute de plus."
+          }
+        },
+        {
+          "label": "« Qui t’a appelé à la préfecture ? »",
+          "text": "Qui t’a appelé exactement, à la préfecture ?",
+          "follow": {
+            "delay": 45,
+            "sender": "Earl",
+            "subject": "RE: Dossier PVDS",
+            "body": "Une ligne directe que je ne connaissais pas. Une voix calme, très polie.<br><br>Elle connaissait le prénom de ta fille, Aaron. Je ne le lui avais pas donné."
+          }
+        }
+      ],
     },
     labo: {
       sender: "Police scientifique – Commissariat de Golza",
       subject: "Scellé SJ-2056-0473 · analyse complémentaire",
       body: "Chef,<br><br>Le jerrican de la chapelle contenait du gasoil, pas de l’essence : le feu devait couver, pas exploser. Quelqu’un voulait du temps.<br><br>Une empreinte partielle sur la poignée. Pas assez de points pour le fichier, mais assez pour une comparaison si vous nous ramenez quelqu’un.",
+      replies: [
+        {
+          "label": "« Comparez avec le personnel de l’orphelinat. »",
+          "text": "Comparez l’empreinte avec tout le personnel de Saint-Joseph.",
+          "follow": {
+            "delay": 45,
+            "sender": "Police scientifique – Commissariat de Golza",
+            "subject": "RE: Scellé SJ-2056-0473 · analyse complémentaire",
+            "body": "Impossible, chef : Saint-Joseph n’a déclaré aucun employé depuis 2021. Pas un contrat, pas une fiche de paie.<br><br>Officiellement, personne ne s’occupait de ces enfants.<br><br>L. M."
+          }
+        },
+        {
+          "label": "« Merci, Léa. »",
+          "text": "Merci, Léa. Gardez l’empreinte au chaud."
+        }
+      ],
     },
     self: {
       sender: "Aaron Sélina",
       subject: "(aucun objet)",
       body: "Vous fermez les yeux quand vous dormez, Aaron ?<br><br>Moi, non.",
+      replies: [
+        {
+          "label": "« Qui es-tu ? »",
+          "text": "Qui es-tu ?",
+          "follow": {
+            "delay": 30,
+            "sender": "Aaron Sélina",
+            "subject": "RE: (aucun objet)",
+            "body": "Vous."
+          }
+        },
+        {
+          "label": "« Arrête ça. »",
+          "text": "Arrête ça.",
+          "follow": {
+            "delay": 30,
+            "sender": "Aaron Sélina",
+            "subject": "RE: (aucun objet)",
+            "body": "Non.<br><br>Regardez derrière vous."
+          }
+        }
+      ],
     },
     earl2: {
       sender: "Earl",
       subject: "Où es-tu ?",
       body: "Aaron, ton badge a été désactivé il y a dix minutes. Ce n’est pas moi.<br><br>Ne réponds pas à ce mail depuis ton poste.",
+      replies: [
+        {
+          "label": "Répondre quand même",
+          "text": "Earl, je suis toujours au bureau. Qu’est-ce qui se passe ?",
+          "follow": {
+            "delay": 25,
+            "sender": "Mailer-Daemon",
+            "subject": "RE: Où es-tu ?",
+            "body": "Échec de la remise du message.<br><br>Destinataire inconnu : <strong>earl@police-golza.gpd</strong><br>Ce compte a été désactivé il y a onze minutes, par une autorité que ce serveur ne reconnaît pas."
+          }
+        }
+      ],
     },
   };
 

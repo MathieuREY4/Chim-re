@@ -1334,6 +1334,69 @@ button:active {
 .reply-button {
   margin-top: 1.2rem;
 }
+.mail-body-reply {
+  margin-top: 1.4rem;
+  padding: 0.8rem 1rem;
+  border-left: 3px solid var(--os-accent);
+  border-radius: 0 8px 8px 0;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+.mail-reply__k,
+.mail-choices__k {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--os-text-3);
+}
+.mail-choices {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  animation: to-in 0.25s var(--ease);
+}
+.mail-choices[hidden] {
+  display: none;
+}
+.mail-choice {
+  display: grid;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--os-line-2);
+  border-radius: 10px;
+  background: var(--os-2);
+  color: var(--os-text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s, transform 0.1s;
+}
+.mail-choice strong {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.mail-choice span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--os-text-3);
+}
+.mail-choice:hover,
+.mail-choice:focus-visible {
+  border-color: var(--os-accent);
+  background: rgba(225, 29, 42, 0.08);
+}
+.mail-choice:active {
+  transform: scale(0.99);
+}
 .mail-back {
   display: none;
   align-items: center;
@@ -2263,6 +2326,95 @@ button:active {
   min-height: 34px;
   padding: 0.3rem 0.8rem;
   font-size: 0.78rem;
+}
+/* Invite : un chemin long est tronqué par la gauche (on garde le dossier courant) */
+.terminal-input-line .term-prompt {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 45%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  direction: rtl;
+  text-align: left;
+}
+.term-prompt bdi {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+#terminal-input {
+  min-width: 6rem;
+}
+/* Barre de raccourcis : seulement sur écran tactile ou étroit */
+.term-keys {
+  display: none;
+}
+@media (max-width: 759px), (pointer: coarse) {
+  .term-keys {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.6rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    border-top: 1px solid var(--os-line);
+    background: #05080b;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .term-keys::-webkit-scrollbar {
+    display: none;
+  }
+  .term-key {
+    flex: none;
+    min-height: 34px;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid rgba(160, 180, 205, 0.18);
+    border-radius: 8px;
+    background: #0d131a;
+    color: #c3d1e0;
+    font-family: var(--f-mono);
+    font-size: 0.78rem;
+    white-space: nowrap;
+    touch-action: manipulation;
+  }
+  .term-key:active {
+    background: #16202b;
+  }
+  .term-key--k {
+    border-color: rgba(34, 197, 94, 0.35);
+    color: #4ade80;
+    font-weight: 700;
+  }
+  .term-key--dir {
+    color: #4da6ff;
+  }
+  .term-key--dir::before {
+    content: "▸ ";
+  }
+  .term-keys__sep {
+    flex: none;
+    width: 1px;
+    height: 22px;
+    background: var(--os-line);
+  }
+}
+/* Téléphone : l'invite sur sa propre ligne, la saisie garde toute la largeur */
+@media (max-width: 759px) {
+  .terminal-input-line {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+  .terminal-input-line .term-prompt {
+    flex: 1 0 100%;
+    max-width: 100%;
+    font-size: 0.72rem;
+    opacity: 0.85;
+  }
+  #terminal-input {
+    font-size: 16px; /* évite le zoom automatique d'iOS */
+  }
 }
 
 /* =====================================================================
@@ -4680,11 +4832,16 @@ body.is-offline .icon[data-net] .notification {
   flex: 1;
   min-height: 0;
   display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
+  flex-direction: column;
+  justify-content: flex-start;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
+/* Mobile : la fiche d'abord, l'historique dessous (sans column-reverse,
+   qui faisait déborder la fiche vers le haut, hors de portée du défilement) */
 .db-side {
+  order: 2;
   flex: none;
   padding: 0.75rem 1rem 1rem;
   border-top: 1px solid var(--os-line);

@@ -486,9 +486,18 @@ function getCurrentDir() {
   return dir;
 }
 
+const promptText = () => (currentPath.length ? `C:\\${currentPath.join("\\")}\\>` : "C:\\>");
+
 function updatePrompt() {
   const promptSpan = document.querySelector(".terminal-input-line span");
-  promptSpan.textContent = `C:\\${currentPath.join("\\")}\\>`;
+  const full = promptText();
+  promptSpan.classList.add("term-prompt");
+  promptSpan.title = full;
+  promptSpan.innerHTML = "";
+  const b = document.createElement("bdi");
+  b.textContent = full;
+  promptSpan.appendChild(b);
+  if (typeof renderTermKeys === "function") renderTermKeys();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -502,47 +511,26 @@ terminalInput.addEventListener("keydown", (event) => {
 
   if (event.key === "Tab") {
     event.preventDefault(); // Empêche le comportement par défaut de la tabulation
+    completeInput();
+    return;
+  }
 
-    if (!currentDir) {
-      return;
-    }
-
-    const partialInput = args.join(" ");
-    const potentialMatches = Object.keys(currentDir).filter((name) =>
-      name.toLowerCase().startsWith(partialInput.toLowerCase())
-    );
-
-    if (potentialMatches.length === 1) {
-      // Complète l'entrée avec le nom complet
-      const fullCommand =
-        cmd + (cmd.length > 0 ? " " : "") + potentialMatches[0];
-      terminalInput.value = fullCommand;
-    } else if (potentialMatches.length > 1) {
-      // Affiche toutes les options
-      terminalOutput.innerHTML += `<p>C:\\${currentPath.join(
-        "\\"
-      )}\\> ${commandLine}</p>`;
-      terminalOutput.innerHTML += "<p>> Options disponibles :</p>";
-      let listHtml = "";
-      for (const name of potentialMatches) {
-        const item = currentDir[name];
-        if (item.type === "dir") {
-          listHtml += `<p style="color: #4da6ff;">> DIR : ${name}</p>`;
-        } else {
-          listHtml += `<p>> FILE: ${name}</p>`;
-        }
-      }
-      terminalOutput.innerHTML += listHtml;
-      terminalOutput.scrollTop = terminalOutput.scrollHeight;
-    }
+  // Historique : flèches haut / bas
+  if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+    if (!history.length) return;
+    event.preventDefault();
+    recallHistory(event.key === "ArrowUp" ? -1 : 1);
     return;
   }
 
   if (event.key === "Enter") {
+    histIdx = -1;
+    setTimeout(renderTermKeys, 0);
+  }
+
+  if (event.key === "Enter") {
     history.push(commandLine);
-    terminalOutput.innerHTML += `<p>C:\\${currentPath.join(
-      "\\"
-    )}\\> ${commandLine}</p>`;
+    terminalOutput.innerHTML += `<p>${promptText()} ${commandLine}</p>`;
 
     const lowerCmd = cmd.toLowerCase();
     const lowerArgs = args.map((arg) => arg.toLowerCase());
@@ -658,6 +646,105 @@ terminalInput.addEventListener("keydown", (event) => {
     terminalOutput.scrollTop = terminalOutput.scrollHeight;
   }
 });
+
+// ---------- Complétion (Tab) ----------
+function completeInput() {
+  const commandLine = terminalInput.value.trim();
+  const [cmd, ...args] = commandLine.split(" ");
+  const currentDir = getCurrentDir();
+  if (!currentDir) return;
+  const partialInput = args.join(" ");
+  const potentialMatches = Object.keys(currentDir).filter((name) =>
+    name.toLowerCase().startsWith(partialInput.toLowerCase())
+  );
+  if (potentialMatches.length === 1) {
+    terminalInput.value = cmd + (cmd.length > 0 ? " " : "") + potentialMatches[0];
+  } else if (potentialMatches.length > 1) {
+    terminalOutput.innerHTML += `<p>${promptText()} ${commandLine}</p>`;
+    terminalOutput.innerHTML += "<p>> Options disponibles :</p>";
+    let listHtml = "";
+    for (const name of potentialMatches) {
+      const item = currentDir[name];
+      if (item.type === "dir") listHtml += `<p style="color: #4da6ff;">> DIR : ${name}</p>`;
+      else listHtml += `<p>> FILE: ${name}</p>`;
+    }
+    terminalOutput.innerHTML += listHtml;
+    terminalOutput.scrollTop = terminalOutput.scrollHeight;
+  }
+  renderTermKeys();
+}
+
+// ---------- Historique (↑ / ↓) ----------
+let histIdx = -1;
+function recallHistory(dir) {
+  const list = history.filter(Boolean);
+  if (!list.length) return;
+  if (histIdx === -1) histIdx = list.length;
+  histIdx = Math.max(0, Math.min(list.length, histIdx + dir));
+  terminalInput.value = list[histIdx] || "";
+  renderTermKeys();
+}
+
+// ---------- Barre de raccourcis (téléphone / tactile) ----------
+// Tab, historique, ls, cd .. et les noms du dossier courant à toucher.
+const termKeys = document.createElement("div");
+termKeys.className = "term-keys";
+termKeys.setAttribute("aria-label", "Raccourcis du terminal");
+document.querySelector(".terminal-input-line")?.before(termKeys);
+const runCommand = (c) => {
+  terminalInput.value = c;
+  terminalInput.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
+};
+function renderTermKeys() {
+  const dir = getCurrentDir() || {};
+  const [cmd = "", ...args] = terminalInput.value.replace(/^\s+/, "").split(" ");
+  const typingCmd = !terminalInput.value.includes(" ");
+  const partial = (typingCmd ? "" : args[0] || "").toLowerCase();
+  const names = Object.keys(dir).filter(
+    (n) => (!n.startsWith(".") || partial.startsWith(".")) && n.toLowerCase().startsWith(partial)
+  );
+  const esc = (t) => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  termKeys.innerHTML =
+    `<button type="button" class="term-key term-key--k" data-k="tab" aria-label="Compléter (Tab)">⇥ Tab</button>` +
+    `<button type="button" class="term-key term-key--k" data-k="up" aria-label="Commande précédente">↑</button>` +
+    `<button type="button" class="term-key term-key--k" data-k="ls">ls</button>` +
+    (currentPath.length ? `<button type="button" class="term-key term-key--k" data-k="up-dir">cd ..</button>` : "") +
+    `<span class="term-keys__sep" aria-hidden="true"></span>` +
+    names
+      .map((n) => `<button type="button" class="term-key ${dir[n].type === "dir" ? "term-key--dir" : "term-key--file"}" data-name="${esc(n)}">${esc(n)}</button>`)
+      .join("");
+}
+// Toucher la barre ne doit pas refermer le clavier du téléphone
+termKeys.addEventListener("pointerdown", (e) => e.target.closest(".term-key") && e.preventDefault());
+termKeys.addEventListener("click", (e) => {
+  const k = e.target.closest(".term-key");
+  if (!k) return;
+  if (k.dataset.k === "tab") return completeInput();
+  if (k.dataset.k === "up") return recallHistory(-1);
+  if (k.dataset.k === "ls") return runCommand("ls");
+  if (k.dataset.k === "up-dir") return runCommand("cd ..");
+  const name = k.dataset.name;
+  const item = (getCurrentDir() || {})[name];
+  if (!item) return;
+  const v = terminalInput.value.replace(/^\s+/, "");
+  const [cmd, ...rest] = v.split(" ");
+  const known = ["cd", "decrypt", "decode"].includes((cmd || "").toLowerCase());
+  if (v.includes(" ") && known) {
+    // On remplace le nom en cours de frappe (et on laisse la place à la clé pour decode)
+    terminalInput.value = cmd + " " + name + (cmd.toLowerCase() === "decode" ? " " + (rest[1] || "") : "");
+  } else if (known) {
+    terminalInput.value = cmd + " " + name + (cmd.toLowerCase() === "decode" ? " " : "");
+  } else {
+    // Rien de tapé : la commande la plus probable
+    terminalInput.value = (item.type === "dir" ? "cd " : item.cipher ? "decode " : "decrypt ") + name + (item.cipher ? " " : "");
+  }
+  renderTermKeys();
+  if (document.activeElement === terminalInput) terminalInput.setSelectionRange(terminalInput.value.length, terminalInput.value.length);
+});
+terminalInput.addEventListener("input", renderTermKeys);
+document.getElementById("terminal-window")?.addEventListener("os:open", renderTermKeys);
+document.addEventListener("term:decode", () => setTimeout(renderTermKeys, 0));
+renderTermKeys();
 
 // Ajout du listener pour le bouton "Envoyer"
 const sendBtn = document.getElementById("send-btn");

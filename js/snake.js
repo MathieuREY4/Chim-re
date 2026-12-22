@@ -18,6 +18,9 @@
   let dy;
   let gameLoop;
   let gameActive = false;
+  // Une seule direction prise en compte par "tick" : évite que deux appuis rapides
+  // fassent faire demi-tour au serpent sur lui-même
+  let directionLocked = false;
 
   function resetSnakeGame() {
     snake = [{ x: 10 * gridSize, y: 10 * gridSize }];
@@ -25,6 +28,7 @@
     score = 0;
     dx = gridSize;
     dy = 0;
+    directionLocked = false;
     gameActive = true;
     scoreDisplay.textContent = 0;
     gameMessage.classList.add("hidden");
@@ -34,7 +38,9 @@
   }
 
   function changeDirection(direction) {
-    if (!gameActive) return;
+    if (!gameActive || directionLocked) return;
+    const prevDx = dx;
+    const prevDy = dy;
     const goingUp = dy === -gridSize;
     const goingDown = dy === gridSize;
     const goingRight = dx === gridSize;
@@ -66,6 +72,7 @@
         }
         break;
     }
+    if (dx !== prevDx || dy !== prevDy) directionLocked = true;
   }
 
   document.getElementById("up-btn").addEventListener("click", () => {
@@ -85,8 +92,11 @@
   });
 
   function placeFood() {
-    food.x = Math.floor(Math.random() * tileCount) * gridSize;
-    food.y = Math.floor(Math.random() * tileCount) * gridSize;
+    // Évite de faire apparaître la nourriture sur le serpent
+    do {
+      food.x = Math.floor(Math.random() * tileCount) * gridSize;
+      food.y = Math.floor(Math.random() * tileCount) * gridSize;
+    } while (snake.some((s) => s.x === food.x && s.y === food.y));
   }
 
   function draw() {
@@ -106,12 +116,14 @@
   }
 
   function drawFood() {
-    ctx.fillStyle = "var(--neon-red)";
+    // Le canvas ne comprend pas les variables CSS : valeur de --neon-red en dur
+    ctx.fillStyle = "#ff0033";
     ctx.fillRect(food.x, food.y, gridSize, gridSize);
   }
 
   function update() {
     if (!gameActive) return;
+    directionLocked = false;
     const head = { x: snake[0].x + dx, y: snake[0].y + dy };
     snake.unshift(head);
 
@@ -152,8 +164,10 @@
   }
 
   function handleKeyDown(e) {
-    e.preventDefault();
     const keyPressed = e.key.toLowerCase();
+    // On ne bloque que les flèches : sinon impossible d'écrire dans le
+    // bloc-notes / terminal pendant une partie
+    if (keyPressed.startsWith("arrow")) e.preventDefault();
     switch (keyPressed) {
       case "arrowleft":
         changeDirection("left");

@@ -20,7 +20,7 @@ const notes = [
     date: "14/08/2034",
     content:
       "Une voiture suspecte a été aperçue près du secteur industriel. L'information n'est pas dans le rapport officiel. Agent : 313. Confiance limitée.",
-    icon: "https://img.icons8.com/color/48/file.png",
+    icon: "file-doc",
     restored: false,
     dataType: "reports",
     fileContent: `<div class="restored-report">
@@ -36,12 +36,31 @@ const notes = [
     date: "16/08/2034",
     content:
       "Image cryptée. Nécessite l'outil d'analyse forensique pour être visualisée. Détails : Type de fichier inconnu. Poids : 4.2 MB",
-    icon: "https://img.icons8.com/color/48/picture.png",
+    icon: "file-img",
     restored: false,
     dataType: "photos",
-    imageURL: "./assets/tyler.png",
+    imageURL: "./assets/web/tyler.webp",
+  },
+  {
+    // Note lisible mais non restaurable : elle donne la règle de la clé Wi-Fi
+    id: "note-dsi",
+    title: "Note de service DSI — Clés Wi-Fi",
+    date: "02/08/2034",
+    content:
+      "DIRECTION DES SYSTÈMES D’INFORMATION — Commissariat central de Golza\n" +
+      "Note de service n° DSI-2034-117 · Diffusion : unité spéciale\n\n" +
+      "À la suite d’un incident de sécurité, toutes les clés du réseau Wi-Fi GPD-COMMISSARIAT ont été renouvelées. " +
+      "Chaque poste dispose désormais d’une clé personnelle, construite selon la règle suivante :\n\n" +
+      "GOLZA + matricule de l’agent, sans espace ni tiret.\n\n" +
+      "Exemple : pour le matricule 1234-B, la clé est GOLZA1234B.\n\n" +
+      "Merci de mémoriser votre clé et de détruire cette note après lecture.\n" +
+      "— Le responsable de la sécurité informatique",
+    icon: "file-doc",
+    restored: false,
+    restorable: false,
   },
 ];
+const TRASH_KEY = "trashRestored";
 
 function openFileReader(file) {
   const fileReaderWindow = document.getElementById("file-reader-window");
@@ -56,7 +75,7 @@ function openFileReader(file) {
   }
 }
 
-function addIconToDesktop(file) {
+function addIconToDesktop(file, silent = false) {
   const container = document.querySelector(".desktop-icons");
 
   if (!container) {
@@ -64,18 +83,21 @@ function addIconToDesktop(file) {
     return;
   }
 
-  const newIcon = document.createElement("div");
-  newIcon.classList.add("icon");
+  const newIcon = document.createElement("button");
+  newIcon.type = "button";
+  newIcon.classList.add("icon", "icon--restored");
+  newIcon.dataset.ico = file.dataType === "photos" ? "photo" : "folder";
 
   newIcon.setAttribute("data-window", file.dataType);
   newIcon.setAttribute("id", `restored-${file.id}`);
 
   newIcon.innerHTML = `
-    <img src="${file.icon}" alt="${file.title}" />
-    <span>${file.title}</span>
+    <span class="app-ico"></span>
+    <span class="icon__label">${file.title}</span>
   `;
 
   container.appendChild(newIcon);
+  if (!silent) window.OS?.toast?.("Fichier restauré", `« ${file.title} » a été restauré.`, file.dataType === "photos" ? "photo" : "folder");
 }
 
 function showFileDetail(note) {
@@ -86,6 +108,7 @@ function showFileDetail(note) {
   detailContent.textContent = note.content;
 
   if (restoreFileBtn) {
+    restoreFileBtn.hidden = note.restorable === false;
     if (note.restored) {
       restoreFileBtn.textContent = "Fichier déjà restauré";
       restoreFileBtn.disabled = true;
@@ -105,7 +128,56 @@ function showFileList() {
   currentFile = null;
 }
 
+// Restaure un fichier sur le bureau (silent : restauration depuis la sauvegarde)
+function restoreFile(file, silent = false) {
+    addIconToDesktop(file, silent);
+
+    if (file.dataType === "reports") {
+      const reportsContent = document.querySelector(
+        "#reports-window .reports-content"
+      );
+      if (reportsContent) {
+        reportsContent.insertAdjacentHTML(
+          "afterbegin",
+          file.fileContent
+        );
+      }
+    } else if (file.dataType === "photos") {
+      const photosContainer = document.getElementById("photos-container");
+      if (photosContainer && file.imageURL) {
+        // Même structure que les autres fichiers de la galerie (.file-display),
+        // sinon la photo restaurée est invisible et ne peut pas être glissée dans l'outil d'analyse
+        const fileCount =
+          photosContainer.querySelectorAll(".file-display").length + 1;
+        const fileDisplay = document.createElement("div");
+        fileDisplay.className = "file-display";
+        fileDisplay.draggable = true;
+        fileDisplay.tabIndex = 0;
+        fileDisplay.setAttribute("role", "button");
+        fileDisplay.dataset.desc = "Restauré depuis la corbeille";
+        fileDisplay.innerHTML = `
+          <img src="${file.imageURL}" class="gallery-photo" alt="${file.title}" />
+          <span class="file-icon" aria-hidden="true">${(window.OS_ICONS || {})["file-img"] || ""}</span>
+          <span class="file-label">FICHIER_${String(fileCount).padStart(3, "0")}.dat</span>
+          <span class="file-desc">Restauré depuis la corbeille</span>`;
+        const instruction = document.getElementById("photos-instruction");
+        photosContainer.insertBefore(fileDisplay, instruction);
+      }
+    }
+
+    file.restored = true;
+    document.querySelector(`.trash-file[data-id="${file.id}"]`)?.remove();
+    if (!silent && window.OSStore) {
+      const list = window.OSStore.get(TRASH_KEY, []);
+      if (!list.includes(file.id)) window.OSStore.set(TRASH_KEY, [...list, file.id]);
+    }
+}
+
 function initTrash() {
+  // Fichiers déjà restaurés lors d'une visite précédente
+  const saved = (window.OSStore && window.OSStore.get(TRASH_KEY, [])) || [];
+  notes.forEach((n) => saved.includes(n.id) && (n.restored = true));
+
   if (trashContent) {
     trashContent.innerHTML = "";
 
@@ -116,7 +188,7 @@ function initTrash() {
         div.setAttribute("data-id", note.id);
 
         div.innerHTML = `
-                <span class="trash-file-icon"><img src="${note.icon}" alt="Icone ${note.title}"></span>
+                <span class="trash-file-icon">${(window.OS_ICONS || {})[note.icon] || ""}</span>
                 <span>${note.title}</span>
               `;
 
@@ -131,48 +203,14 @@ function initTrash() {
 
   if (restoreFileBtn) {
     restoreFileBtn.addEventListener("click", () => {
-      if (currentFile && !currentFile.restored) {
-        addIconToDesktop(currentFile);
-
-        if (currentFile.dataType === "reports") {
-          const reportsContent = document.querySelector(
-            "#reports-window .reports-content"
-          );
-          if (reportsContent) {
-            reportsContent.insertAdjacentHTML(
-              "afterbegin",
-              currentFile.fileContent
-            );
-          }
-        } else if (currentFile.dataType === "photos") {
-          const photosContainer = document.getElementById("photos-container");
-          if (photosContainer && currentFile.imageURL) {
-            const newPhoto = document.createElement("img");
-            newPhoto.src = currentFile.imageURL;
-            newPhoto.classList.add("gallery-photo");
-            newPhoto.alt = currentFile.title;
-            newPhoto.draggable = true;
-            photosContainer.appendChild(newPhoto);
-          }
-        }
-
-        currentFile.restored = true;
+      if (currentFile && !currentFile.restored && currentFile.restorable !== false) {
+        restoreFile(currentFile);
         restoreFileBtn.textContent = "Fichier restauré !";
         restoreFileBtn.disabled = true;
-
-        const fileElement = document.querySelector(
-          `.trash-file[data-id="${currentFile.id}"]`
-        );
-        if (fileElement) {
-          fileElement.remove();
-        }
-
-        if (trashWindow) {
-          trashWindow.classList.add("hidden");
-        }
-
-        console.log(`Fichier "${currentFile.title}" restauré sur le bureau.`);
         currentFile = null;
+        showFileList();
+        // Ferme la corbeille (et son bouton dans la barre des tâches)
+        trashWindow?.querySelector(".close-btn")?.click();
       }
     });
   }
@@ -183,3 +221,18 @@ function initTrash() {
 }
 
 initTrash();
+notes.filter((n) => n.restored).forEach((n) => restoreFile(n, true));
+
+
+// Fichiers déposés dans la corbeille au fil de l'enquête (ouverture personnalisée)
+window.Trash = {
+  add({ id, title, icon = "file-doc", onOpen }) {
+    if (!trashContent || trashContent.querySelector(`.trash-file[data-id="${id}"]`)) return;
+    const div = document.createElement("div");
+    div.className = "trash-file trash-file--new";
+    div.dataset.id = id;
+    div.innerHTML = `<span class="trash-file-icon">${(window.OS_ICONS || {})[icon] || ""}</span><span>${title}</span>`;
+    div.addEventListener("click", () => onOpen && onOpen());
+    trashContent.prepend(div);
+  },
+};

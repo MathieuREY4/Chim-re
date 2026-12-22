@@ -2,461 +2,561 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Personnages</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Personnages — Chimère</title>
+    <meta name="description" content="Les personnages du tome I de Chimère : Fallen, Axel, Alix, Kylia, Aaron et tous les habitants de Golza." />
+    <meta name="theme-color" content="#070606" />
+    <link rel="icon" href="assets/web/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Special+Elite&display=swap"
+    />
+    <link rel="stylesheet" href="./css/base.css" />
     <link rel="stylesheet" href="./css/style-persos.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
   </head>
-  <body>
-    <nav>
-      <div class="burger" id="burger">
-        <span></span>
-        <span></span>
-        <span></span>
+  <body class="page-persos">
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <div class="page-curtain is-covering" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Chimère, retour à l'accueil">
+          <img src="assets/web/logo-c.webp" alt="" width="38" height="38" />
+          <span class="brand__text"><span class="brand__name">CHIMÈRE</span><span class="brand__sub">Un roman de Nexx</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Navigation principale">
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="livre.html">Le Livre</a></li>
+            <li><a href="chimere.html">L'univers</a></li>
+            <li><a href="personnages.html" aria-current="page">Personnages</a></li>
+            <li><a href="auteur.html">Auteur</a></li>
+            <li class="nav-cta"><a href="immersion.html"><span class="pulse-dot" aria-hidden="true"></span>Immersion</a></li>
+          </ul>
+        </nav>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu">
+          <span class="nav-toggle__lines" aria-hidden="true"></span>
+        </button>
       </div>
-      <ul id="nav-links">
-        <li><a href="auteur.html">Auteur</a></li>
-        <li><a href="livre.html">Le Livre</a></li>
-        <li><a href="personnages.html">Personnages</a></li>
-        <li><a href="immersion.html">Immersion</a></li>
-        <li><a href="index.html" id="replay-door">Accueil</a></li>
-      </ul>
-    </nav>
+    </header>
 
-    <main>
-      <h1 class="title">Les personnages principaux du tome 1</h1>
-      <div class="cards-container">
-        <button class="carousel-btn prev" aria-label="Précédent">&lt;</button>
+    <div class="mobile-menu" id="mobile-menu">
+      <nav aria-label="Navigation mobile">
+        <ol>
+          <li style="--i: 0"><a href="index.html">Accueil</a></li>
+          <li style="--i: 1"><a href="livre.html">Le Livre</a></li>
+          <li style="--i: 2"><a href="chimere.html">L'univers</a></li>
+          <li style="--i: 3"><a href="personnages.html" aria-current="page">Personnages</a></li>
+          <li style="--i: 4"><a href="auteur.html">Auteur</a></li>
+          <li style="--i: 5"><a href="profilage.html">Profilage</a></li>
+          <li style="--i: 6"><a href="immersion.html">Immersion</a></li>
+        </ol>
+      </nav>
+      <p class="mobile-menu__foot">« Tuer, tu hais, tu es. »</p>
+    </div>
 
-        <div class="card">
-          <h2 class="character-name">Axel ?</h2>
-          <img src="./assets/axel.png" alt="Portrait de Axel" />
-          <p>
-            Axel est un jeune orphelin ayant été adopté par une gentille
-            famille, sans souvenirs de ses parents biologiques. Le jour de ses
-            18 ans, il recevra un mysterieux colis anonyme comprenant une lettre
-            et un livre. Le contenu de la lettre sera dévoilé dans le prologue,
-            tandis que sur le livre, il était écrit : Chimère . Nous comprenons
-            alors que c'est Axel qui sera le narrateur principal de cette
-            fiction qui pourrait ne pas être si fictive que ça...
-          </p>
+    <main id="contenu" tabindex="-1">
+      <section class="board-head page-top" aria-labelledby="persos-title">
+        <div class="board-head__bg" aria-hidden="true"></div>
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <p class="overline">Affaire Fallen · Tome I</p>
+            <h1 class="title-xl" id="persos-title">Les <em>visages</em></h1>
+            <p class="lead board-head__lead">
+              Victimes, enquêteurs, proches… ou coupables. À Golza, chacun cache quelque chose.
+              Ouvrez les dossiers et faites-vous votre propre idée.
+            </p>
+          </header>
+
+          <div class="filters" role="toolbar" aria-label="Filtrer les dossiers" data-reveal>
+            <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">Tous <span class="filter__n"></span></button>
+            <button type="button" class="filter" data-filter="coeur" aria-pressed="false">Au cœur de l’affaire <span class="filter__n"></span></button>
+            <button type="button" class="filter" data-filter="draugh" aria-pressed="false">Famille Draugh <span class="filter__n"></span></button>
+            <button type="button" class="filter" data-filter="selina" aria-pressed="false">Famille Sélina <span class="filter__n"></span></button>
+            <button type="button" class="filter" data-filter="police" aria-pressed="false">Forces de l’ordre <span class="filter__n"></span></button>
+            <button type="button" class="filter" data-filter="golza" aria-pressed="false">Habitants de Golza <span class="filter__n"></span></button>
+          </div>
         </div>
+      </section>
 
-        <div class="card">
-          <h2 class="character-name">Fallen</h2>
-          <img src="./assets/fallen.jpg" alt="Fallen" />
-          <p>
-            Nul ne connait mieux la douleur et le sacrifice que Fallen. Cet être
-            qui a perdu plus que ce qu'il possédait, et pour qui la vengeance
-            n'est pas salvatrice. elle est simplement obligatoire. Après avoir
-            lancé un jeu de traque avec les autorités, Fallen apporte le malheur
-            à toutes les âmes qui ne sont pas aussi blanches que les apprances
-            pourraient le laisser penser.
-          </p>
-        </div>
+      <section class="board" aria-label="Dossiers des personnages">
+        <div class="container">
+          <ol class="suspects" id="suspects" role="list">
+            <li class="suspect" data-groups="coeur">
+              <button class="suspect__card" type="button" aria-haspopup="dialog">
+                <span class="suspect__photo"><img src="assets/web/fallen.webp" alt="" width="480" height="465" /></span>
+                <span class="suspect__name">Fallen</span>
+                <span class="suspect__role">Le tueur</span>
+              </button>
+              <div class="suspect__bio" hidden>
+                <p>
+                  Nul ne connaît mieux la douleur et le sacrifice que Fallen. Cet être a perdu plus que ce
+                  qu’il possédait, et pour lui la vengeance n’est pas salvatrice : elle est simplement
+                  obligatoire. Après avoir lancé un jeu de traque avec les autorités, Fallen apporte le
+                  malheur à toutes les âmes qui ne sont pas aussi blanches que les apparences pourraient le
+                  laisser penser.
+                </p>
+              </div>
+            </li>
 
-        <div class="card">
-          <h2 class="character-name">-A-</h2>
-          <img src="./assets/-A-.png" alt="Personnage inconnu et mysterieux" />
-          <p>
-            Personnage énigmatique dont l'identité demeure cachée. -A- semble au
-            courant de beaucoups de choses et utilise son savoir pour tirer les
-            ficelles de ce qui semble être un véritable échiquier géant.
-          </p>
-        </div>
+            <li class="suspect" data-groups="coeur">
+              <button class="suspect__card" type="button" aria-haspopup="dialog">
+                <span class="suspect__photo"><img src="assets/web/axel.webp" alt="" width="800" height="1200" /></span>
+                <span class="suspect__name">Axel <span class="suspect__unknown" title="Nom de famille inconnu">?</span></span>
+                <span class="suspect__role">Le narrateur</span>
+              </button>
+              <div class="suspect__bio" hidden>
+                <p>
+                  Axel est un jeune orphelin adopté par une famille bienveillante, sans souvenirs de ses
+                  parents biologiques. Le jour de ses 18 ans, il reçoit un mystérieux colis anonyme
+                  contenant une lettre et un livre. Le contenu de la lettre sera dévoilé dans le prologue ;
+                  sur le livre, un seul mot : <em>Chimère</em>.
+                </p>
+                <p>
+                  Nous comprenons alors que c’est Axel qui sera le narrateur principal de cette fiction…
+                  qui pourrait ne pas être si fictive que ça.
+                </p>
+              </div>
+            </li>
 
-        <!-- Répète ce bloc pour d'autres personnages -->
-        <div class="card">
-          <h2 class="character-name">Alix DRAUGH</h2>
-          <img src="./assets/alix.png" alt="Alix" />
-          <p>
-            Après le décès de ses parents, Alix est devenu une âme antipathique.
-            Sa lucidité et son intelligence ont fait de lui un personnage aussi
-            destable qu'attachant. Rejeté par la pluspart, Alix verra toutefois
-            sa vie drastiquement changé lorsqu'il fera la rencontre de Kylia, et
-            avec qui il verra peut-être la flamme de son coeur se rallumer.
-          </p>
-        </div>
+            <li class="suspect" data-groups="coeur">
+              <button class="suspect__card" type="button" aria-haspopup="dialog">
+                <span class="suspect__photo"><img src="assets/web/-a-.webp" alt="" width="800" height="1200" /></span>
+                <span class="suspect__name">-A-</span>
+                <span class="suspect__role">Identité inconnue</span>
+              </button>
+              <div class="suspect__bio" hidden>
+                <p>
+                  Personnage énigmatique dont l’identité demeure cachée. -A- semble au courant de beaucoup
+                  de choses et utilise son savoir pour tirer les ficelles de ce qui ressemble à un
+                  véritable échiquier géant.
+                </p>
+              </div>
+            </li>
 
-        <div class="card">
-          <h2 class="character-name">Laurenn Draugh</h2>
-          <img
-            src="./assets/Laurenn.png"
-            alt="Portrait de Laurenn Draugh, la mère d'Alix"
-          />
-          <p>
-            Décédée avant l'histoire, Laurenn était la mère d'Alix. Informations
-            limitées sur son profil, qui seront un peu plus dévoilées au cours
-            du récit.
-          </p>
-        </div>
+            <li class="suspect" data-groups="draugh coeur">
+              <button class="suspect__card" type="button" aria-haspopup="dialog">
+                <span class="suspect__photo"><img src="assets/web/alix.webp" alt="" width="1024" height="1024" /></span>
+                <span class="suspect__name">Alix Draugh</span>
+                <span class="suspect__role">L’orphelin</span>
+              </button>
+              <div class="suspect__bio" hidden>
+                <p>
+                  Après le décès de ses parents, Alix est devenu une âme antipathique. Sa lucidité et son
+                  intelligence en font un personnage aussi détestable qu’attachant.
+                </p>
+                <p>
+                  Rejeté par la plupart, Alix verra pourtant sa vie changer radicalement lorsqu’il fera la
+                  rencontre de Kylia, auprès de qui la flamme de son cœur pourrait bien se rallumer.
+                </p>
+              </div>
+            </li>
 
-        <div class="card">
-          <h2 class="character-name">Nathan Draugh</h2>
-          <img
-            src="./assets/nathan.png"
-            alt="Portrait de Nathan Draugh, le père d'Alix"
-          />
-          <p>
-            Tout comme sa femme, Nathan est décédé avant le début de l'histoire.
-            informations limitées sur son profil, qui seront un peu plus
-            dévoilées au cours du récit.
-          </p>
-        </div>
+            <li class="suspect" data-groups="draugh" data-status="deceased">
+              <button class="suspect__card" type="button" aria-haspopup="dialog">
+                <span class="suspect__photo" data-label="Décédée"><img src="assets/web/laurenn.webp" alt="" width="800" height="1200" /></span>
+                <span class="suspect__name">Laurenn Draugh</span>
+                <span class="suspect__role">Mère d’Alix · Décédée</span>
+              </button>
+              <div class="suspect__bio" hidden>
+                <p>
+                  Décédée avant le début de l’histoire, Laurenn était la mère d’Alix. Les informations sur
+                  son profil sont encore limitées ; elles seront dévoilées au fil du récit.
+                </p>
+              </div>
+            </li>
 
-        <div class="card">
-          <h2 class="character-name">Aaron Sélina</h2>
-          <img
-            src="./assets/Aaron.png"
-            alt="Portrait d'Aaron Sélina, le père de Kylia"
-          />
-          <p>
-            Chef de l'unité en charge de l'affaire Fallen, Aaron est aussi le
-            père de Kylia. Fraichement arrivé à Golza, la ville où Fallen se
-            trouve, il mettra tout en oeuvre pour arrêter ce tueur
-            inssaisissable et protéger ses proches. Calme mais impulsif,
-            méthodique et déterminé, Aaron est un personnage haut en couleur.
-          </p>
-        </div>
+            <li class="suspect" data-groups="draugh" data-status="deceased">
+              <button class="suspect__card" type="button" aria-haspopup="dialog">
+                <span class="suspect__photo" data-label="Décédé"><img src="assets/web/nathan.webp" alt="" width="800" height="1200" /></span>
+                <span class="suspect__name">Nathan Draugh</span>
+                <span class="suspect__role">Père d’Alix · Décédé</span>
+              </button>
+              <div class="suspect__bio" hidden>
+                <p>
+                  Tout comme sa femme, Nathan est décédé avant le début de l’histoire. Les informations sur
+                  son profil sont encore limitées ; elles seront dévoilées au fil du récit.
+                </p>
+              </div>
+            </li>
 
-        <div class="card">
-          <h2 class="character-name">Lucie Sélina</h2>
-          <img
-            src="./assets/lucie.png"
-            alt="Portrait de Lucie Sélina, la mère de Kylia"
-          />
-          <p>
-            A l'image de sa fille, Lucie est une femme douce et aimante.
-            Infirmière libérale de profession, cette mère de famille est très
-            soucieuse de son prochain et soutient son époux dans tous ses
-            moments difficiles.
-          </p>
-        </div>
+            <li class="suspect" data-groups="selina police">
+              <button class="suspect__card" type="button" aria-haspopup="dialog">
+                <span class="suspect__photo"><img src="assets/web/aaron.webp" alt="" width="800" height="1200" /></span>
+                <span class="suspect__name">Aaron Sélina</span>
+                <span class="suspect__role">Chef de l’unité spéciale</span>
+              </button>
+              <div class="suspect__bio" hidden>
+                <p>
+                  Chef de l’unité chargée de l’affaire Fallen, Aaron est aussi le père de Kylia.
+                  Fraîchement arrivé à Golza, la ville où sévit Fallen, il mettra tout en œuvre pour
+                  arrêter ce tueur insaisissable et protéger ses proches.
+                </p>
+                <p>Calme mais impulsif, méthodique et déterminé : Aaron est un personnage haut en couleur.</p>
+              </div>
+            </li>
 
-        <div class="card">
-          <h2 class="character-name">Kylia Sélina</h2>
-          <img src="./assets/kylia.png" alt="Kylia" />
-          <p>
-            Fille d'Aaron et Lucie, Kylia est une jeune femme douce et
-            profondément bienveillante. Son arivée à Golza suite à la mutation
-            de son père la poussera à se forger de nouvelles relations, qui
-            verront naitre son amitié fusionelle avec Abby, mais aussi sa
-            relation complexe avec Alix.
-          </p>
-        </div>
+            <li class="suspect" data-groups="selina">
+              <button class="suspect__card" type="button" aria-haspopup="dialog">
+                <span class="suspect__photo"><img src="assets/web/lucie.webp" alt="" width="800" height="1200" /></span>
+                <span class="suspect__name">Lucie Sélina</span>
+                <span class="suspect__role">Infirmière libérale</span>
+              </button>
+              <div class="suspect__bio" hidden>
+                <p>
+                  À l’image de sa fille, Lucie est une femme douce et aimante. Infirmière libérale de
+                  profession, cette mère de famille est très soucieuse des autres et soutient son époux
+                  dans tous ses moments difficiles.
+                </p>
+              </div>
+            </li>
 
-        <div class="card">
-          <h2 class="character-name">Carl ?</h2>
-          <img src="./assets/carl.png" alt="Carl" />
-          <p>
-            Second en chef de l'unité spéciale d'Aaron, Carl est un jeune
-            trentenaire intrépide. Particulièrement loyal à son mentor qui lui a
-            tout appris, il prends très à coeur la traque de Fallen afin de
-            redorer son blazon auprès de du haut commandement suite aux
-            multiples échecs à arrété celui qui se joue de leurs services depuis
-            des mois.
-          </p>
-        </div>
+            <li class="suspect" data-groups="selina coeur">
+              <button class="suspect__card" type="button" aria-haspopup="dialog">
+                <span class="suspect__photo"><img src="assets/web/kylia.webp" alt="" width="800" height="1200" /></span>
+                <span class="suspect__name">Kylia Sélina</span>
+                <span class="suspect__role">La nouvelle venue</span>
+              </button>
+              <div class="suspect__bio" hidden>
+                <p>
+                  Fille d’Aaron et Lucie, Kylia est une jeune femme douce et profondément bienveillante.
+                  Son arrivée à Golza, suite à la mutation de son père, la pousse à tisser de nouvelles
+                  relations : son amitié fusionnelle avec Abby, mais aussi sa relation complexe avec Alix.
+                </p>
+              </div>
+            </li>
 
-        <div class="card">
-          <h2 class="character-name">Earl ?</h2>
-          <img src="./assets/earl.png" alt="Earl" />
-          <p>
-            Fonctionnaire de police, Earl est le superieur direct de l'unité
-            dirrigé par Aaron. C'est un homme autoritaire et directif qui
-            apprcie le travail net et sans bavure. Au vu des récents exploits de
-            Fallen, Earl a ordonné à l'unité d'Aaron de se rendre à Golza pour
-            traquer et arrêter le meurtrier.
-          </p>
-        </div>
+            <li class="suspect" data-groups="police">
+              <button class="suspect__card" type="button" aria-haspopup="dialog">
+                <span class="suspect__photo"><img src="assets/web/carl.webp" alt="" width="800" height="1200" /></span>
+                <span class="suspect__name">Carl <span class="suspect__unknown" title="Nom de famille inconnu">?</span></span>
+                <span class="suspect__role">Second de l’unité</span>
+              </button>
+              <div class="suspect__bio" hidden>
+                <p>
+                  Second de l’unité spéciale d’Aaron, Carl est un jeune trentenaire intrépide.
+                  Particulièrement loyal envers son mentor, qui lui a tout appris, il prend très à cœur la
+                  traque de Fallen : il veut redorer son blason auprès du haut commandement après les
+                  multiples échecs face à celui qui se joue des services de police depuis des mois.
+                </p>
+              </div>
+            </li>
 
-        <div class="card">
-          <h2 class="character-name">Abby</h2>
-          <img src="./assets/abby.png" alt="Abby" />
-          <p>
-            Abby est une jeune femme joviale, très appreciée pour sa
-            bienveillance et sa neutralité. Malgré sa maladresse flagrante, Abby
-            devient rapidement une personne très importante dans la vie de
-            Kylia. Amoureuse de l'art en général, elle voue toutefois une
-            admiration profonde et partiellement secrète pour Fallen qu'elle
-            estime être un mal nécessaire pour nettoyer les rues de leurs
-            dangerosité, allant jusqu'à peindre des croquis du mysterieux
-            criminel.
-          </p>
-        </div>
+            <li class="suspect" data-groups="police">
+              <button class="suspect__card" type="button" aria-haspopup="dialog">
+                <span class="suspect__photo"><img src="assets/web/earl.webp" alt="" width="800" height="1200" /></span>
+                <span class="suspect__name">Earl <span class="suspect__unknown" title="Nom de famille inconnu">?</span></span>
+                <span class="suspect__role">Supérieur hiérarchique</span>
+              </button>
+              <div class="suspect__bio" hidden>
+                <p>
+                  Fonctionnaire de police, Earl est le supérieur direct de l’unité dirigée par Aaron. Homme
+                  autoritaire et directif, il apprécie le travail net et sans bavure. Au vu des récents
+                  « exploits » de Fallen, il a ordonné à l’unité d’Aaron de se rendre à Golza pour traquer
+                  et arrêter le meurtrier.
+                </p>
+              </div>
+            </li>
 
-        <div class="card">
-          <h2 class="character-name">Fox</h2>
-          <img src="./assets/fox.png" alt="Fox" />
-          <p>
-            Véritable tête brulée, Fox est un jeune homme plein de vitalité qui
-            aime être au centre de l'attention. Plutôt secret sur sa vie
-            personnelle, Fox sera très souvent la pierre angulaire d'un groupe
-            d'amis..pas si amis que ça.
-          </p>
-        </div>
+            <li class="suspect" data-groups="golza">
+              <button class="suspect__card" type="button" aria-haspopup="dialog">
+                <span class="suspect__photo"><img src="assets/web/abby.webp" alt="" width="800" height="1200" /></span>
+                <span class="suspect__name">Abby</span>
+                <span class="suspect__role">L’artiste</span>
+              </button>
+              <div class="suspect__bio" hidden>
+                <p>
+                  Abby est une jeune femme joviale, très appréciée pour sa bienveillance et sa neutralité.
+                  Malgré une maladresse flagrante, elle devient rapidement une personne très importante
+                  dans la vie de Kylia.
+                </p>
+                <p>
+                  Amoureuse de l’art, elle voue une admiration profonde et partiellement secrète à Fallen,
+                  qu’elle estime être un mal nécessaire pour nettoyer les rues de leur dangerosité — allant
+                  jusqu’à peindre des croquis du mystérieux criminel.
+                </p>
+              </div>
+            </li>
 
-        <div class="card">
-          <h2 class="character-name">Shayna</h2>
-          <img src="./assets/shayna.png" alt="Shayna" />
-          <p>
-            Toutes les histoires ont une chose en communs! Une petite blonde
-            imbus de sa personne qui souhaite à tout prix briller plus que les
-            autres. Alors la voici, avec un nom qui lui va comme un gant! Shayna
-            a toutefois pas si mauvais fond, et son côté superficiel pourrait
-            bien cacher de plus sombres secrets... C'est elle, Fallen. Je vous
-            assure. Et pourquoi pas, après tout?
-          </p>
-        </div>
+            <li class="suspect" data-groups="golza">
+              <button class="suspect__card" type="button" aria-haspopup="dialog">
+                <span class="suspect__photo"><img src="assets/web/fox.webp" alt="" width="800" height="1200" /></span>
+                <span class="suspect__name">Fox</span>
+                <span class="suspect__role">La tête brûlée</span>
+              </button>
+              <div class="suspect__bio" hidden>
+                <p>
+                  Véritable tête brûlée, Fox est un jeune homme plein de vitalité qui aime être au centre
+                  de l’attention. Plutôt secret sur sa vie personnelle, il sera très souvent la pierre
+                  angulaire d’un groupe d’amis… pas si amis que ça.
+                </p>
+              </div>
+            </li>
 
-        <div class="card">
-          <h2 class="character-name">Glenn</h2>
-          <img src="./assets/glenn.png" alt="Fox" />
-          <p>
-            Dans le même registre, il me fallait une petite brute pour semer
-            juste ce qu'il faut , de petits problèmes quotidiens. Glenn est
-            jeune homme peu brillant mais qui sait toutefois se faire respecter.
-            A grands coups de... Contre toute attente, il semble avoir décidé de
-            prendre Alix en grippe et de lui mener la vie dure, mais cela sera
-            il bénéfique pour lui?
-          </p>
-        </div>
+            <li class="suspect" data-groups="golza">
+              <button class="suspect__card" type="button" aria-haspopup="dialog">
+                <span class="suspect__photo"><img src="assets/web/shayna.webp" alt="" width="800" height="1200" /></span>
+                <span class="suspect__name">Shayna</span>
+                <span class="suspect__role">La reine du lycée</span>
+              </button>
+              <div class="suspect__bio" hidden>
+                <p>
+                  Toutes les histoires ont un point commun : une petite blonde imbue d’elle-même qui
+                  souhaite à tout prix briller plus que les autres. La voici, avec un nom qui lui va comme
+                  un gant ! Shayna n’a pourtant pas si mauvais fond, et son côté superficiel pourrait bien
+                  cacher de plus sombres secrets…
+                </p>
+                <p>C’est elle, Fallen. Je vous assure. Et pourquoi pas, après tout ?</p>
+              </div>
+            </li>
 
-        <div class="card">
-          <h2 class="character-name">John</h2>
-          <img src="./assets/john.png" alt="Shayna" />
-          <p>
-            John est un garçon discret plutôt solitaire mais pas sauvage pour
-            autant. Il passe le plus clair de son temps à courrir et travailler
-            pour ses études de droits dans le but de devenir avocat. Un choix de
-            carrière influencé par une erreur judiciaire ayant envoyé son père
-            en prison malgré l'innocence qu'il clame depuis le début.
-          </p>
-        </div>
+            <li class="suspect" data-groups="golza">
+              <button class="suspect__card" type="button" aria-haspopup="dialog">
+                <span class="suspect__photo"><img src="assets/web/glenn.webp" alt="" width="800" height="1200" /></span>
+                <span class="suspect__name">Glenn</span>
+                <span class="suspect__role">La brute</span>
+              </button>
+              <div class="suspect__bio" hidden>
+                <p>
+                  Dans le même registre, il fallait une petite brute pour semer juste ce qu’il faut de
+                  problèmes quotidiens. Glenn est un jeune homme peu brillant qui sait toutefois se faire
+                  respecter… à grands coups de poing.
+                </p>
+                <p>
+                  Contre toute attente, il semble avoir décidé de prendre Alix en grippe et de lui mener la
+                  vie dure. Mais cela lui sera-t-il bénéfique ?
+                </p>
+              </div>
+            </li>
 
-        <div class="card">
-          <h2 class="character-name">Alan</h2>
-          <img src="./assets/alan.png" alt="Fox" />
-          <p>
-            L'achétype même du mec super sympa, toujours prêt à rendre service à
-            tout le monde et se faire passer en dernier.
-          </p>
-        </div>
+            <li class="suspect" data-groups="golza">
+              <button class="suspect__card" type="button" aria-haspopup="dialog">
+                <span class="suspect__photo"><img src="assets/web/john.webp" alt="" width="800" height="1200" /></span>
+                <span class="suspect__name">John</span>
+                <span class="suspect__role">Le futur avocat</span>
+              </button>
+              <div class="suspect__bio" hidden>
+                <p>
+                  John est un garçon discret, plutôt solitaire mais pas sauvage pour autant. Il passe le
+                  plus clair de son temps à courir et à travailler ses études de droit dans le but de
+                  devenir avocat — un choix influencé par une erreur judiciaire qui a envoyé son père en
+                  prison, malgré l’innocence qu’il clame depuis le début.
+                </p>
+              </div>
+            </li>
 
-        <div class="card">
-          <h2 class="character-name">Tyler</h2>
-          <img src="./assets/tyler.png" alt="Shayna" />
-          <p>
-            Tyler est un jeune homme sympathique au premier plan, mais reste
-            constament méfiant des autres. Il est le frère jumeau de Grace. Tout
-            deux ont été élevé par un père alcolique et violent décédé des
-            suites de son addiction. Il passe beaucoup de temps dans des groupes
-            de soutient afin de cicatriser de ses blessures enfouies et demeure
-            un vrai soutient pour sa jumelle.
-          </p>
-        </div>
+            <li class="suspect" data-groups="golza">
+              <button class="suspect__card" type="button" aria-haspopup="dialog">
+                <span class="suspect__photo"><img src="assets/web/alan.webp" alt="" width="800" height="1200" /></span>
+                <span class="suspect__name">Alan</span>
+                <span class="suspect__role">Le bon samaritain</span>
+              </button>
+              <div class="suspect__bio" hidden>
+                <p>
+                  L’archétype même du type super sympa, toujours prêt à rendre service à tout le monde et
+                  à passer en dernier.
+                </p>
+              </div>
+            </li>
 
-        <div class="card">
-          <h2 class="character-name">Grace</h2>
-          <img src="./assets/grace.png" alt="Fox" />
-          <p>
-            Grace est la soeur jumelle de Tyler. Tout comme lui, elle a subit
-            les frais d'un père violent et n'accorde pas facilement sa
-            confiance. Peinant à se reconstruire, Grace peut toutefois compter
-            sur le soutient moral de son frère.
-          </p>
-        </div>
+            <li class="suspect" data-groups="golza">
+              <button class="suspect__card" type="button" aria-haspopup="dialog">
+                <span class="suspect__photo"><img src="assets/web/tyler.webp" alt="" width="800" height="1200" /></span>
+                <span class="suspect__name">Tyler</span>
+                <span class="suspect__role">Le jumeau</span>
+              </button>
+              <div class="suspect__bio" hidden>
+                <p>
+                  Tyler est un jeune homme sympathique au premier abord, mais constamment méfiant envers
+                  les autres. Frère jumeau de Grace, il a été élevé avec elle par un père alcoolique et
+                  violent, mort des suites de son addiction.
+                </p>
+                <p>
+                  Il passe beaucoup de temps dans des groupes de soutien pour panser ses blessures enfouies
+                  et reste un vrai pilier pour sa jumelle.
+                </p>
+              </div>
+            </li>
 
-        <div class="card">
-          <h2 class="character-name">Lexie ?</h2>
-          <img src="./assets/lexie.png" alt="Shayna" />
-          <p>
-            Lexie est une jeune femme pleine de vie, et également la seule que
-            Alix tolère dans son entourage. Elle semble avoir fait de sa
-            vocation, le sauvetage émotionnel de ce dernier. Toutefois, Lexie
-            semble être assez transparente au yeux du reste du groupe qui pour
-            une raison ou une autre, semble ne pas trop vouloir la calculer ni
-            lui adresser la parole. A t'elle fait quelque chose
-            d'imparadonnable?
-          </p>
-        </div>
+            <li class="suspect" data-groups="golza">
+              <button class="suspect__card" type="button" aria-haspopup="dialog">
+                <span class="suspect__photo"><img src="assets/web/grace.webp" alt="" width="800" height="1200" /></span>
+                <span class="suspect__name">Grace</span>
+                <span class="suspect__role">La jumelle</span>
+              </button>
+              <div class="suspect__bio" hidden>
+                <p>
+                  Grace est la sœur jumelle de Tyler. Comme lui, elle a subi la violence de son père et
+                  n’accorde pas facilement sa confiance. Peinant à se reconstruire, elle peut toutefois
+                  compter sur le soutien moral de son frère.
+                </p>
+              </div>
+            </li>
 
-        <div class="card">
-          <h2 class="character-name">Nina ?</h2>
-          <img src="./assets/nina.png" alt="Portrait de Nina" />
-          <p>
-            Nina est une jeune femme particulièrement froide, au style très
-            sombre et aux fréquentations douteuses. Avec un passé de jeune
-            délinquante, Nina vit désormais seule depuis qu'elle a été
-            émancipéeet fréquente tous les lieux les plus insallubre de la ville
-            à la recherche de divers drogues.
-          </p>
-        </div>
+            <li class="suspect" data-groups="golza">
+              <button class="suspect__card" type="button" aria-haspopup="dialog">
+                <span class="suspect__photo"><img src="assets/web/lexie.webp" alt="" width="800" height="1200" /></span>
+                <span class="suspect__name">Lexie <span class="suspect__unknown" title="Nom de famille inconnu">?</span></span>
+                <span class="suspect__role">L’amie d’Alix</span>
+              </button>
+              <div class="suspect__bio" hidden>
+                <p>
+                  Lexie est une jeune femme pleine de vie, et la seule qu’Alix tolère dans son entourage.
+                  Elle semble avoir fait du sauvetage émotionnel de ce dernier sa vocation.
+                </p>
+                <p>
+                  Pourtant, Lexie paraît transparente aux yeux du reste du groupe qui, pour une raison ou
+                  une autre, ne semble pas vouloir lui adresser la parole. A-t-elle fait quelque chose
+                  d’impardonnable ?
+                </p>
+              </div>
+            </li>
 
-        <div class="card">
-          <h2 class="character-name">Véronica ?</h2>
-          <img src="./assets/veronica.png" alt="Shayna" />
-          <p>
-            Véronica est une psychologue dans la ville de Golza. Elle suit
-            également plusieurs patient dont Alix pour qui la thérapie semble
-            difficile à armocer. C'est femme pragmatique et résiliente qui se
-            par sa sensibilité à très à coeur de venir en aide. véronica n'est
-            pas mariée et n'a pas d'enfants, mais elle ne semble pas être
-            malheureuse pour autant.
-          </p>
-        </div>
+            <li class="suspect" data-groups="golza">
+              <button class="suspect__card" type="button" aria-haspopup="dialog">
+                <span class="suspect__photo"><img src="assets/web/nina.webp" alt="" width="800" height="1200" /></span>
+                <span class="suspect__name">Nina <span class="suspect__unknown" title="Nom de famille inconnu">?</span></span>
+                <span class="suspect__role">L’émancipée</span>
+              </button>
+              <div class="suspect__bio" hidden>
+                <p>
+                  Nina est une jeune femme particulièrement froide, au style très sombre et aux
+                  fréquentations douteuses. Ancienne délinquante, elle vit seule depuis son émancipation et
+                  fréquente les lieux les plus insalubres de la ville à la recherche de diverses drogues.
+                </p>
+              </div>
+            </li>
 
-        <div class="card">
-          <h2 class="character-name">Marvin ?</h2>
-          <img src="./assets/marvin.png" alt="Fox" />
-          <p>
-            Marvin est un proche d'Alix. Après son départ de l'orphelinat Marvin
-            a receuillit Alix et l'a aidé à se reconstruire. Ancien militaire,
-            Marvin est un homme droit, avec un coté strict et très à cheval sur
-            les règles élémentaires.
-          </p>
-        </div>
+            <li class="suspect" data-groups="golza">
+              <button class="suspect__card" type="button" aria-haspopup="dialog">
+                <span class="suspect__photo"><img src="assets/web/veronica.webp" alt="" width="800" height="1200" /></span>
+                <span class="suspect__name">Véronica <span class="suspect__unknown" title="Nom de famille inconnu">?</span></span>
+                <span class="suspect__role">La psychologue</span>
+              </button>
+              <div class="suspect__bio" hidden>
+                <p>
+                  Véronica est psychologue à Golza. Elle suit plusieurs patients, dont Alix, pour qui la
+                  thérapie semble difficile à amorcer. Femme pragmatique et résiliente, elle a à cœur
+                  d’aider les autres grâce à sa sensibilité.
+                </p>
+                <p>Véronica n’est pas mariée et n’a pas d’enfants, mais elle ne semble pas malheureuse pour autant.</p>
+              </div>
+            </li>
 
-        <div class="card">
-          <h2 class="character-name">Roberta ?</h2>
-          <img src="./assets/roberta.png" alt="Shayna" />
-          <p>
-            Roberta est la directrice de l'orphelinat de Golza. Une dame agée
-            très conventionnelle .
-          </p>
-        </div>
+            <li class="suspect" data-groups="golza draugh">
+              <button class="suspect__card" type="button" aria-haspopup="dialog">
+                <span class="suspect__photo"><img src="assets/web/marvin.webp" alt="" width="800" height="1200" /></span>
+                <span class="suspect__name">Marvin <span class="suspect__unknown" title="Nom de famille inconnu">?</span></span>
+                <span class="suspect__role">L’ancien militaire</span>
+              </button>
+              <div class="suspect__bio" hidden>
+                <p>
+                  Marvin est un proche d’Alix. À la sortie de l’orphelinat, il l’a recueilli et l’a aidé à
+                  se reconstruire. Ancien militaire, c’est un homme droit, strict et très à cheval sur les
+                  règles élémentaires.
+                </p>
+              </div>
+            </li>
 
-        <div class="card">
-          <h2 class="character-name">Lucas</h2>
-          <img src="./assets/alix.jpg" alt="Fox" />
-          <p>Une intelligence glaciale, toujours en quête de vérité.</p>
-        </div>
+            <li class="suspect" data-groups="golza">
+              <button class="suspect__card" type="button" aria-haspopup="dialog">
+                <span class="suspect__photo"><img src="assets/web/roberta.webp" alt="" width="800" height="1200" /></span>
+                <span class="suspect__name">Roberta <span class="suspect__unknown" title="Nom de famille inconnu">?</span></span>
+                <span class="suspect__role">Directrice de l’orphelinat</span>
+              </button>
+              <div class="suspect__bio" hidden>
+                <p>Roberta est la directrice de l’orphelinat de Golza. Une dame âgée, très conventionnelle.</p>
+              </div>
+            </li>
 
-        <div class="card">
-          <h2 class="character-name">Angèle</h2>
-          <img src="./assets/alix.jpg" alt="Shayna" />
-          <p>Une intelligence glaciale, toujours en quête de vérité.</p>
+            <!-- À compléter : Lucas et Angèle (il manque leurs portraits)
+            <li class="suspect" data-groups="golza">
+              <button class="suspect__card" type="button" aria-haspopup="dialog">
+                <span class="suspect__photo"><img src="assets/web/lucas.webp" alt="" /></span>
+                <span class="suspect__name">Lucas</span>
+                <span class="suspect__role">…</span>
+              </button>
+              <div class="suspect__bio" hidden><p>Une intelligence glaciale, toujours en quête de vérité.</p></div>
+            </li>
+            <li class="suspect" data-groups="golza">
+              <button class="suspect__card" type="button" aria-haspopup="dialog">
+                <span class="suspect__photo"><img src="assets/web/angele.webp" alt="" /></span>
+                <span class="suspect__name">Angèle</span>
+                <span class="suspect__role">…</span>
+              </button>
+              <div class="suspect__bio" hidden><p>Une intelligence glaciale, toujours en quête de vérité.</p></div>
+            </li>
+            -->
+          </ol>
         </div>
+      </section>
 
-        <div class="card">
-          <h2 class="character-name">Fox</h2>
-          <img src="./assets/alix.jpg" alt="Fox" />
-          <p>Une intelligence glaciale, toujours en quête de vérité.</p>
+      <!-- Dossier détaillé (rempli par js/script-persos.js) -->
+      <dialog class="dossier" id="dossier" aria-labelledby="dossier-name">
+        <div class="dossier__sheet">
+          <button class="dossier__close" type="button" data-close aria-label="Fermer le dossier">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+          <figure class="dossier__photo">
+            <img src="" alt="" id="dossier-img" />
+            <figcaption class="dossier__stamp" id="dossier-stamp">Confidentiel</figcaption>
+          </figure>
+          <div class="dossier__body">
+            <p class="dossier__ref" id="dossier-ref">Dossier n° 001</p>
+            <h2 class="dossier__name" id="dossier-name" tabindex="-1"></h2>
+            <p class="dossier__role" id="dossier-role"></p>
+            <div class="dossier__text prose" id="dossier-text"></div>
+            <nav class="dossier__nav" aria-label="Dossiers voisins">
+              <button type="button" class="link-arrow link-arrow--back" data-step="-1">Précédent</button>
+              <span class="dossier__pos" id="dossier-pos"></span>
+              <button type="button" class="link-arrow" data-step="1">Suivant</button>
+            </nav>
+          </div>
         </div>
-
-        <div class="card">
-          <h2 class="character-name">Shayna</h2>
-          <img src="./assets/alix.jpg" alt="Shayna" />
-          <p>Une intelligence glaciale, toujours en quête de vérité.</p>
-        </div>
-
-        <div class="card">
-          <h2 class="character-name">Fox</h2>
-          <img src="./assets/alix.jpg" alt="Fox" />
-          <p>Une intelligence glaciale, toujours en quête de vérité.</p>
-        </div>
-
-        <div class="card">
-          <h2 class="character-name">Shayna</h2>
-          <img src="./assets/alix.jpg" alt="Shayna" />
-          <p>Une intelligence glaciale, toujours en quête de vérité.</p>
-        </div>
-
-        <div class="card">
-          <h2 class="character-name">Fox</h2>
-          <img src="./assets/alix.jpg" alt="Fox" />
-          <p>Une intelligence glaciale, toujours en quête de vérité.</p>
-        </div>
-
-        <div class="card">
-          <h2 class="character-name">Shayna</h2>
-          <img src="./assets/alix.jpg" alt="Shayna" />
-          <p>Une intelligence glaciale, toujours en quête de vérité.</p>
-        </div>
-
-        <div class="card">
-          <h2 class="character-name">Fox</h2>
-          <img src="./assets/alix.jpg" alt="Fox" />
-          <p>Une intelligence glaciale, toujours en quête de vérité.</p>
-        </div>
-
-        <div class="card">
-          <h2 class="character-name">Shayna</h2>
-          <img src="./assets/alix.jpg" alt="Shayna" />
-          <p>Une intelligence glaciale, toujours en quête de vérité.</p>
-        </div>
-
-        <div class="card">
-          <h2 class="character-name">Fox</h2>
-          <img src="./assets/alix.jpg" alt="Fox" />
-          <p>Une intelligence glaciale, toujours en quête de vérité.</p>
-        </div>
-
-        <div class="card">
-          <h2 class="character-name">Shayna</h2>
-          <img src="./assets/alix.jpg" alt="Shayna" />
-          <p>Une intelligence glaciale, toujours en quête de vérité.</p>
-        </div>
-
-        <div class="card">
-          <h2 class="character-name">Fox</h2>
-          <img src="./assets/alix.jpg" alt="Fox" />
-          <p>Une intelligence glaciale, toujours en quête de vérité.</p>
-        </div>
-
-        <div class="card">
-          <h2 class="character-name">Shayna</h2>
-          <img src="./assets/alix.jpg" alt="Shayna" />
-          <p>Une intelligence glaciale, toujours en quête de vérité.</p>
-        </div>
-
-        <div class="card">
-          <h2 class="character-name">Fox</h2>
-          <img src="./assets/alix.jpg" alt="Fox" />
-          <p>Une intelligence glaciale, toujours en quête de vérité.</p>
-        </div>
-
-        <div class="card">
-          <h2 class="character-name">Shayna</h2>
-          <img src="./assets/alix.jpg" alt="Shayna" />
-          <p>Une intelligence glaciale, toujours en quête de vérité.</p>
-        </div>
-
-        <div class="card">
-          <h2 class="character-name">Fox</h2>
-          <img src="./assets/alix.jpg" alt="Fox" />
-          <p>Une intelligence glaciale, toujours en quête de vérité.</p>
-        </div>
-
-        <div class="card">
-          <h2 class="character-name">Shayna</h2>
-          <img src="./assets/alix.jpg" alt="Shayna" />
-          <p>Une intelligence glaciale, toujours en quête de vérité.</p>
-        </div>
-
-        <div class="card">
-          <h2 class="character-name">Fox</h2>
-          <img src="./assets/alix.jpg" alt="Fox" />
-          <p>Une intelligence glaciale, toujours en quête de vérité.</p>
-        </div>
-
-        <div class="card">
-          <h2 class="character-name">Shayna</h2>
-          <img src="./assets/alix.jpg" alt="Shayna" />
-          <p>Une intelligence glaciale, toujours en quête de vérité.</p>
-        </div>
-
-        <!-- Ajoute-en autant que tu veux (ex. 20 fois) -->
-        <button class="carousel-btn next" aria-label="Suivant">&gt;</button>
-      </div>
-      <footer class="site-footer">
-        <div class="footer-content">
-          <p>&copy; 2025 Chimère. Tous droits réservés.</p>
-          <p>
-            Créé avec <span class="blood-heart">❤️</span> dans les ténèbres.
-          </p>
-        </div>
-      </footer>
+      </dialog>
     </main>
-    <script src="./js/script-persos.js"></script>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html" aria-label="Chimère, retour à l'accueil">
+              <img src="assets/web/logo-c.webp" alt="" width="38" height="38" />
+              <span class="brand__text"><span class="brand__name">CHIMÈRE</span><span class="brand__sub">Un roman de Nexx</span></span>
+            </a>
+            <p>Un thriller sombre et poétique sur les abîmes de l'âme humaine.</p>
+          </div>
+          <div class="footer-col">
+            <h3>Explorer</h3>
+            <ul>
+              <li><a href="livre.html">Le Livre</a></li>
+              <li><a href="chimere.html">L'univers</a></li>
+              <li><a href="personnages.html">Personnages</a></li>
+              <li><a href="auteur.html">Auteur</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>L'enquête</h3>
+            <ul>
+              <li><a href="immersion.html">Immersion</a></li>
+              <li><a href="profilage.html">Profilage</a></li>
+              <li><a href="archive.html">Session d'Aaron</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2025 Chimère — Nexx. Tous droits réservés.</span>
+          <span>Créé dans les <span class="blood">ténèbres</span>.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./js/site.js" defer></script>
+    <script src="./js/script-persos.js" defer></script>
   </body>
 </html>

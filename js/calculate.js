@@ -19,6 +19,21 @@
     }
   }
 
+  // Arrondit les résultats (0.1 + 0.2 donnait 0.30000000000000004 → "Error")
+  function formatResult(value) {
+    if (!isFinite(value)) return "Error";
+    return String(parseFloat(value.toPrecision(9)));
+  }
+
+  // Affiche un résultat et le garde comme saisie courante,
+  // pour pouvoir enchaîner une opération dessus (ex : 2+3= puis +4=)
+  function showResult(value) {
+    const text = formatResult(value);
+    updateDisplay(text);
+    currentInput = display.textContent === "Error" ? "" : text;
+    return parseFloat(currentInput) || 0;
+  }
+
   function handleNumber(number) {
     if (resetDisplay) {
       currentInput = number;
@@ -34,7 +49,7 @@
       currentInput = "0.";
       resetDisplay = false;
     } else if (!currentInput.includes(".")) {
-      currentInput += ".";
+      currentInput = (currentInput || "0") + ".";
     }
     updateDisplay(currentInput);
   }
@@ -45,14 +60,12 @@
       return;
     }
 
-    const inputValue = parseFloat(currentInput);
+    const inputValue = parseFloat(currentInput) || 0;
 
     if (firstOperand === null) {
       firstOperand = inputValue;
     } else if (operator) {
-      const result = operate(firstOperand, operator, inputValue);
-      updateDisplay(String(result));
-      firstOperand = result;
+      firstOperand = showResult(operate(firstOperand, operator, inputValue));
     }
 
     operator = nextOperator;
@@ -64,9 +77,8 @@
       return;
     }
 
-    const inputValue = parseFloat(currentInput);
-    const result = operate(firstOperand, operator, inputValue);
-    updateDisplay(String(result));
+    const inputValue = parseFloat(currentInput) || 0;
+    showResult(operate(firstOperand, operator, inputValue));
 
     firstOperand = null;
     operator = null;
@@ -108,7 +120,10 @@
     const target = event.target;
     if (!target.classList.contains("calc-btn")) return;
 
-    if (target.classList.contains("num-btn")) {
+    if (target.dataset.value === ".") {
+      // Le "." a la classe num-btn : on le redirige vers handleDecimal (un seul point autorisé)
+      handleDecimal();
+    } else if (target.classList.contains("num-btn")) {
       handleNumber(target.textContent);
     } else if (target.classList.contains("op-btn")) {
       const op = target.textContent;

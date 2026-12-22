@@ -2,124 +2,246 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Quiz</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Profilage — Rivière, Montagne ou Ancre ? · Chimère</title>
+    <meta name="description" content="Fallen classe les individus en trois groupes : les Rivières, les Montagnes et les Ancres. À quel groupe appartenez-vous ?" />
+    <meta name="theme-color" content="#070606" />
+    <link rel="icon" href="assets/web/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Special+Elite&display=swap"
+    />
+    <link rel="stylesheet" href="./css/base.css" />
     <link rel="stylesheet" href="./css/style-profilage.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
   </head>
-  <body>
-    <nav>
-      <div class="burger" id="burger">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-      <ul id="nav-links">
-        <li><a href="auteur.html">Auteur</a></li>
-        <li><a href="livre.html">Le Livre</a></li>
-        <li><a href="personnages.html">Personnages</a></li>
-        <li><a href="immersion.html">Immersion</a></li>
-        <li><a href="index.html" id="replay-door">Accueil</a></li>
-      </ul>
-    </nav>
-    <main>
-      <section class="intro">
-        <p>
-          Fallen a répertorié les individus selon trois groupes distincts. Les
-          Rivières, Les Montagnes et les Ancres. Es-tu prêt à découvrir à quel
-          groupe tu appartiens?
-        </p>
-      </section>
+  <body class="page-profilage">
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <div class="page-curtain is-covering" aria-hidden="true"></div>
 
-      <section class="cards-section">
-        <div class="card">
-          <img src="./assets/riviere.png" alt="Image 1" />
-          <button class="toggle-btn">Voir plus</button>
-          <p class="card-text">
-            La Rivière fonctionne en miroir des émotions extérieures. Elle
-            absorbe, reflète, transforme, mais rarement pour elle-même. Elle vit
-            à travers les autres, dans une quête constante de lien, de
-            résonance, de compréhension partagée. Sa sensibilité extrême est à
-            la fois sa force et sa faille : elle devine les tensions invisibles,
-            ressent les non-dits, mais se laisse parfois submerger par
-            l’intensité des mondes qui ne sont pas les siens. Son identité peut
-            vaciller, happée par le besoin d’être aimée, vue, reconnue. Elle
-            préfère les illusions rassurantes aux vérités tranchantes, non par
-            faiblesse, mais par instinct de protection, pour ne pas blesser,
-            pour ne pas être brisée. La culpabilité l’accompagne souvent, comme
-            une ombre familière née d’une conscience morale aiguë. Dans sa
-            lumière, la Rivière incarne une compassion rare, une humanité
-            vibrante, un don de soi sans calcul. Dans son ombre, elle peut
-            sombrer dans le déni, la dépendance affective, ou la passivité,
-            jusqu’à se perdre entièrement dans les courants des autres.
-          </p>
-        </div>
-        <div class="card">
-          <img src="./assets/montagne.png" alt="Image 2" />
-          <button class="toggle-btn">Voir plus</button>
-          <p class="card-text">
-            La Montagne vit selon une logique de construction intérieure
-            méthodique. Chaque expérience devient un bloc ajouté à sa structure,
-            solide, hiérarchisée, impénétrable. Elle est tournée vers
-            l’ascension, le mérite, la maîtrise de soi, mais aussi vers une
-            quête d’ordre dans un monde qu’elle perçoit comme chaotique. Elle
-            cloisonne ses émotions, les range, les tempère, non pour les fuir,
-            mais pour ne pas faillir. La Montagne ne montre que ce qu’elle
-            choisit, valorise l’effort brut, la lucidité, et se méfie des
-            débordements émotionnels qu’elle juge instables ou inutiles.
-            Derrière sa stabilité apparente se cache une peur de la faiblesse,
-            une exigence intérieure parfois cruelle. Dans sa lumière, elle
-            incarne la rigueur, la fiabilité, un charisme calme fondé sur
-            l’exemplarité. Dans son ombre, elle peut devenir autoritaire,
-            élitiste, froide, prête à sacrifier la douceur au nom de la vérité,
-            et l’autre au nom de sa propre survie.
-          </p>
-        </div>
-        <div class="card">
-          <img src="./assets/ancre.png" alt="Image 3" />
-          <button class="toggle-btn">Voir plus</button>
-          <p class="card-text">
-            L’Ancre est un esprit forgé dans le chaos, mû par une intelligence
-            émotionnelle inversée : non pas pour ressentir, mais pour décoder,
-            dompter et survivre. Elle sacralise la vérité brute, l’endurance
-            mentale, et la rigueur absolue. Chez elle, les émotions sont
-            connues, disséquées… puis muselées avec méthode. Elle ne cherche ni
-            bonheur ni approbation, seulement la lucidité et le contrôle.
-            Méfiante par nature, elle perçoit les liens affectifs comme des
-            failles, des portes ouvertes sur la trahison ou l’instabilité.
-            L’Ancre est un psychisme marqué par le trauma et la solitude
-            choisie, indifférent à la chaleur humaine, mais intraitable face à
-            la faiblesse. Elle peut devenir stratège, impitoyable, voire
-            destructrice si le système perçu comme injuste la heurte. Dans sa
-            lumière, elle est inébranlable, stratégique, solide, imperméable à
-            la douleur. Dans son ombre, elle devient intransigeante, implacable,
-            convaincue que seule la morsure du réel forge les êtres capables de
-            tenir debout.
-          </p>
-        </div>
-      </section>
-
-      <hr />
-
-      <section class="quiz-card">
-        <h2>Êtes-vous une Rivière, une Montagne ou une Ancre ?</h2>
-        <div id="quiz-container"></div>
-        <button id="restart-button" style="display: none">
-          Recommencer le quiz
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Chimère, retour à l'accueil">
+          <img src="assets/web/logo-c.webp" alt="" width="38" height="38" />
+          <span class="brand__text"><span class="brand__name">CHIMÈRE</span><span class="brand__sub">Un roman de Nexx</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Navigation principale">
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="livre.html">Le Livre</a></li>
+            <li><a href="chimere.html">L'univers</a></li>
+            <li><a href="personnages.html">Personnages</a></li>
+            <li><a href="auteur.html">Auteur</a></li>
+            <li class="nav-cta"><a href="immersion.html"><span class="pulse-dot" aria-hidden="true"></span>Immersion</a></li>
+          </ul>
+        </nav>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu">
+          <span class="nav-toggle__lines" aria-hidden="true"></span>
         </button>
-      </section>
-      <a href="index.html" class="homepage-button" role="button"
-        >Retour à l'accueil</a
-      >
-      <footer class="site-footer">
-        <div class="footer-content">
-          <p>&copy; 2025 Chimère. Tous droits réservés.</p>
-          <p>
-            Créé avec <span class="blood-heart">❤️</span> dans les ténèbres.
-          </p>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <nav aria-label="Navigation mobile">
+        <ol>
+          <li style="--i: 0"><a href="index.html">Accueil</a></li>
+          <li style="--i: 1"><a href="livre.html">Le Livre</a></li>
+          <li style="--i: 2"><a href="chimere.html">L'univers</a></li>
+          <li style="--i: 3"><a href="personnages.html">Personnages</a></li>
+          <li style="--i: 4"><a href="auteur.html">Auteur</a></li>
+          <li style="--i: 5"><a href="profilage.html" aria-current="page">Profilage</a></li>
+          <li style="--i: 6"><a href="immersion.html">Immersion</a></li>
+        </ol>
+      </nav>
+      <p class="mobile-menu__foot">« Tuer, tu hais, tu es. »</p>
+    </div>
+
+    <main id="contenu" tabindex="-1">
+      <section class="prof-head page-top" aria-labelledby="prof-title">
+        <div class="prof-head__bg" aria-hidden="true"></div>
+        <div class="container">
+          <header class="section-head section-head--center" data-reveal>
+            <p class="overline">Profilage</p>
+            <h1 class="title-lg" id="prof-title">Rivière, Montagne ou <em>Ancre</em> ?</h1>
+            <p class="lead prof-head__lead">
+              Fallen a répertorié les individus selon trois groupes distincts : les Rivières, les
+              Montagnes et les Ancres. Es-tu prêt à découvrir à quel groupe tu appartiens ?
+            </p>
+            <a class="btn btn--blood" href="#test"><span>Passer le test</span></a>
+          </header>
         </div>
-      </footer>
+      </section>
+
+      <!-- ============ LES TROIS GROUPES ============ -->
+      <section class="groups" aria-label="Les trois groupes">
+        <div class="container groups__grid">
+          <article class="group" id="profil-riviere" data-reveal>
+            <div class="group__img">
+              <img src="assets/web/riviere.webp" alt="Symbole de la Rivière" width="1024" height="1024" loading="lazy" />
+            </div>
+            <div class="group__body">
+              <p class="group__n">Groupe I</p>
+              <h2 class="group__name">La Rivière</h2>
+              <p class="group__tagline">Elle absorbe, reflète, transforme.</p>
+              <details class="group__more">
+                <summary>Lire le profil</summary>
+                <p>
+                  La Rivière fonctionne en miroir des émotions extérieures. Elle absorbe, reflète,
+                  transforme, mais rarement pour elle-même. Elle vit à travers les autres, dans une quête
+                  constante de lien, de résonance, de compréhension partagée. Sa sensibilité extrême est à
+                  la fois sa force et sa faille : elle devine les tensions invisibles, ressent les
+                  non-dits, mais se laisse parfois submerger par l’intensité des mondes qui ne sont pas
+                  les siens.
+                </p>
+                <p>
+                  Son identité peut vaciller, happée par le besoin d’être aimée, vue, reconnue. Elle
+                  préfère les illusions rassurantes aux vérités tranchantes, non par faiblesse, mais par
+                  instinct de protection, pour ne pas blesser, pour ne pas être brisée. La culpabilité
+                  l’accompagne souvent, comme une ombre familière née d’une conscience morale aiguë.
+                </p>
+                <p>
+                  <strong>Dans sa lumière</strong>, la Rivière incarne une compassion rare, une humanité
+                  vibrante, un don de soi sans calcul. <strong>Dans son ombre</strong>, elle peut sombrer
+                  dans le déni, la dépendance affective ou la passivité, jusqu’à se perdre entièrement
+                  dans les courants des autres.
+                </p>
+              </details>
+            </div>
+          </article>
+
+          <article class="group" id="profil-montagne" data-reveal>
+            <div class="group__img">
+              <img src="assets/web/montagne.webp" alt="Symbole de la Montagne" width="1024" height="1024" loading="lazy" />
+            </div>
+            <div class="group__body">
+              <p class="group__n">Groupe II</p>
+              <h2 class="group__name">La Montagne</h2>
+              <p class="group__tagline">Elle construit, cloisonne, s’élève.</p>
+              <details class="group__more">
+                <summary>Lire le profil</summary>
+                <p>
+                  La Montagne vit selon une logique de construction intérieure méthodique. Chaque
+                  expérience devient un bloc ajouté à sa structure, solide, hiérarchisée, impénétrable.
+                  Elle est tournée vers l’ascension, le mérite, la maîtrise de soi, mais aussi vers une
+                  quête d’ordre dans un monde qu’elle perçoit comme chaotique.
+                </p>
+                <p>
+                  Elle cloisonne ses émotions, les range, les tempère, non pour les fuir, mais pour ne pas
+                  faillir. La Montagne ne montre que ce qu’elle choisit, valorise l’effort brut, la
+                  lucidité, et se méfie des débordements émotionnels qu’elle juge instables ou inutiles.
+                  Derrière sa stabilité apparente se cache une peur de la faiblesse, une exigence
+                  intérieure parfois cruelle.
+                </p>
+                <p>
+                  <strong>Dans sa lumière</strong>, elle incarne la rigueur, la fiabilité, un charisme
+                  calme fondé sur l’exemplarité. <strong>Dans son ombre</strong>, elle peut devenir
+                  autoritaire, élitiste, froide, prête à sacrifier la douceur au nom de la vérité, et
+                  l’autre au nom de sa propre survie.
+                </p>
+              </details>
+            </div>
+          </article>
+
+          <article class="group" id="profil-ancre" data-reveal>
+            <div class="group__img">
+              <img src="assets/web/ancre.webp" alt="Symbole de l’Ancre" width="800" height="1200" loading="lazy" />
+            </div>
+            <div class="group__body">
+              <p class="group__n">Groupe III</p>
+              <h2 class="group__name">L’Ancre</h2>
+              <p class="group__tagline">Elle décode, dompte, survit.</p>
+              <details class="group__more">
+                <summary>Lire le profil</summary>
+                <p>
+                  L’Ancre est un esprit forgé dans le chaos, mû par une intelligence émotionnelle
+                  inversée : non pas pour ressentir, mais pour décoder, dompter et survivre. Elle
+                  sacralise la vérité brute, l’endurance mentale et la rigueur absolue. Chez elle, les
+                  émotions sont connues, disséquées… puis muselées avec méthode. Elle ne cherche ni
+                  bonheur ni approbation, seulement la lucidité et le contrôle.
+                </p>
+                <p>
+                  Méfiante par nature, elle perçoit les liens affectifs comme des failles, des portes
+                  ouvertes sur la trahison ou l’instabilité. L’Ancre est un psychisme marqué par le trauma
+                  et la solitude choisie, indifférent à la chaleur humaine, mais intraitable face à la
+                  faiblesse. Elle peut devenir stratège, impitoyable, voire destructrice si le système
+                  perçu comme injuste la heurte.
+                </p>
+                <p>
+                  <strong>Dans sa lumière</strong>, elle est inébranlable, stratégique, solide,
+                  imperméable à la douleur. <strong>Dans son ombre</strong>, elle devient intransigeante,
+                  implacable, convaincue que seule la morsure du réel forge les êtres capables de tenir
+                  debout.
+                </p>
+              </details>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ LE TEST ============ -->
+      <section class="section test" id="test" aria-labelledby="test-title">
+        <div class="container">
+          <header class="section-head section-head--center" data-reveal>
+            <p class="overline">Interrogatoire</p>
+            <h2 class="title-lg" id="test-title">Fallen t’observe. <em>Réponds.</em></h2>
+          </header>
+
+          <div class="interro" data-reveal>
+            <div class="interro__meta">
+              <p id="interro-step">Question 01 / 06</p>
+              <p class="interro__hint">Aucune bonne réponse. Seulement la tienne.</p>
+            </div>
+            <div class="interro__progress" aria-hidden="true"><span id="interro-bar"></span></div>
+            <div id="quiz-container" aria-live="polite"></div>
+            <div class="interro__foot">
+              <button id="back-button" class="link-arrow link-arrow--back" type="button" hidden>Question précédente</button>
+              <button id="restart-button" class="btn btn--ghost" type="button" hidden>Recommencer le test</button>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <script src="./js/script-profilage.js"></script>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html" aria-label="Chimère, retour à l'accueil">
+              <img src="assets/web/logo-c.webp" alt="" width="38" height="38" />
+              <span class="brand__text"><span class="brand__name">CHIMÈRE</span><span class="brand__sub">Un roman de Nexx</span></span>
+            </a>
+            <p>Un thriller sombre et poétique sur les abîmes de l'âme humaine.</p>
+          </div>
+          <div class="footer-col">
+            <h3>Explorer</h3>
+            <ul>
+              <li><a href="livre.html">Le Livre</a></li>
+              <li><a href="chimere.html">L'univers</a></li>
+              <li><a href="personnages.html">Personnages</a></li>
+              <li><a href="auteur.html">Auteur</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>L'enquête</h3>
+            <ul>
+              <li><a href="immersion.html">Immersion</a></li>
+              <li><a href="profilage.html">Profilage</a></li>
+              <li><a href="archive.html">Session d'Aaron</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2025 Chimère — Nexx. Tous droits réservés.</span>
+          <span>Créé dans les <span class="blood">ténèbres</span>.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./js/site.js" defer></script>
+    <script src="./js/script-profilage.js" defer></script>
   </body>
 </html>

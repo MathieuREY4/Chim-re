@@ -1218,3 +1218,77 @@ body.intro-open .hero * {
     transform: none;
   }
 }
+
+/* =====================================================================
+   TÉLÉPHONE / TABLETTE : porte et hero stabilisés
+   ===================================================================== */
+@media (pointer: coarse), (max-width: 760px) {
+  /* Tant que la porte est affichée, le hero (caché derrière) ne s'anime pas :
+     il démarre quand on entre */
+  html.intro-pending .hero,
+  html.intro-pending .hero *,
+  html.intro-pending .hero::before,
+  body.intro-open .hero,
+  body.intro-open .hero *,
+  body.intro-open .hero::before {
+    animation-play-state: paused !important;
+  }
+
+  /* Porte : calques préparés pour le GPU, et plus de flou animé à l'entrée */
+  .intro__scene,
+  .door {
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+  .intro__scene {
+    transition: transform 1.9s cubic-bezier(0.55, 0, 0.3, 1), opacity 1.9s;
+  }
+  .intro.is-entering .intro__scene {
+    filter: none;
+    opacity: 0.6;
+  }
+  .intro__knock span {
+    filter: none;
+  }
+
+  /* Titre : l'espacement des lettres ne bouge plus (il élargissait le titre
+     et faisait sauter la mise en page) ; seuls l'opacité et le flou s'animent */
+  .hero__title-word {
+    letter-spacing: 0.1em;
+    filter: none;
+    animation-name: title-in-m;
+  }
+  @keyframes title-in-m {
+    from { opacity: 0; transform: translate3d(0, 0.08em, 0); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Pluie : déplacée par le GPU au lieu d'être redessinée à chaque image */
+  .hero__rain {
+    background: none;
+    animation: none;
+    overflow: hidden;
+  }
+  .hero__rain::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -900px;
+    bottom: 0;
+    background-image:
+      repeating-linear-gradient(100deg, transparent 0 22px, rgba(220, 220, 230, 0.5) 22px 23px, transparent 23px 70px),
+      repeating-linear-gradient(100deg, transparent 0 41px, rgba(220, 220, 230, 0.3) 41px 42px, transparent 42px 110px);
+    background-size: 140px 180px, 230px 300px;
+    animation: rain-m 2.75s linear infinite;
+    will-change: transform;
+  }
+  @keyframes rain-m {
+    to { transform: translate3d(0, 900px, 0); }
+  }
+
+  /* Halo : même pulsation, sans recalcul du flou */
+  .hero::before {
+    will-change: transform, opacity;
+  }
+}

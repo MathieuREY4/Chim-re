@@ -4,118 +4,326 @@ const SCAN_TOTAL_MS = 10000;
 const ENABLE_SOUNDS = true;
 
 // ------------------ Données mails ------------------
+// Chaque mail de la boîte de réception peut proposer plusieurs réponses :
+//   replies: [{ label, text, follow }]
+//   - label  : le choix tel qu'il apparaît sur le bouton
+//   - text   : la réponse envoyée (versée dans « Mails envoyés »)
+//   - follow : (facultatif) la réaction de l'expéditeur, reçue quelques
+//              dizaines de secondes plus tard : { delay (s), sender, subject, body, replies? }
+// L'affaire : l'incendie de l'orphelinat Saint-Joseph, nuit du 11 au 12/11/2056.
+// Aaron vient d'arriver à Golza ; nous sommes le 13/11/2056.
+const MAIL_DAY = "13/11/2056";
 const mails = {
   inbox: {
     1: {
-      sender: "Admin",
-      date: "03/09/2025, 14:00",
-      subject: "Mise à jour sur Fallen",
-      body: "Agent Selina, Vous trouverez sur votre bureau plusieurs onglets utilisables.<br><br> - L'onglet 'Rapports' Vous donneras accès à l'avancée de l'enquête.<br><br> - L'onglet 'Boite mail' vous donnera certaines informations importantes pour votre enquête.<br><br> - L'onglet 'Photos' contient des images liées à l'enquête que vous devrait glisser/déposer dans l'onglet 'Analyse' afin de procéder aux retouches.<br><br> - L'onglet 'Orphelinat' est un fichier sécurisé que vous devez réussir à ouvrir en trouvant le bon mot de passe.<br><br> - L'onglet 'corbeille' contient peut-être des choses intéressantes. Ou pas.<br><br> - L'onglet 'Chat sécurisé' sera votre point de départ idéal pour débuter votre immersion. Il simulera un échange dans lequel vous aurez seulement besoin de cliquer sur 'Répondre' lorsque votre interlocuteur aura répondu.<br><br> - L'onglet 'Carte de la ville' vous aidera à mieux situer l'enquête et vous donnera probablement quelques pistes.<br><br> - l'onglet 'Terminal' sera votre meilleur ami pour résoudre l'enquête. Il vous permettra de naviguer dans les fichiers afin de récolter de précieux indices.<br><br> - L'onglet 'Notes' contient un bloc note ordinaire afin de faciliter votre immersion et de pouvoir écrire vos notes tout au long de votre enquête.<br><br> - Les onglets 'Morpion' et 'Snake' Sont simplement là pour vous divertir un peu lors de vos pauses.<br><br> - l'onglet calculatrice vous aidera à... réviser vos multiplications?<br><br> - L'onglet 'Analyse' vous permettra de retoucher les images importées directement depuis l'onglet 'Photos'.<br><br> - L'onglet 'Eteindre' vous déconnectera directement de la session. Pas d'inquiétude : votre progression est sauvegardée sur ce poste.",
-      reply:
-        "Merci pour les informations. Je me familiarise avec l'interface et je débute l'enquête.",
-      replied: false,
+      sender: "Agent 313",
+      date: "13/11/2056, 03:31",
+      subject: "Les rapports arrondissent",
+      body: "Chef Sélina,<br><br>Demain, ils vous diront que c’est un accident. Ils vous diront que la chapelle était vétuste, que l’installation électrique datait d’un autre siècle, et que les rapports ne mentent pas.<br><br>Les rapports ne mentent pas : ils <em>arrondissent</em>. Une heure estimée n’est pas une heure constatée. Ne croyez que ce que vous verrez de vos propres yeux.<br><br>Ne cherchez pas qui je suis.<br><br>— 313",
+      replies: [
+        {
+          label: "« Qui êtes-vous ? »",
+          text: "Qui êtes-vous, et comment avez-vous eu cette adresse ?",
+          follow: {
+            delay: 40,
+            sender: "Agent 313",
+            subject: "RE: Les rapports arrondissent",
+            body: "Quelqu’un qui a déjà vu brûler un dossier, il y a longtemps.<br><br>Le Commandement lit vos mails, chef. Ne me répondez plus ici. Si je dois vous parler, je saurai vous trouver.",
+          },
+        },
+        {
+          label: "« Je ne travaille pas avec des anonymes. »",
+          text: "Je ne travaille pas avec des anonymes. Identifiez-vous ou cessez de m’écrire.",
+          follow: {
+            delay: 40,
+            sender: "Agent 313",
+            subject: "RE: Les rapports arrondissent",
+            body: "Vous travaillez déjà avec un anonyme, chef.<br><br>Il vous a écrit avant moi. Relisez votre messagerie chiffrée.",
+          },
+        },
+        {
+          label: "Transférer au Commandement",
+          text: "[Transféré au Commandement] Mail anonyme reçu cette nuit. Merci de faire identifier l’expéditeur.",
+          follow: {
+            delay: 55,
+            sender: "Le Commandement",
+            subject: "RE: [Transféré] Les rapports arrondissent",
+            body: "Chef d’unité Sélina,<br><br>Aucun message de ce type n’a transité par nos serveurs cette nuit. Le mail que vous nous transférez n’existe pas.<br><br>Nous vous invitons à vous reposer.<br><br>— Le Commandement",
+          },
+        },
+      ],
       read: false,
     },
     2: {
       sender: "Earl",
-      date: "03/09/2025, 14:15",
-      subject: "Rappel de procédure",
-      body: "Aaron,<br> Merci de me fournir un rapport détaillé sur l'enquête Fallen dans les plus brefs délais. Des renforts vous ont été affectés et arriveront au central de Golza dès demain. Il est temps de conclure cette affaire qui a assez durée.",
-      reply:
-        "Je vous ferez parvenir mon rapport au plus vite. Nous suivons une piste intéressante.",
-      replied: false,
+      date: "13/11/2056, 08:40",
+      subject: "Saint-Joseph · je veux un rapport ce soir",
+      body: "Aaron,<br><br>Tu viens à peine de poser tes cartons à Golza et tu as déjà le dossier le plus pourri de la ville sur ton bureau. Un orphelinat qui brûle en pleine nuit, une gérante injoignable et la presse qui campe devant la grille.<br><br>Le Commandement veut un classement en accident avant le week-end. Moi, je veux un rapport : net, propre, sans bavure. Ce soir.<br><br>Ne me fais pas regretter de t’avoir fait venir.<br><br>Earl",
+      replies: [
+        {
+          label: "« Vous l’aurez ce soir. »",
+          text: "Vous aurez mon rapport ce soir.",
+          follow: {
+            delay: 45,
+            sender: "Earl",
+            subject: "RE: Saint-Joseph · je veux un rapport ce soir",
+            body: "Bien.<br><br>Et Aaron : si tu trouves quelque chose qui ne colle pas, c’est à moi que tu le dis. À moi, et à personne d’autre. Pas même à ton équipe.",
+          },
+        },
+        {
+          label: "« Un accident ? Une chapelle vide, à 2 h du matin ? »",
+          text: "Un accident ? Le feu part d’une chapelle vide, en pleine nuit, et on veut classer avant d’avoir ouvert les scellés ?",
+          follow: {
+            delay: 45,
+            sender: "Earl",
+            subject: "RE: Saint-Joseph · je veux un rapport ce soir",
+            body: "Je sais lire un rapport, Aaron.<br><br>Je te demande seulement d’être sûr de toi avant de faire des vagues. À Golza, les vagues reviennent toujours sur ceux qui les font.",
+          },
+        },
+        {
+          label: "« Je ne classerai rien sans les pièces. »",
+          text: "Je ne classerai rien tant que je n’aurai pas vu chaque pièce du dossier.",
+          follow: {
+            delay: 45,
+            sender: "Earl",
+            subject: "RE: Saint-Joseph · je veux un rapport ce soir",
+            body: "Tu n’as pas changé. C’est pour ça que je t’ai choisi.<br><br>Mais ça, tu ne le dis qu’à moi. Compris ?",
+          },
+        },
+      ],
       read: false,
     },
     3: {
       sender: "Carl",
-      date: "03/09/2025, 15:00",
-      subject: "Rapport intermédiaire",
-      body: "Vous avez besoin de vous détendre chef. On se fait un petit morpion à la pause? Si je me souviens bien, le score est de 28 à 14 pour moi! ",
-      reply:
-        "Tu es au courant que ton bureau est en face du miens, et que je vois ton sourire en coin? On jouera quand cette affaire sera bouclée. Maintenant je vais me lever, et te mettre une tape sur la tête, andouille.",
-      replied: false,
+      date: "13/11/2056, 09:02",
+      subject: "Pause ?",
+      body: "Vous avez besoin de vous détendre, chef. On se fait un petit morpion à la pause ? Si je me souviens bien, le score est de 28 à 14 pour moi !<br><br>(Et sans vouloir vous vexer, vous avez une tête à avoir dormi dans la voiture.)",
+      replies: [
+        {
+          label: "« Je vais te mettre une tape sur la tête. »",
+          text: "Tu es au courant que ton bureau est en face du mien, et que je vois ton sourire en coin ? On jouera quand cette affaire sera bouclée. Maintenant je vais me lever, et te mettre une tape sur la tête, andouille.",
+          follow: {
+            delay: 35,
+            sender: "Carl",
+            subject: "RE: Pause ?",
+            body: "Aïe. Ok, ok.<br><br>Mais je note : vous avez peur de perdre. 29 à 14, par forfait.",
+          },
+        },
+        {
+          label: "« Pas le temps. Trouve-moi la gérante. »",
+          text: "Pas le temps, Carl. Trouve-moi tout ce que tu peux sur la gérante de Saint-Joseph.",
+          follow: {
+            delay: 50,
+            sender: "Carl",
+            subject: "RE: Pause ?",
+            body: "Chef, c’est dingue : son nom n’apparaît nulle part dans le rapport des pompiers. Juste « la gérante ».<br><br>Par contre, quelqu’un l’a forcément appelée cette nuit-là. Regardez la main courante sur l’intranet, ils notent tout, même les appels qui ne servent à rien.<br><br>Et une fois que vous avez un nom, le fichier central veut le <strong>prénom et le nom</strong>. Il est capricieux.",
+          },
+        },
+      ],
       read: false,
     },
     4: {
       sender: "Police scientifique – Commissariat de Golza",
-      date: "03/09/2025, 15:30",
-      subject: "Pièces à convictions",
-      body: "Bonjour M. SELINA,<br> Vous trouverez dans votre outil 'Photos' les pièces à convictions que vous avez demandé.<br> En vous en souhaitant bonne réception.<br><br> Dr. Léa Martin",
-      reply:
-        "Bonjour,<br> Je vous remercie pour votre réactivité.<br><br> cdt<br> Aaron.",
-      replied: false,
+      date: "13/11/2056, 09:30",
+      subject: "Pièces à conviction · affaire SJ",
+      body: "Bonjour M. Sélina,<br><br>Les photos des pièces saisies à Saint-Joseph sont dans votre outil « Pièces ». Plusieurs fichiers ont souffert pendant le transfert : glissez-les dans l’outil d’analyse pour les reconstituer.<br><br>Six scellés ont été placés. Le jerrican retrouvé dans la chapelle part en analyse ce matin.<br><br>Dr Léa Martin<br>PTS Golza",
+      replies: [
+        {
+          label: "« Merci pour votre réactivité. »",
+          text: "Bonjour,<br>Je vous remercie pour votre réactivité.<br><br>Cdt,<br>Aaron",
+        },
+        {
+          label: "« Le jerrican en priorité absolue. »",
+          text: "Merci. Passez le jerrican en priorité absolue, et appelez-moi dès que vous avez quelque chose.",
+          follow: {
+            delay: 50,
+            sender: "Police scientifique – Commissariat de Golza",
+            subject: "RE: Pièces à conviction · affaire SJ",
+            body: "C’est déjà le cas, chef. Je vous laisserai un message vocal dès que le labo a fini.<br><br>Petite précision : la messagerie vocale du commissariat ajoute encore des tonalités bizarres à la fin des messages. Le service technique dit que c’est « normal ». Écoutez jusqu’au bout.<br><br>L. M.",
+          },
+        },
+      ],
       read: false,
     },
     5: {
-      sender: "Agent 313",
-      date: "03/09/2025, 16:00",
-      subject: "Nouvelle directive",
-      body: "Tous les agents sont priés de transmettre leurs observations avant 18h. Classement top secret.",
-      reply: "Mes rapports seront envoyés avant l'heure limite.",
-      replied: false,
+      sender: "Vidéoprotection urbaine",
+      date: "13/11/2056, 08:15",
+      subject: "Caméras du parvis Saint-Joseph",
+      body: "Chef d’unité,<br><br>Les enregistrements des caméras <strong>CAM-SJ-01</strong> (grille) et <strong>CAM-SJ-02</strong> (chapelle) pour la nuit du 11 au 12/11 sont conservés 72 heures, puis écrasés automatiquement.<br><br>Leur consultation nécessite une réquisition. Elle vous sera accordée dès qu’un élément du dossier établira qu’une personne était présente sur les lieux cette nuit-là.<br><br>— Centre de supervision urbain de Golza",
+      replies: [
+        {
+          label: "« Bloquez l’effacement. »",
+          text: "Bloquez l’effacement automatique de ces archives. Réquisition à suivre.",
+          follow: {
+            delay: 45,
+            sender: "Vidéoprotection urbaine",
+            subject: "RE: Caméras du parvis Saint-Joseph",
+            body: "Effacement suspendu pour 48 h.<br><br>Pour information : une autre demande de consultation a été déposée sur ces deux caméras hier à 03:14. Elle a été refusée. Le demandeur n’a pas laissé de matricule.",
+          },
+        },
+        {
+          label: "« Bien noté. »",
+          text: "Bien noté, merci.",
+        },
+      ],
       read: false,
     },
     6: {
-      sender: "Service de surveillance",
-      date: "03/09/2025, 16:45",
-      subject: "Signalement suspect",
-      body: "Un individu non identifié a été observé dans le quartier Nord. Vigilance maximale.",
-      reply: "J'ai alerté les équipes sur place. Vigilance accrue.",
-      replied: false,
+      sender: "Dr Émilie Dubois – Médecine légale",
+      date: "13/11/2056, 07:55",
+      subject: "Saint-Joseph",
+      body: "Aaron,<br><br>J’ai été appelée à 2 h 50 pour Saint-Joseph. Vingt minutes plus tard, on m’a rappelée : « Inutile de vous déplacer, docteur. Aucune victime. »<br><br>En vingt ans de métier, on ne m’a jamais décommandée avant que les pompiers aient fini leur travail. Et je ne sais pas qui a passé ce second appel : numéro masqué.<br><br>Émilie",
+      replies: [
+        {
+          label: "« Tu as l’heure exacte du second appel ? »",
+          text: "Tu peux me donner l’heure exacte de ce second appel ?",
+          follow: {
+            delay: 50,
+            sender: "Dr Émilie Dubois – Médecine légale",
+            subject: "RE: Saint-Joseph",
+            body: "03:11, d’après mon journal d’appels.<br><br>Une minute avant que quelqu’un n’ouvre une session sur ton poste, cette même nuit, si j’en crois ce qui se raconte à la DSI.<br><br>Fais attention à toi, Aaron.",
+          },
+        },
+        {
+          label: "« Garde ça pour toi. »",
+          text: "Merci, Émilie. Garde ça pour toi pour l’instant.",
+          follow: {
+            delay: 45,
+            sender: "Dr Émilie Dubois – Médecine légale",
+            subject: "RE: Saint-Joseph",
+            body: "Évidemment.<br><br>Mais je l’ai noté dans mon registre. Ce qui est écrit reste écrit, même quand on brûle les murs autour.",
+          },
+        },
+      ],
       read: false,
     },
     7: {
       sender: "Le Commandement",
-      date: "03/09/2025, 17:00",
-      subject: "Analyse vidéo",
-      body: "Caméras du secteur 12 : mouvements suspects enregistrés à 02h43.",
-      reply: "J'analyse les enregistrements vidéo du secteur 12.",
-      replied: false,
+      date: "13/11/2056, 10:00",
+      subject: "Directive · affaire UECS-2056-04-SJ",
+      body: "Chef d’unité Sélina,<br><br>Le Commandement prend acte de votre affectation au dossier Saint-Joseph. Les premiers éléments orientent vers un <strong>incident accidentel</strong> (installation électrique de la chapelle).<br><br>Toute communication avec la presse est proscrite. Toute demande d’accès à des archives classées PVDS devra nous être adressée au préalable.<br><br>— Le Commandement",
+      replies: [
+        {
+          label: "« Bien reçu. »",
+          text: "Bien reçu.",
+        },
+        {
+          label: "« Le rapport ne parle d’aucune installation électrique. »",
+          text: "Le rapport des pompiers ne mentionne aucune installation électrique dans la chapelle. Sur quels éléments repose cette orientation ?",
+          follow: {
+            delay: 60,
+            sender: "Le Commandement",
+            subject: "RE: Directive · affaire UECS-2056-04-SJ",
+            body: "Chef d’unité Sélina,<br><br>Votre remarque a été versée à votre dossier personnel.<br><br>— Le Commandement",
+          },
+        },
+      ],
       read: false,
     },
     8: {
-      sender: "Agent 313",
-      date: "03/09/2025, 17:15",
-      subject: "Confirmation",
-      body: "Fallen a été localisé près de l'ancienne usine. Aucune activité inhabituelle détectée par drones.",
-      reply: "Bien reçu. On continue la surveillance de la zone.",
-      replied: false,
+      sender: "Kylia Sélina",
+      date: "13/11/2056, 07:20",
+      subject: "papa",
+      body: "Coucou,<br><br>Ce matin il y avait un truc bizarre sous l’essuie-glace de la voiture. Une feuille pliée en quatre, avec juste écrit <strong>735</strong> dessus. Rien d’autre.<br><br>Abby dit que c’est sûrement une pub ou un délire de lycéens. Je l’ai mise dans la boîte à gants.<br><br>Tu rentres ce soir ? Maman a fait des lasagnes.<br><br>Kylia",
+      replies: [
+        {
+          label: "« Ne touche plus à rien. »",
+          text: "Ne touche plus à cette feuille, ma puce. Je m’en occupe ce soir. Et ne monte dans la voiture qu’avec maman.",
+          follow: {
+            delay: 45,
+            sender: "Kylia Sélina",
+            subject: "RE: papa",
+            body: "Ok… tu me fais un peu peur là.<br><br>Je la laisse où elle est. Promis.",
+          },
+        },
+        {
+          label: "« Sûrement une blague. »",
+          text: "Sûrement une blague. Garde-moi des lasagnes, je rentre dès que je peux. Bisous.",
+          follow: {
+            delay: 45,
+            sender: "Kylia Sélina",
+            subject: "RE: papa",
+            body: "Ok !<br><br>Abby dit que 735, c’est le numéro de Fallen. Elle est un peu obsédée par lui, tu sais. Elle le dessine partout, même sur ses cahiers.<br><br>Bref. À ce soir.",
+          },
+        },
+      ],
       read: false,
     },
     9: {
-      sender: "Service de surveillance",
-      date: "03/09/2025, 18:00",
-      subject: "Compte rendu",
-      body: "Patrouilles renforcées sur tous les points d'entrée du quartier Est.",
-      reply: "Compris, j'assure le renforcement des patrouilles.",
-      replied: false,
+      sender: "Lucie Sélina",
+      date: "12/11/2056, 22:47",
+      subject: "Tu rentres ?",
+      body: "Mon cœur,<br><br>Kylia t’a attendu pour dîner. Elle ne le dira pas, mais elle a du mal, ici : nouvelle ville, nouveau lycée, pas encore d’amis à part Abby… Elle a juste besoin de te voir un peu.<br><br>Je sais que cette affaire est importante. Mange quelque chose, au moins.<br><br>Je t’aime.<br>Lucie",
+      replies: [
+        {
+          label: "« Je rentre dès que je peux. »",
+          text: "Je rentre dès que je peux. Embrasse-la pour moi. Je t’aime.",
+          follow: {
+            delay: 40,
+            sender: "Lucie Sélina",
+            subject: "RE: Tu rentres ?",
+            body: "Elle dort. Je lui ai dit que tu l’embrassais, elle a souri.<br><br>Fais attention à toi, d’accord ?",
+          },
+        },
+        {
+          label: "« Ne m’attendez pas. »",
+          text: "Ne m’attendez pas, la nuit va être longue. Fermez bien la porte.",
+          follow: {
+            delay: 40,
+            sender: "Lucie Sélina",
+            subject: "RE: Tu rentres ?",
+            body: "D’accord.<br><br>C’est drôle, tu me dis de fermer la porte. Il y a une voiture garée en face de la maison depuis une heure, phares éteints. Elle vient de partir.<br><br>Ce n’est sûrement rien. Rentre vite.",
+          },
+        },
+      ],
       read: false,
     },
     10: {
-      sender: "Le Commandement",
-      date: "03/09/2025, 18:30",
-      subject: "Message interne",
-      body: "Coordination avec les agents de terrain : surveillance discrète recommandée.",
-      reply: "La coordination avec les agents est en place.",
-      replied: false,
+      sender: "DSI – Support GPD-OS",
+      date: "12/11/2056, 18:05",
+      subject: "Votre nouveau poste GPD-OS",
+      body: "Chef Sélina,<br><br>Bienvenue au commissariat central de Golza. Voici les outils installés sur votre poste GPD-4471 :<br><br>- <strong>Rapports</strong> : les rapports d’enquête de l’unité.<br>- <strong>Messagerie</strong> : vos mails. Certains appellent une réponse ; à vous de choisir laquelle.<br>- <strong>Chat chiffré</strong> : la messagerie sécurisée de l’unité.<br>- <strong>Carnet d’enquête</strong> et <strong>Mur d’enquête</strong> : vos pistes, vos indices, vos déductions.<br>- <strong>Intranet</strong>, <strong>Fichier central</strong>, <strong>Téléphonie</strong>, <strong>Écoutes</strong> et <strong>Caméras</strong> : les bases de la police de Golza. Certaines exigent une authentification.<br>- <strong>Pièces</strong> et <strong>Analyse</strong> : glissez une pièce dans l’outil d’analyse pour la retoucher.<br>- <strong>Carte</strong> : pour situer l’enquête.<br>- <strong>Terminal</strong> : votre meilleur ami pour fouiller les fichiers du poste.<br>- <strong>Orphelinat</strong> : un dossier sécurisé, verrouillé par mot de passe.<br>- <strong>Corbeille</strong> : elle contient peut-être des choses intéressantes. Ou pas.<br>- <strong>Notes</strong> : un bloc-notes ordinaire.<br>- <strong>Calculatrice</strong> : pour… réviser vos multiplications ?<br>- <strong>Morpion</strong> et <strong>Snake</strong> : pour vos pauses.<br>- <strong>Sentinelle</strong> : la sécurité du poste. Ne la désactivez jamais.<br><br>Votre progression est sauvegardée sur ce poste.<br><br>— Support GPD-OS, poste 2200",
+      replies: [
+        {
+          label: "« Merci, je prends en main. »",
+          text: "Merci pour les informations. Je me familiarise avec l’interface et je débute l’enquête.",
+        },
+        {
+          label: "« Qui d’autre a accès à mon poste ? »",
+          text: "Qui d’autre que moi peut accéder à ce poste, y compris à distance ?",
+          follow: {
+            delay: 50,
+            sender: "DSI – Support GPD-OS",
+            subject: "RE: Votre nouveau poste GPD-OS",
+            body: "Personne en dehors de la DSI, chef.<br><br>… Vous me faites vérifier, du coup. Votre journal de connexions montre une session ouverte dans la nuit du 11 au 12, à 03:12 depuis l’adresse <strong>10.66.6.13</strong>.<br><br>Ce n’est pas nous. Cette adresse n’existe pas dans notre plan réseau.",
+          },
+        },
+      ],
       read: false,
     },
   },
   sent: {
     1: {
       sender: "Selina",
-      date: "03/09/2025, 14:05",
-      subject: "RE: Mise à jour sur Fallen",
-      body: "Merci pour les informations. Je me familiarise avec l'interface et je débute l'enquête.",
+      date: "11/11/2056, 18:30",
+      subject: "Arrivée à Golza",
+      body: "Earl,<br><br>Nous sommes installés. Kylia boude, Lucie déballe les cartons, et moi je découvre un bureau qui sent encore la peinture fraîche.<br><br>L’unité sera opérationnelle dès demain matin.<br><br>Aaron",
       read: true,
     },
   },
   spam: {
     1: {
       sender: "Pub@spamsite.com",
-      date: "03/09/2025, 13:00",
+      date: "12/11/2056, 13:00",
       subject: "Gagnez 1.000.000$",
       body: "Pour recevoir un million de dollars, veuillez cliquer sur ce lien : <a href='#'>Lien malveillant</a>",
+      read: false,
+    },
+    2: {
+      sender: "Golza Immo",
+      date: "12/11/2056, 16:20",
+      subject: "Nouveaux arrivants : vivez au calme près des quais",
+      body: "Bienvenue à Golza ! Découvrez nos lofts avec vue sur le port, à deux pas du quai 7. Quartier calme, voisinage discret, personne ne pose de questions.<br><br><a href='#'>Voir les annonces</a>",
       read: false,
     },
   },
@@ -133,7 +341,7 @@ function saveMails() {
     ids.forEach((id) => {
       const m = mails[folder] && mails[folder][id];
       if (!m) st.removed.push(folder + "/" + id);
-      else st.flags[folder + "/" + id] = { read: !!m.read, replied: !!m.replied, ignored: !!m.ignored };
+      else st.flags[folder + "/" + id] = { read: !!m.read, replied: !!m.replied, ignored: !!m.ignored, choice: m.choice };
     })
   );
   Object.values(mails.sent || {}).forEach((m) => m._added && st.sent.push(m));
@@ -148,6 +356,7 @@ function saveMails() {
     if (!m) return;
     m.read = fl.read;
     m.replied = fl.replied;
+    if (fl.choice != null) m.choice = fl.choice;
     if (fl.ignored && !m.ignored) {
       m.ignored = true;
       m.body = (m.body || "") + "<br><em>— Ignoré par l'utilisateur</em>";
@@ -207,54 +416,47 @@ const escapeHTML = (str) => {
 };
 
 // ------------------ Display mail content ------------------
+// Réponses possibles d'un mail (ancien format : une seule réponse « reply »)
+const repliesOf = (mail) => mail.replies || (mail.reply ? [{ label: "Répondre", text: mail.reply }] : []);
+
 const displayMailContent = (mail, id, folder) => {
   if (!mail) return;
-  let bodyHTML = mail.body || "";
-  let replyHTML = mail.reply || "";
+  const replies = folder === "inbox" ? repliesOf(mail) : [];
+  const chosen = mail.replied ? replies[mail.choice || 0] : null;
   let content = `<div class="mail-header">
-      <h3>De: ${escapeHTML(mail.sender)}<br>Sujet: ${escapeHTML(
-    mail.subject
-  )}<br>Date: ${escapeHTML(mail.date)}</h3>
+      <h3>De: ${escapeHTML(mail.sender)}<br>Sujet: ${escapeHTML(mail.subject)}<br>Date: ${escapeHTML(mail.date)}</h3>
     </div>
-    <div class="mail-body"><p>${bodyHTML}</p>`;
-
-  if (mail.replied) {
-    content += `<div class="mail-body-reply"><br><br>---<br>Réponse :<br>${replyHTML}</div>`;
-  }
-
+    <div class="mail-body"><p>${mail.body || ""}</p>`;
+  if (chosen) content += `<div class="mail-body-reply"><span class="mail-reply__k">Votre réponse</span>${chosen.text}</div>`;
   content += `</div>`;
-
-  if (folder === "inbox" && mail.reply && !mail.replied) {
-    content += `<button class="reply-button">Répondre</button>`;
+  if (replies.length && !mail.replied) {
+    content += `<div class="mail-reply">
+      <button type="button" class="reply-button">Répondre</button>
+      <div class="mail-choices" hidden>
+        <p class="mail-choices__k">Que répondez-vous ?</p>
+        ${replies.map((r, i) => `<button type="button" class="mail-choice" data-choice="${i}"><strong>${r.label}</strong><span>${r.text}</span></button>`).join("")}
+      </div>
+    </div>`;
   }
 
   mailContentDiv.innerHTML = `<button type="button" class="mail-back" aria-label="Retour à la liste">&larr; Boîte de réception</button>` + content;
   mailContentDiv.closest(".mails-content")?.classList.add("is-reading");
   mailContentDiv.scrollTop = 0;
 
-  // Bouton réponse
-  if (folder === "inbox" && mail.reply && !mail.replied) {
-    const replyButton = mailContentDiv.querySelector(".reply-button");
-    if (replyButton) {
-      replyButton.addEventListener("click", () => {
-        mails.inbox[id].replied = true;
-        const mailBody = mailContentDiv.querySelector(".mail-body");
-        const replyDiv = document.createElement("div");
-        replyDiv.innerHTML = `<br><br>---<br>Réponse :<br>${replyHTML}`;
-        mailBody.appendChild(replyDiv);
-        const newSentMailId = Object.keys(mails.sent).length + 1;
-        mails.sent[newSentMailId] = {
-          sender: "Selina",
-          date: new Date().toLocaleString("fr-FR"),
-          subject: `RE: ${mail.subject}`,
-          body: mail.reply,
-          read: true,
-          _added: true,
-        };
-        saveMails();
-        replyButton.remove();
-      });
-    }
+  const replyButton = mailContentDiv.querySelector(".reply-button");
+  const choices = mailContentDiv.querySelector(".mail-choices");
+  if (replyButton && choices) {
+    replyButton.addEventListener("click", () => {
+      // Une seule réponse possible : on l'envoie directement
+      if (replies.length === 1) return sendReply(mail, id, 0);
+      choices.hidden = !choices.hidden;
+      replyButton.textContent = choices.hidden ? "Répondre" : "Annuler";
+      if (!choices.hidden) choices.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+    choices.addEventListener("click", (e) => {
+      const btn = e.target.closest(".mail-choice");
+      if (btn) sendReply(mail, id, +btn.dataset.choice);
+    });
   }
 
   // Popup sécurité pour spam
@@ -268,6 +470,32 @@ const displayMailContent = (mail, id, folder) => {
     }
   }
 };
+
+// Envoi d'une réponse : versée dans « Mails envoyés », réaction éventuelle de l'expéditeur
+function sendReply(mail, id, i) {
+  const r = repliesOf(mail)[i];
+  if (!r || mail.replied) return;
+  mail.replied = true;
+  mail.choice = i;
+  const newSentMailId = Object.keys(mails.sent).length + 1;
+  mails.sent[newSentMailId] = {
+    sender: "Selina",
+    date: mailStamp(),
+    subject: `RE: ${mail.subject}`,
+    body: r.text,
+    read: true,
+    _added: true,
+  };
+  saveMails();
+  if (r.follow) window.OSMail?.later(id + "-r" + i, r.follow);
+  displayMailContent(mail, id, "inbox");
+  try {
+    playBeep(520, 0.07);
+  } catch (_) {}
+  window.OS?.toast?.("Mail envoyé", "À : " + mail.sender, "mail");
+}
+const mailStamp = () =>
+  MAIL_DAY + ", " + new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
 
 // ------------------ Display mail list ------------------
 const displayMails = (folder) => {
@@ -685,7 +913,12 @@ displayMails("inbox");
 function mailOrder(box) {
   const ids = Object.keys(box);
   const extra = ids.filter((id) => box[id]._extra).sort((a, b) => box[b]._t - box[a]._t);
-  return [...extra, ...ids.filter((id) => !box[id]._extra)];
+  const t = (m) => {
+    const x = /(\d+)\/(\d+)\/(\d+),?\s*(\d+):(\d+)/.exec(m.date || "");
+    return x ? Date.UTC(+x[3], x[2] - 1, +x[1], +x[4], +x[5]) : 0;
+  };
+  const base = ids.filter((id) => !box[id]._extra).sort((a, b) => t(box[b]) - t(box[a]));
+  return [...extra, ...base];
 }
 (function () {
   const EXTRA = "mailsExtra";
@@ -707,15 +940,15 @@ function mailOrder(box) {
   window.OSMail = {
     push(id, m) {
       if (mails.inbox[id]) return false;
-      const now = new Date();
       mails.inbox[id] = {
         sender: m.sender,
         subject: m.subject,
         body: m.body,
-        date: now.toLocaleDateString("fr-FR") + ", " + now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }),
+        replies: m.replies,
+        date: mailStamp(),
         read: false,
         _extra: true,
-        _t: now.getTime(),
+        _t: Date.now(),
       };
       persist();
       const win = document.getElementById("mails-window");
@@ -732,5 +965,28 @@ function mailOrder(box) {
       window.OS?.toast?.("Nouveau mail · " + m.sender, m.subject, "mail", () => window.OS.open("mails"));
       return true;
     },
+    // Réaction différée (survit à un rechargement de la page)
+    later(id, m) {
+      const list = window.OSStore?.get(PENDING, []) || [];
+      if (!list.some((p) => p.id === id)) list.push({ id, m, at: Date.now() + (m.delay || 40) * 1000 });
+      window.OSStore?.set(PENDING, list);
+      schedule();
+    },
   };
+  const PENDING = "mailsPending";
+  let timer = 0;
+  function schedule() {
+    clearTimeout(timer);
+    const list = window.OSStore?.get(PENDING, []) || [];
+    if (!list.length) return;
+    const next = Math.min(...list.map((p) => p.at));
+    timer = setTimeout(() => {
+      const now = Date.now();
+      const all = window.OSStore?.get(PENDING, []) || [];
+      all.filter((p) => p.at <= now).forEach((p) => window.OSMail.push(p.id, p.m));
+      window.OSStore?.set(PENDING, all.filter((p) => p.at > now));
+      schedule();
+    }, Math.max(500, next - Date.now()));
+  }
+  schedule();
 })();

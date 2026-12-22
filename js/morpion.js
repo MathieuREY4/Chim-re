@@ -36,10 +36,16 @@ function handleCellClick(e) {
 
   currentPlayer = "O";
   gameStatus.textContent = `Au tour de l'ordinateur (O)`;
-  setTimeout(computerMove, 500); // Laisse un petit délai pour simuler une "réflexion" de l'IA
+  // Laisse un petit délai pour simuler une "réflexion" de l'IA
+  pendingComputerMove = setTimeout(computerMove, 500);
 }
 
+// Coup de l'ordinateur en attente : annulé si on clique sur "Recommencer" entre-temps
+// (sinon l'ordinateur jouait sur la nouvelle grille)
+let pendingComputerMove = null;
+
 function computerMove() {
+  pendingComputerMove = null;
   if (!gameActive) return;
 
   // Stratégie de l'IA
@@ -144,6 +150,8 @@ function checkWinner() {
 }
 
 function resetGame() {
+  clearTimeout(pendingComputerMove);
+  pendingComputerMove = null;
   gameActive = true;
   currentPlayer = "X";
   board = ["", "", "", "", "", "", "", "", ""];

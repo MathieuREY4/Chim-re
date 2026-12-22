@@ -1,15 +1,9 @@
-// Partie : Cartes
+/* =====================================================================
+   CHIMÈRE — Page « Profilage »
+   Questionnaire Rivière / Montagne / Ancre avec progression,
+   retour arrière et résultat détaillé.
+   ===================================================================== */
 document.addEventListener("DOMContentLoaded", () => {
-  const toggleButtons = document.querySelectorAll(".toggle-btn");
-
-  toggleButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const text = btn.nextElementSibling;
-      text.classList.toggle("visible");
-    });
-  });
-
-  // Partie : Quiz
   const quizData = [
     {
       question: "Comment abordes-tu la solitude ?",
@@ -30,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       question:
-        "Le meurtrier d'un de tes proches se retrouve face à toi et le juge te propose trois options. Laquelle choisis-tu? ",
+        "Le meurtrier d'un de tes proches se retrouve face à toi et le juge te propose trois options. Laquelle choisis-tu ?",
       answers: [
         {
           text: "Que la justice le mette en prison le plus longtemps possible",
@@ -48,7 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
       answers: [
         { text: "Suit le mouvement", type: "Rivière" },
         { text: "Prend le lead", type: "Montagne" },
-        { text: "s'éfface et observe", type: "Ancre" },
+        { text: "S'efface et observe", type: "Ancre" },
       ],
     },
     {
@@ -60,11 +54,11 @@ document.addEventListener("DOMContentLoaded", () => {
           type: "Ancre",
         },
         {
-          text: "Tu lui raconte tout, pour ne pas garder ça sur la conscience",
+          text: "Tu lui racontes tout, pour ne pas garder ça sur la conscience",
           type: "Montagne",
         },
         {
-          text: "Tu ne dis rien pour la préserver et parce-que le messager se fait toujours tuer",
+          text: "Tu ne dis rien pour la préserver et parce que le messager se fait toujours tuer",
           type: "Rivière",
         },
       ],
@@ -73,14 +67,14 @@ document.addEventListener("DOMContentLoaded", () => {
       question: "Peut-on avoir une confiance aveugle ?",
       answers: [
         {
-          text: "Pas aveuglément, une confiance saine, qui s'entretient mais sans devenir naif.",
+          text: "Pas aveuglément, une confiance saine, qui s'entretient mais sans devenir naïf.",
           type: "Montagne",
         },
         {
           text: "Oui, c'est le secret d'une vraie relation. Il faut avoir pleinement confiance, quitte à se tromper parfois.",
           type: "Rivière",
         },
-        { text: "Non. Ni aveugle, ni modérèment.", type: "Ancre" },
+        { text: "Non. Ni aveugle, ni modérément.", type: "Ancre" },
       ],
     },
     {
@@ -96,80 +90,137 @@ document.addEventListener("DOMContentLoaded", () => {
           type: "Montagne",
         },
         {
-          text: "Les harceleurs ne s'en prennent qu'à ceux qu'il jugent plus faibles. Fais lui connaitre la peur et il te respectera",
+          text: "Les harceleurs ne s'en prennent qu'à ceux qu'ils jugent plus faibles. Fais-lui connaître la peur et il te respectera",
           type: "Ancre",
         },
       ],
     },
   ];
-
-  let currentQuestion = 0;
-  const scores = {
-    Rivière: 0,
-    Montagne: 0,
-    Ancre: 0,
+  const PROFILS = {
+    Rivière: { article: "une", img: "assets/web/riviere.webp", ancre: "#profil-riviere", resume: "Tu ressens tout, pour toi et pour les autres. Ta compassion est rare… et ta plus grande faille." },
+    Montagne: { article: "une", img: "assets/web/montagne.webp", ancre: "#profil-montagne", resume: "Tu bâtis, tu tiens, tu t’élèves. Ta rigueur rassure… jusqu’à devenir un mur." },
+    Ancre: { article: "une", img: "assets/web/ancre.webp", ancre: "#profil-ancre", resume: "Tu décodes, tu domptes, tu survis. Rien ne t’ébranle… pas même ce qui devrait." },
   };
 
-  const quizContainer = document.getElementById("quiz-container");
+  const container = document.getElementById("quiz-container");
   const restartBtn = document.getElementById("restart-button");
+  const backBtn = document.getElementById("back-button");
+  const stepEl = document.getElementById("interro-step");
+  const bar = document.getElementById("interro-bar");
+  if (!container) return;
 
-  function loadQuestion() {
-    quizContainer.innerHTML = "";
+  const pad = (n) => String(n).padStart(2, "0");
+  let current = 0;
+  let choices = []; // type choisi à chaque question
 
-    if (currentQuestion >= quizData.length) {
-      showResult();
-      return;
-    }
+  function render() {
+    container.innerHTML = "";
+    if (current >= quizData.length) return showResult();
 
-    const q = quizData[currentQuestion];
+    const q = quizData[current];
+    stepEl.textContent = `Question ${pad(current + 1)} / ${pad(quizData.length)}`;
+    bar.style.transform = `scaleX(${current / quizData.length})`;
+    backBtn.hidden = current === 0;
+    restartBtn.hidden = true;
 
-    const questionElem = document.createElement("p");
-    questionElem.textContent = q.question;
-    quizContainer.appendChild(questionElem);
+    const wrap = document.createElement("div");
+    wrap.className = "interro__q";
+    const p = document.createElement("p");
+    p.className = "interro__question";
+    p.textContent = q.question;
+    wrap.appendChild(p);
 
-    q.answers.forEach((ans) => {
+    const list = document.createElement("div");
+    list.className = "interro__answers";
+    q.answers.forEach((ans, i) => {
       const btn = document.createElement("button");
-      btn.textContent = ans.text;
-      btn.classList.add("answer-button");
+      btn.type = "button";
+      btn.className = "answer-button";
+      if (choices[current] === i) btn.classList.add("is-chosen");
+      btn.innerHTML = `<span class="answer-button__n">${pad(i + 1)}</span><span class="answer-button__t"></span>`;
+      btn.querySelector(".answer-button__t").textContent = ans.text;
       btn.addEventListener("click", () => {
-        scores[ans.type]++;
-        currentQuestion++;
-        loadQuestion();
+        choices[current] = i;
+        btn.classList.add("is-chosen");
+        list.querySelectorAll("button").forEach((b) => (b.disabled = true));
+        setTimeout(() => {
+          current++;
+          render();
+        }, 380);
       });
-      quizContainer.appendChild(btn);
+      list.appendChild(btn);
     });
+    wrap.appendChild(list);
+    container.appendChild(wrap);
   }
 
   function showResult() {
-    quizContainer.innerHTML = "";
+    stepEl.textContent = "Analyse terminée";
+    bar.style.transform = "scaleX(1)";
+    backBtn.hidden = true;
+    restartBtn.hidden = false;
 
-    const topType = Object.keys(scores).reduce((a, b) =>
-      scores[a] > scores[b] ? a : b
-    );
+    const scores = { Rivière: 0, Montagne: 0, Ancre: 0 };
+    choices.forEach((c, i) => scores[quizData[i].answers[c].type]++);
+    // En cas d'égalité, la dernière réponse départage
+    const max = Math.max(...Object.values(scores));
+    const tied = Object.keys(scores).filter((k) => scores[k] === max);
+    let top = tied[0];
+    if (tied.length > 1) {
+      for (let i = choices.length - 1; i >= 0; i--) {
+        const t = quizData[i].answers[choices[i]].type;
+        if (tied.includes(t)) {
+          top = t;
+          break;
+        }
+      }
+    }
+    const prof = PROFILS[top];
+    const total = quizData.length;
 
-    const result = document.createElement("p");
-    result.textContent = `Fallen a déterminé ton affectation, tu es une ${topType}.`;
-    quizContainer.appendChild(result);
-
-    restartBtn.style.display = "block";
+    container.innerHTML = `
+      <div class="verdict">
+        <div class="verdict__img"><img src="${prof.img}" alt="" /></div>
+        <div class="verdict__body">
+          <p class="verdict__kicker">Fallen a déterminé ton affectation</p>
+          <p class="verdict__title">Tu es ${prof.article} <em>${top}</em>.</p>
+          <p class="verdict__text">${prof.resume}</p>
+          <ul class="verdict__bars">
+            ${Object.keys(scores)
+              .map(
+                (k) => `<li${k === top ? ' class="is-top"' : ""}>
+                  <span class="verdict__label">${k}</span>
+                  <span class="verdict__track"><span style="--w:${(scores[k] / total) * 100}%"></span></span>
+                  <span class="verdict__pct">${Math.round((scores[k] / total) * 100)} %</span>
+                </li>`
+              )
+              .join("")}
+          </ul>
+          <a class="link-arrow" href="${prof.ancre}">Lire le profil complet</a>
+        </div>
+      </div>`;
+    const target = container.querySelector(".verdict a.link-arrow");
+    target?.addEventListener("click", () => {
+      const el = document.querySelector(prof.ancre);
+      const d = el?.querySelector("details");
+      if (d) d.open = true;
+    });
+    requestAnimationFrame(() => container.querySelector(".verdict")?.classList.add("is-in"));
   }
 
-  restartBtn.addEventListener("click", () => {
-    currentQuestion = 0;
-    scores.Rivière = 0;
-    scores.Montagne = 0;
-    scores.Ancre = 0;
-    restartBtn.style.display = "none";
-    loadQuestion();
+  backBtn.addEventListener("click", () => {
+    if (current > 0) {
+      current--;
+      render();
+    }
   });
 
-  loadQuestion();
-});
+  restartBtn.addEventListener("click", () => {
+    current = 0;
+    choices = [];
+    render();
+    document.getElementById("test").scrollIntoView({ behavior: "smooth" });
+  });
 
-// --- MENU BURGER ---
-const burger = document.getElementById("burger");
-const navLinks = document.getElementById("nav-links");
-
-burger.addEventListener("click", () => {
-  navLinks.classList.toggle("active");
+  render();
 });

@@ -2,198 +2,285 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Page Livre Thriller</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>L’univers — Chimère</title>
+    <meta name="description" content="Plongez dans l’univers de Chimère : galerie d’illustrations, fable du loup et de l’agneau, premier chapitre et remerciements." />
+    <meta name="theme-color" content="#070606" />
+    <link rel="icon" href="assets/web/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Special+Elite&display=swap"
+    />
+    <link rel="stylesheet" href="./css/base.css" />
     <link rel="stylesheet" href="./css/style-chimere.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
   </head>
-  <body>
-    <nav>
-      <div class="burger" id="burger">
-        <span></span>
-        <span></span>
-        <span></span>
+  <body class="page-univers">
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <div class="page-curtain is-covering" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Chimère, retour à l'accueil">
+          <img src="assets/web/logo-c.webp" alt="" width="38" height="38" />
+          <span class="brand__text"><span class="brand__name">CHIMÈRE</span><span class="brand__sub">Un roman de Nexx</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Navigation principale">
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="livre.html">Le Livre</a></li>
+            <li><a href="chimere.html" aria-current="page">L'univers</a></li>
+            <li><a href="personnages.html">Personnages</a></li>
+            <li><a href="auteur.html">Auteur</a></li>
+            <li class="nav-cta"><a href="immersion.html"><span class="pulse-dot" aria-hidden="true"></span>Immersion</a></li>
+          </ul>
+        </nav>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu">
+          <span class="nav-toggle__lines" aria-hidden="true"></span>
+        </button>
       </div>
-      <ul id="nav-links">
-        <li><a href="auteur.html">Auteur</a></li>
-        <li><a href="livre.html">Le Livre</a></li>
-        <li><a href="personnages.html">Personnages</a></li>
-        <li><a href="immersion.html">Immersion</a></li>
-        <li><a href="index.html" id="replay-door">Accueil</a></li>
-      </ul>
-    </nav>
-    <!-- CARROUSEL PRINCIPAL -->
-    <section class="carousel-section">
-      <div class="carousel-container">
-        <button class="arrow left">&#10094;</button>
+    </header>
 
-        <div class="carousel">
-          <div class="carousel-item active">
-            <img src="assets/chimere-scroll1.png" alt="Image 1" />
-            <p class="caption">L'ombre chatie le mal où qu'il soit</p>
-          </div>
-          <div class="carousel-item">
-            <img src="assets/chimere-scroll2.png" alt="Image 2" />
-            <p class="caption">Texte associé à l'image 2</p>
-          </div>
-          <div class="carousel-item">
-            <img src="assets/chimere-scroll3.png" alt="Image 3" />
-            <p class="caption">Texte associé à l'image 3</p>
-          </div>
-          <div class="carousel-item">
-            <img src="assets/chimere-scroll4.png" alt="Image 4" />
-            <p class="caption">
-              " Il y avait le feu. Il y avait le silence. Et entre les deux, un
-              regard que rien n’a pu éteindre. Certains souvenirs ne hurlent
-              pas. Ils brûlent en dedans. Lorsque le passé brûle, seul le
-              silence témoigne. Mais quelqu’un veille, invisible. "
-            </p>
-          </div>
-          <div class="carousel-item">
-            <img src="assets/chimere-scroll5.png" alt="Image 5" />
-            <p class="caption">texte 5</p>
-          </div>
-          <div class="carousel-item">
-            <img src="assets/chimere-scroll6.png" alt="Image 6" />
-            <p class="caption">texte 6</p>
-          </div>
-          <div class="carousel-item">
-            <img src="assets/chimere-scroll7.png" alt="Image 7" />
-            <p class="caption">texte 7</p>
-          </div>
-          <div class="carousel-item">
-            <img src="assets/chimere-scroll8.png" alt="Image 8" />
-            <p class="caption">texte 8</p>
-          </div>
-          <div class="carousel-item">
-            <img src="assets/chimere-scroll10.png" alt="Image 9" />
-            <p class="caption">texte 8</p>
-          </div>
-          <div class="carousel-item">
-            <img src="assets/chimere-scroll11.png" alt="Image 10" />
-            <p class="caption">texte 8</p>
-          </div>
-          <div class="carousel-item">
-            <img src="assets/chimere-scroll12.png" alt="Image 11" />
-            <p class="caption">texte 8</p>
-          </div>
-          <div class="carousel-item">
-            <img src="assets/chimere-scroll13.png" alt="Image 12" />
-            <p class="caption">texte 8</p>
-          </div>
-          <!-- Ajouter d'autres items ici -->
-        </div>
-
-        <button class="arrow right">&#10095;</button>
-      </div>
-    </section>
-
-    <!-- BOUTON TÉLÉCHARGEMENT PDF -->
-    <div class="download-wrapper">
-      <button id="downloadBtn">Télécharger le 1er chapitre</button>
+    <div class="mobile-menu" id="mobile-menu">
+      <nav aria-label="Navigation mobile">
+        <ol>
+          <li style="--i: 0"><a href="index.html">Accueil</a></li>
+          <li style="--i: 1"><a href="livre.html">Le Livre</a></li>
+          <li style="--i: 2"><a href="chimere.html" aria-current="page">L'univers</a></li>
+          <li style="--i: 3"><a href="personnages.html">Personnages</a></li>
+          <li style="--i: 4"><a href="auteur.html">Auteur</a></li>
+          <li style="--i: 5"><a href="profilage.html">Profilage</a></li>
+          <li style="--i: 6"><a href="immersion.html">Immersion</a></li>
+        </ol>
+      </nav>
+      <p class="mobile-menu__foot">« Tuer, tu hais, tu es. »</p>
     </div>
 
-    <!-- IMAGE + TEXTE CARD -->
-    <section class="card-side-by-side">
-      <div class="card-img-text">
-        <img src="assets/chimere-scroll9.png" alt="Illustration" />
-        <div class="card-text">
-          <h2>Et le loup dit à l'agneau...</h2>
-          <p>
-            Et le loup dit à l’agneau que si l’homme sage était vertueux dans le
-            pardon, sa grandeur ne le protégerait pas des crocs de l’animal.
-            Aussi longtemps que le goût du sang restera dans sa gueule, le
-            canidé sera au sommet de la chaîne alimentaire. L’agneau répondit au
-            loup que si sa force lui permettait de faire la pluie et le beau
-            temps, cela ne faisait pas de lui le plus juste pour autant. Le loup
-            esquissa un sourire puis rétorqua que l’injustice était la vie
-            elle-même, et que s’il était assez fou pour croire qu’il pouvait le
-            domestiquer par de belles paroles, le loup lui montrerait que mordre
-            comprend plus de lettres que le mot ne laisse le présager. Dans
-            l’incompréhension, l’agneau reprit la parole et s’exclama qu’il ne
-            craignait pas la morsure de dents émoussées par l’amertume, et qu’il
-            continuerait de rire de lui autant qu’il lui plairait. Le loup
-            s’approcha de sa nourriture, et d’un coup sec, fit couler le sang.
-            L’agneau apprit alors à ses dépends, que même s’il venait à perdre
-            ses dents, l'instinct du chasseur ne changerait pas pour autant. Que
-            ce qui le rend dangereux n’est pas l’arme qu’il possède, mais celle
-            qui coule dans ses veines. Un agneau pourra toujours rire d’un loup
-            parce qu'il est seul. Mais personne ne pourra jamais le protéger de
-            lui.
-          </p>
+    <main id="contenu" tabindex="-1">
+      <!-- ============ GALERIE ============ -->
+      <section class="gallery page-top" aria-labelledby="gallery-title">
+        <div class="container">
+          <header class="section-head gallery__head" data-reveal>
+            <p class="overline">L’univers de Chimère</p>
+            <h1 class="title-xl" id="gallery-title">Golza <em>la nuit</em></h1>
+          </header>
         </div>
-      </div>
-    </section>
 
-    <!-- RECONNAISSANCES -->
-    <section class="remerciements-section">
-      <button class="arrow left">&#10094;</button>
-      <div class="remerciements-carousel">
-        <div class="remerciement-card">
-          <img src="assets/chimere-merci1.jpg" alt="Personne 1" />
-          <p>
-            Merci à Edmond J.S Villory pour avoir été un des premier à m'aider
-            sur ce projet en réalisant nottament la première photographie de
-            Fallen
-          </p>
-          <a
-            href="https://www.instagram.com/lepaginarium/?hl=fr"
-            target="_blank"
-            >Visiter son instagram</a
-          >
-        </div>
-        <div class="remerciement-card">
-          <img src="assets/chimere-merci2.jpg" alt="Personne 1" />
-          <p>
-            Merci à Jean-Michel Alberola, une personne chère à mon coeur qui a
-            réalisé la première ébauche de Fallen sur toile avant de se
-            consacrer à son art. Vous trouverez ci dessous son site.
-          </p>
-          <button>Son roman</button>
-          <button>Son site de peinture</button>
-        </div>
-        <!-- Ajouter plus de cartes -->
-      </div>
-      <button class="arrow right">&#10095;</button>
-    </section>
+        <div class="stage" id="stage" role="region" aria-roledescription="carrousel" aria-label="Galerie d’illustrations" tabindex="0">
+          <div class="stage__viewport">
+            <!-- Chaque <figure> est une planche. data-caption peut rester vide. -->
+            <figure class="slide is-active" data-caption="L’ombre châtie le mal où qu’il soit.">
+              <img src="assets/web/chimere-scroll1.webp" alt="Illustration de l’univers de Chimère, planche 1" width="1024" height="1024" />
+            </figure>
+            <figure class="slide" data-caption="">
+              <img src="assets/web/chimere-scroll2.webp" alt="Illustration de l’univers de Chimère, planche 2" width="800" height="1200" loading="lazy" />
+            </figure>
+            <figure class="slide" data-caption="">
+              <img src="assets/web/chimere-scroll3.webp" alt="Illustration de l’univers de Chimère, planche 3" width="800" height="1200" loading="lazy" />
+            </figure>
+            <figure class="slide" data-caption="Il y avait le feu. Il y avait le silence. Et entre les deux, un regard que rien n’a pu éteindre. Certains souvenirs ne hurlent pas. Ils brûlent en dedans. Lorsque le passé brûle, seul le silence témoigne. Mais quelqu’un veille, invisible.">
+              <img src="assets/web/chimere-scroll4.webp" alt="Illustration de l’univers de Chimère, planche 4" width="800" height="1200" loading="lazy" />
+            </figure>
+            <figure class="slide" data-caption="">
+              <img src="assets/web/chimere-scroll5.webp" alt="Illustration de l’univers de Chimère, planche 5" width="1200" height="800" loading="lazy" />
+            </figure>
+            <figure class="slide" data-caption="">
+              <img src="assets/web/chimere-scroll6.webp" alt="Illustration de l’univers de Chimère, planche 6" width="1024" height="1024" loading="lazy" />
+            </figure>
+            <figure class="slide" data-caption="">
+              <img src="assets/web/chimere-scroll7.webp" alt="Illustration de l’univers de Chimère, planche 7" width="1024" height="1024" loading="lazy" />
+            </figure>
+            <figure class="slide" data-caption="">
+              <img src="assets/web/chimere-scroll8.webp" alt="Illustration de l’univers de Chimère, planche 8" width="1200" height="800" loading="lazy" />
+            </figure>
+            <figure class="slide" data-caption="">
+              <img src="assets/web/chimere-scroll10.webp" alt="Illustration de l’univers de Chimère, planche 9" width="800" height="1200" loading="lazy" />
+            </figure>
+            <figure class="slide" data-caption="">
+              <img src="assets/web/chimere-scroll11.webp" alt="Illustration de l’univers de Chimère, planche 10" width="800" height="1200" loading="lazy" />
+            </figure>
+            <figure class="slide" data-caption="">
+              <img src="assets/web/chimere-scroll12.webp" alt="Illustration de l’univers de Chimère, planche 11" width="800" height="1200" loading="lazy" />
+            </figure>
+            <figure class="slide" data-caption="">
+              <img src="assets/web/chimere-scroll13.webp" alt="Illustration de l’univers de Chimère, planche 12" width="800" height="1200" loading="lazy" />
+            </figure>
+          </div>
 
-    <!-- FUTURS LIVRES -->
-    <section class="futurs-livres">
-      <div class="titre-bande">Mes prochains romans</div>
-      <div class="livres-grid">
-        <div class="livre-card">
-          <div class="livre-inner">
-            <div class="livre-front">
-              <img src="assets/orphee.png" alt="Couverture 1" />
-              <button class="flip-btn">Voir le dos</button>
-            </div>
-            <div class="livre-back">
-              <p>Résumé du dos du livre 1...</p>
-              <button class="flip-btn">Revenir</button>
-            </div>
+          <div class="stage__ui">
+            <button class="stage__arrow stage__arrow--prev" type="button" aria-label="Illustration précédente">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+            </button>
+            <button class="stage__arrow stage__arrow--next" type="button" aria-label="Illustration suivante">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+            </button>
+          </div>
+
+          <div class="stage__caption container" aria-live="polite">
+            <p class="stage__count"><span id="stage-n">01</span> <span aria-hidden="true">/</span> <span id="stage-total">12</span></p>
+            <p class="stage__text" id="stage-text"></p>
           </div>
         </div>
 
-        <div class="livre-card">
-          <div class="livre-inner">
-            <div class="livre-front">
-              <img src="assets/cinq-soleils.png" alt="Couverture 2" />
-              <button class="flip-btn">Voir le dos</button>
-            </div>
-            <div class="livre-back">
-              <p>Résumé du dos du livre 2...</p>
-              <button class="flip-btn">Revenir</button>
-            </div>
+        <div class="thumbs container" role="tablist" aria-label="Choisir une illustration" id="thumbs"></div>
+      </section>
+
+      <!-- ============ PREMIER CHAPITRE ============ -->
+      <section class="chapter" aria-labelledby="chapter-title">
+        <div class="container chapter__inner" data-reveal>
+          <div>
+            <p class="overline">Extrait gratuit</p>
+            <h2 class="title-md" id="chapter-title">Lisez le <em>premier chapitre</em></h2>
+          </div>
+          <a class="btn btn--blood" href="assets/chapitre1.pdf" download="Chimere-Chapitre1.pdf">
+            <span>Télécharger le PDF</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" /></svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- ============ LA FABLE ============ -->
+      <section class="section fable" aria-labelledby="fable-title">
+        <div class="fable__banner" aria-hidden="true">
+          <img src="assets/web/chimere-scroll9.webp" alt="" width="1200" height="800" loading="lazy" />
+        </div>
+        <div class="container fable__inner">
+          <header class="section-head section-head--center" data-reveal>
+            <p class="overline">Fable</p>
+            <h2 class="title-lg" id="fable-title">Et le loup dit à <em>l’agneau</em>…</h2>
+          </header>
+          <div class="fable__text prose" data-reveal>
+            <p>
+              Et le loup dit à l’agneau que si l’homme sage était vertueux dans le pardon, sa grandeur ne
+              le protégerait pas des crocs de l’animal. Aussi longtemps que le goût du sang resterait dans
+              sa gueule, le canidé serait au sommet de la chaîne alimentaire.
+            </p>
+            <p>
+              L’agneau répondit au loup que si sa force lui permettait de faire la pluie et le beau temps,
+              cela ne faisait pas de lui le plus juste pour autant. Le loup esquissa un sourire puis
+              rétorqua que l’injustice était la vie elle-même, et que s’il était assez fou pour croire
+              qu’il pouvait le domestiquer par de belles paroles, le loup lui montrerait que mordre
+              comprend plus de lettres que le mot ne le laisse présager.
+            </p>
+            <p>
+              Dans l’incompréhension, l’agneau reprit la parole et s’exclama qu’il ne craignait pas la
+              morsure de dents émoussées par l’amertume, et qu’il continuerait de rire de lui autant qu’il
+              lui plairait. Le loup s’approcha de sa nourriture et, d’un coup sec, fit couler le sang.
+            </p>
+            <p>
+              L’agneau apprit alors à ses dépens que, même si le loup venait à perdre ses dents, l’instinct
+              du chasseur ne changerait pas pour autant. Que ce qui le rend dangereux n’est pas l’arme
+              qu’il possède, mais celle qui coule dans ses veines.
+            </p>
+            <p class="fable__moral">
+              Un agneau pourra toujours rire d’un loup parce qu’il est seul. Mais personne ne pourra jamais
+              le protéger de lui.
+            </p>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <!-- ============ REMERCIEMENTS ============ -->
+      <section class="section thanks" aria-labelledby="thanks-title">
+        <div class="container">
+          <header class="section-head section-head--center" data-reveal>
+            <p class="overline">Reconnaissance</p>
+            <h2 class="title-lg" id="thanks-title">Ils ont donné un <em>visage</em> à Fallen</h2>
+          </header>
+
+          <div class="thanks__grid">
+            <article class="thank" data-reveal>
+              <div class="thank__img">
+                <img src="assets/web/chimere-merci1.webp" alt="Première photographie de Fallen, par Edmond J.S Villory" width="638" height="944" loading="lazy" />
+              </div>
+              <div class="thank__body">
+                <h3 class="thank__name">Edmond J.S Villory</h3>
+                <p>
+                  Merci à Edmond J.S Villory d’avoir été l’un des premiers à m’aider sur ce projet, en
+                  réalisant notamment la première photographie de Fallen.
+                </p>
+                <div class="thank__links">
+                  <a class="link-arrow" href="https://www.instagram.com/lepaginarium/?hl=fr" target="_blank" rel="noopener noreferrer">Son Instagram</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="thank" data-reveal>
+              <div class="thank__img">
+                <img src="assets/web/chimere-merci2.webp" alt="Première ébauche de Fallen sur toile, par Jean-Michel Alberola" width="720" height="523" loading="lazy" />
+              </div>
+              <div class="thank__body">
+                <h3 class="thank__name">Jean-Michel Alberola</h3>
+                <p>
+                  Merci à Jean-Michel Alberola, une personne chère à mon cœur, qui a réalisé la première
+                  ébauche de Fallen sur toile avant de se consacrer à son art.
+                </p>
+                <!-- Ajoutez les adresses dans href et retirez aria-disabled pour activer ces liens -->
+                <div class="thank__links">
+                  <a class="link-arrow is-pending" aria-disabled="true" title="Lien bientôt disponible">Son roman</a>
+                  <a class="link-arrow is-pending" aria-disabled="true" title="Lien bientôt disponible">Son site de peinture</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SUITE ============ -->
+      <section class="next-band" aria-label="Pour aller plus loin">
+        <div class="container next-band__grid">
+          <a class="next-link" href="personnages.html" data-reveal>
+            <span class="next-link__k">Les visages</span>
+            <span class="next-link__t">Rencontrer les personnages</span>
+          </a>
+          <a class="next-link" href="auteur.html#projets" data-reveal>
+            <span class="next-link__k">Après Chimère</span>
+            <span class="next-link__t">Les prochains romans de Nexx</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
     <footer class="site-footer">
-      <div class="footer-content">
-        <p>&copy; 2025 Chimère. Tous droits réservés.</p>
-        <p>Créé avec <span class="blood-heart">❤️</span> dans les ténèbres.</p>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html" aria-label="Chimère, retour à l'accueil">
+              <img src="assets/web/logo-c.webp" alt="" width="38" height="38" />
+              <span class="brand__text"><span class="brand__name">CHIMÈRE</span><span class="brand__sub">Un roman de Nexx</span></span>
+            </a>
+            <p>Un thriller sombre et poétique sur les abîmes de l'âme humaine.</p>
+          </div>
+          <div class="footer-col">
+            <h3>Explorer</h3>
+            <ul>
+              <li><a href="livre.html">Le Livre</a></li>
+              <li><a href="chimere.html">L'univers</a></li>
+              <li><a href="personnages.html">Personnages</a></li>
+              <li><a href="auteur.html">Auteur</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>L'enquête</h3>
+            <ul>
+              <li><a href="immersion.html">Immersion</a></li>
+              <li><a href="profilage.html">Profilage</a></li>
+              <li><a href="archive.html">Session d'Aaron</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2025 Chimère — Nexx. Tous droits réservés.</span>
+          <span>Créé dans les <span class="blood">ténèbres</span>.</span>
+        </div>
       </div>
     </footer>
 
-    <script src="./js/script-chimere.js"></script>
+    <script src="./js/site.js" defer></script>
+    <script src="./js/script-chimere.js" defer></script>
   </body>
 </html>

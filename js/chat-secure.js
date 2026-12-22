@@ -29,6 +29,93 @@ toggleBtn.addEventListener("click", () => {
   contactsList.classList.toggle("show");
 });
 
+// ---------- Frappe lettre par lettre ----------
+// Un clic dans la conversation termine instantanément le message en cours.
+let typingSkip = false;
+chatOutput.addEventListener("click", () => (typingSkip = true));
+
+function typeHTML(el, html, speed = 20) {
+  return new Promise((resolve) => {
+    const tpl = document.createElement("div");
+    tpl.innerHTML = html;
+    el.innerHTML = "";
+    const queue = [];
+    (function build(src, dst) {
+      src.childNodes.forEach((n) => {
+        if (n.nodeType === 3) {
+          const t = document.createTextNode("");
+          dst.appendChild(t);
+          queue.push([t, n.textContent]);
+        } else {
+          const c = n.cloneNode(false);
+          dst.appendChild(c);
+          build(n, c);
+        }
+      });
+    })(tpl, el);
+    el.classList.add("is-typing");
+    typingSkip = false;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let qi = 0;
+    let ci = 0;
+    const finish = () => {
+      for (; qi < queue.length; qi++, ci = 0) queue[qi][0].data += queue[qi][1].slice(ci);
+      el.classList.remove("is-typing");
+      chatOutput.scrollTop = chatOutput.scrollHeight;
+      resolve();
+    };
+    const tick = () => {
+      if (typingSkip || reduce) return finish();
+      if (qi >= queue.length) return finish();
+      const [t, txt] = queue[qi];
+      const ch = txt[ci++];
+      t.data += ch;
+      if (ci >= txt.length) {
+        qi++;
+        ci = 0;
+      }
+      chatOutput.scrollTop = chatOutput.scrollHeight;
+      // Petites pauses naturelles sur la ponctuation
+      const pause = /[.!?…]/.test(ch) ? speed * 9 : /[,;:]/.test(ch) ? speed * 4 : speed;
+      setTimeout(tick, pause);
+    };
+    tick();
+  });
+}
+
+// Ajoute un bloc HTML (<p>…</p> éventuellement suivi d'un <br/>) en le tapant
+function appendTyped(html, speed) {
+  const wrap = document.createElement("div");
+  wrap.innerHTML = html.trim();
+  const nodes = [...wrap.childNodes];
+  const el = nodes.find((n) => n.nodeType === 1);
+  if (!el) return Promise.resolve();
+  const inner = el.innerHTML;
+  el.innerHTML = "";
+  nodes.forEach((n) => chatOutput.appendChild(n));
+  return typeHTML(el, inner, speed);
+}
+
+// ---------- Sauvegarde de la progression ----------
+const CHAT_SAVE_KEY = "chat";
+const stripTyping = (h) => (h || "").replace(/<p class="typing-indicator"[^>]*>[\s\S]*?<\/p>/g, "");
+function commitChat(contactId) {
+  const d = chatData[contactId];
+  if (!d || !window.OSStore) return;
+  d._saved = { history: stripTyping(d.history), currentStep: d.currentStep, finished: !!d.finished, traced: !!d.traced, hasScanned: !!d.hasScanned, episode: d.episode || null, epDone: d.epDone || [] };
+  persistChat();
+}
+function persistChat() {
+  if (!window.OSStore) return;
+  const contacts = {};
+  Object.keys(chatData).forEach((id) => chatData[id]._saved && (contacts[id] = chatData[id]._saved));
+  const unread = {};
+  document.querySelectorAll(".chat-contact-item").forEach((el) => {
+    unread[el.dataset.contactId] = parseInt(el.querySelector(".unread-count")?.textContent) || 0;
+  });
+  window.OSStore.set(CHAT_SAVE_KEY, { contacts, unread });
+}
+
 // ---------- Sélection / rendu d'un contact ----------
 function renderChatForContact(contactId) {
   const data = chatData[contactId];
@@ -821,6 +908,16 @@ const chatData = {
   },
 };
 
+// Restauration de la progression sauvegardée
+const savedChat = window.OSStore?.get(CHAT_SAVE_KEY, null);
+if (savedChat && savedChat.contacts) {
+  Object.entries(savedChat.contacts).forEach(([id, st]) => {
+    if (!chatData[id]) return;
+    Object.assign(chatData[id], st, { pending: false });
+    chatData[id]._saved = st;
+  });
+}
+
 // ===================================================================
 // 3. FONCTIONS DE GESTION DE LA NOTIFICATION GLOBALE
 // ===================================================================
@@ -853,6 +950,7 @@ function incrementUnreadCount(contactId) {
     unreadSpan.textContent = count;
     unreadSpan.classList.remove("hidden");
     updateDesktopIcon();
+    persistChat();
   }
 }
 
@@ -869,6 +967,7 @@ function resetUnreadCount() {
     unreadSpan.textContent = "";
     unreadSpan.classList.add("hidden");
     updateDesktopIcon();
+    if (currentLocalCount > 0) persistChat();
   }
 }
 
@@ -942,28 +1041,35 @@ function updateChatInterface(contactId) {
   chatReplyBtn.style.display = "none";
   traceIpBtn.style.display = "none";
   responseChoicesContainer.style.display = "none";
+  if (window.chatRiddleForm) chatRiddleForm.hidden = !(contactId === "anonymous" && episodeAwaitsRiddle(data));
 
   if (contactId === "anonymous") {
-    if (!data.finished) {
+    if (episodeAwaitsRiddle(data)) {
+      // une énigme attend une réponse écrite
+    } else if (!data.finished && !data.pending) {
       chatReplyBtn.style.display = "block";
-    } else if (data.finished && !data.traced) {
+    } else if (episodeAwaitsReply(data)) {
+      chatReplyBtn.style.display = "block";
+    } else if (data.finished && !data.traced && !data.pending) {
       traceIpBtn.style.display = "block";
     }
   } else {
-    if (!data.finished && data.currentStep !== "offline") {
+    if (!data.finished && data.currentStep !== "offline" && !data.pending) {
       renderResponseChoices(contactId);
     }
   }
 }
 
-function handleReplyChoice(contactId, userText, nextStep, contactReply) {
+async function handleReplyChoice(contactId, userText, nextStep, contactReply) {
   const data = chatData[contactId];
+  if (data.pending) return;
+  data.pending = true;
   responseChoicesContainer.style.display = "none";
 
   const userReplyHTML = `<p style="color:white;">> Aaron SELINA :<br>> &nbsp;&nbsp;${userText}</p><br/>`;
-  chatOutput.insertAdjacentHTML("beforeend", userReplyHTML);
   data.history += userReplyHTML;
-  chatOutput.scrollTop = chatOutput.scrollHeight;
+  // Le message d'Aaron s'écrit lettre par lettre
+  await appendTyped(userReplyHTML, 14);
 
   const statusElement = document.querySelector(
     `[data-contact-id="${contactId}"] .contact-status`
@@ -974,23 +1080,30 @@ function handleReplyChoice(contactId, userText, nextStep, contactReply) {
   }
 
   const typingMessage = `<p class="typing-indicator">> ${contactId.toUpperCase()} est en train d'écrire...</p>`;
-  chatOutput.insertAdjacentHTML("beforeend", typingMessage);
+  if (activeContactId === contactId) chatOutput.insertAdjacentHTML("beforeend", typingMessage);
   data.history += typingMessage;
   chatOutput.scrollTop = chatOutput.scrollHeight;
 
-  setTimeout(() => {
+  setTimeout(async () => {
     const typingElements = chatOutput.querySelectorAll(".typing-indicator");
-    if (typingElements.length > 0) {
+    // L'utilisateur a pu changer de contact pendant que celui-ci "écrivait" :
+    // on ne touche à l'affichage que si sa conversation est toujours ouverte
+    // (sinon la réponse s'affichait dans la conversation d'un autre contact)
+    const isActive = activeContactId === contactId;
+    data.pending = false;
+
+    if (isActive && typingElements.length > 0) {
       typingElements[typingElements.length - 1].remove();
-      data.history = data.history.replace(typingMessage, "");
     }
+    data.history = data.history.replace(typingMessage, "");
 
     data.currentStep = nextStep;
     const nextConversation = data.conversations[nextStep];
 
     if (!nextConversation) {
       data.finished = true;
-      updateChatInterface(contactId);
+      commitChat(contactId);
+      if (isActive) updateChatInterface(contactId);
       return;
     }
 
@@ -1001,9 +1114,12 @@ function handleReplyChoice(contactId, userText, nextStep, contactReply) {
 
     if (finalContactMessage) {
       const replyHTML = `<p>> ${contactId.toUpperCase()}:<br>> &nbsp;&nbsp;${finalContactMessage}</p>`;
-      chatOutput.insertAdjacentHTML("beforeend", replyHTML);
       data.history += replyHTML;
-      chatOutput.scrollTop = chatOutput.scrollHeight;
+      if (isActive) {
+        data.pending = true;
+        await appendTyped(replyHTML, 20);
+        data.pending = false;
+      }
 
       const contactElement = document.querySelector(
         `[data-contact-id="${contactId}"] small`
@@ -1020,9 +1136,11 @@ function handleReplyChoice(contactId, userText, nextStep, contactReply) {
       }
     }
 
-    if (activeContactId !== contactId) {
+    if (!isActive) {
       incrementUnreadCount(contactId);
     }
+    commitChat(contactId);
+    const stillActive = activeContactId === contactId;
 
     if (nextConversation.end) {
       data.finished = true;
@@ -1030,8 +1148,10 @@ function handleReplyChoice(contactId, userText, nextStep, contactReply) {
         statusElement.classList.remove("online");
         statusElement.classList.add("away");
       }
-      updateChatInterface(contactId);
-    } else {
+      commitChat(contactId);
+      if (stillActive) updateChatInterface(contactId);
+    } else if (stillActive) {
+      // Les choix seront affichés quand l'utilisateur reviendra sur ce contact
       renderResponseChoices(contactId);
     }
   }, data.typingDelay);
@@ -1044,43 +1164,64 @@ function handleReply(e) {
   if (activeContactId !== "anonymous") return;
 
   const data = chatData.anonymous;
+  if (data.finished) return handleEpisodeReply();
   let currentStep = data.currentStep;
-  if (currentStep < data.replies.length) {
+  // data.pending : une réponse est déjà en cours (évite d'envoyer deux fois la même
+  // réponse si l'utilisateur change de contact puis revient pendant l'attente)
+  if (currentStep < data.replies.length && !data.pending) {
+    data.pending = true;
     chatReplyBtn.style.display = "none";
+
+    // N'affiche que si la conversation ANONYME est toujours ouverte
+    // (sinon le message apparaissait dans la conversation d'un autre contact)
+    const isActive = () => activeContactId === "anonymous";
+    const show = (el) => {
+      if (!isActive()) return;
+      chatOutput.appendChild(el);
+      chatOutput.scrollTop = chatOutput.scrollHeight;
+    };
 
     const userReply = document.createElement("p");
     userReply.style.color = "white";
     userReply.innerHTML = data.replies[currentStep].user;
-    chatOutput.appendChild(userReply);
-    chatOutput.appendChild(document.createElement("br"));
-
     data.history += userReply.outerHTML + "<br/>";
-    chatOutput.scrollTop = chatOutput.scrollHeight;
-    setTimeout(() => {
+    userReply.innerHTML = "";
+    show(userReply);
+    show(document.createElement("br"));
+    // Le message d'Aaron s'écrit lettre par lettre, puis ANONYME répond
+    const typedUser = isActive() ? typeHTML(userReply, data.replies[currentStep].user, 14) : Promise.resolve();
+
+    typedUser.then(() => setTimeout(() => {
       const typingMessage = document.createElement("p");
       typingMessage.textContent = "> ANONYME est en train d'écrire...";
       typingMessage.classList.add("typing-indicator");
-      chatOutput.appendChild(typingMessage);
+      show(typingMessage);
       data.history += typingMessage.outerHTML;
-      chatOutput.scrollTop = chatOutput.scrollHeight;
 
-      setTimeout(() => {
+      setTimeout(async () => {
         data.history = data.history.replace(typingMessage.outerHTML, "");
         typingMessage.remove();
+        // Si l'utilisateur est revenu entre-temps, l'indicateur vient de l'historique
+        if (isActive()) {
+          chatOutput
+            .querySelectorAll(".typing-indicator")
+            .forEach((el) => el.remove());
+        }
 
         const anonymousReply = document.createElement("p");
         anonymousReply.innerHTML = data.replies[currentStep].anonymous;
-        chatOutput.appendChild(anonymousReply);
-
-        if (activeContactId !== "anonymous") {
+        data.history += anonymousReply.outerHTML;
+        if (isActive()) {
+          anonymousReply.innerHTML = "";
+          show(anonymousReply);
+          await typeHTML(anonymousReply, data.replies[currentStep].anonymous, 22);
+        } else {
           incrementUnreadCount("anonymous");
         }
 
-        data.history += anonymousReply.outerHTML;
-        chatOutput.scrollTop = chatOutput.scrollHeight;
-
         currentStep++;
         data.currentStep = currentStep;
+        data.pending = false;
 
         if (currentStep >= data.replies.length) {
           data.finished = true;
@@ -1088,16 +1229,17 @@ function handleReply(e) {
           const lostConnection = document.createElement("p");
           lostConnection.textContent = "> Connexion perdue.";
           lostConnection.style.color = "#ff4d4d";
-          chatOutput.appendChild(lostConnection);
+          show(lostConnection);
           data.history += lostConnection.outerHTML;
 
-          chatOutput.scrollTop = chatOutput.scrollHeight;
-          traceIpBtn.style.display = "block";
-        } else {
+          if (isActive()) traceIpBtn.style.display = "block";
+        } else if (isActive()) {
           chatReplyBtn.style.display = "block";
         }
+        commitChat("anonymous");
+        if (data.finished) document.dispatchEvent(new CustomEvent("chat:fallen-done"));
       }, 3000);
-    }, 2000);
+    }, 1200));
   }
 }
 
@@ -1155,6 +1297,7 @@ function handleTraceIp(e) {
         chatOutput.insertAdjacentHTML("beforeend", resultMessage);
         data.history += resultMessage;
         chatOutput.scrollTop = chatOutput.scrollHeight;
+        commitChat("anonymous");
         updateChatInterface(activeContactId);
       }
     }
@@ -1182,18 +1325,20 @@ if (traceIpBtn) {
 
 document.addEventListener("DOMContentLoaded", () => {
   const initialContacts = ["anonymous", "kylia", "emilie", "lucy"];
+  const savedUnread = savedChat && savedChat.unread;
+  const counts = savedUnread || Object.fromEntries(initialContacts.map((id) => [id, 1]));
 
-  initialContacts.forEach((contactId) => {
+  totalUnreadCount = 0;
+  Object.entries(counts).forEach(([contactId, n]) => {
     const unreadSpan = document.querySelector(
       `[data-contact-id="${contactId}"] .unread-count`
     );
-    if (unreadSpan) {
-      unreadSpan.textContent = "1";
+    if (unreadSpan && n > 0) {
+      unreadSpan.textContent = String(n);
       unreadSpan.classList.remove("hidden");
+      totalUnreadCount += n;
     }
   });
-
-  totalUnreadCount = initialContacts.length;
 
   updateDesktopIcon();
 });
@@ -1283,7 +1428,9 @@ function revealText(element, text, delay = 40) {
   });
 }
 
-function playBeep(frequency = 700, length = 80) {
+// Renommée (avant : playBeep) car elle écrasait la fonction playBeep de mails.js → sons de l'antivirus inaudibles
+function playChatBeep(frequency = 700, length = 80) {
+  if (window.OS?.muted?.()) return;
   try {
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
     const o = ctx.createOscillator();
@@ -1363,7 +1510,7 @@ async function startScanSimulation(contactId) {
       data.history += lineHtml;
       chatOutput.scrollTop = chatOutput.scrollHeight;
 
-      if (idx % 2 === 0) playBeep(700 - idx * 20, 45);
+      if (idx % 2 === 0) playChatBeep(700 - idx * 20, 45);
     }, accDelay + idx * 1200);
   });
 
@@ -1403,17 +1550,18 @@ async function startScanSimulation(contactId) {
 
   const finalContainer = document.createElement("div");
   finalContainer.className = "boss-reply-text";
-  finalContainer.innerHTML = `> ${contactName} :<br>> &nbsp;&nbsp;<span class="reply-intro">${introText}</span> `;
+  finalContainer.innerHTML = `> ${contactName} :<br>> &nbsp;&nbsp;<span class="reply-intro"></span> `;
   chatOutput.appendChild(finalContainer);
-  data.history += finalContainer.outerHTML;
   chatOutput.scrollTop = chatOutput.scrollHeight;
+  await typeHTML(finalContainer.querySelector(".reply-intro"), introText, 18);
+  data.history += finalContainer.outerHTML;
 
   if (passwordText) {
     const codeEl = document.createElement("code");
     codeEl.className = "found-pass";
     finalContainer.appendChild(codeEl);
 
-    playBeep(900, 140);
+    playChatBeep(900, 140);
 
     await revealText(codeEl, passwordText, 55);
 
@@ -1423,6 +1571,162 @@ async function startScanSimulation(contactId) {
   }
 
   data.history = chatOutput.innerHTML;
+  commitChat(contactId);
 
   renderResponseChoices(contactId);
 }
+
+
+// ===================================================================
+// 6. RELANCES DE FALLEN
+// Fallen reprend contact au fil de l'enquête (appelé par js/fallen.js).
+// Les textes sont dans js/enquete-data.js (fallenChat).
+// ===================================================================
+const FALLEN_EPISODES = (window.ENQ_DATA && window.ENQ_DATA.fallenChat) || {};
+const anonLine = (t) => `> ANONYME:<br>> &nbsp;&nbsp;${t}`;
+const userLine = (t) => `> Aaron SELINA :<br>> &nbsp;&nbsp;${t}`;
+const chatWait = (ms) => new Promise((r) => setTimeout(r, ms));
+const chatIsVisible = () => activeContactId === "anonymous" && !chatWindow.classList.contains("hidden");
+
+function episodeAwaitsRiddle(data) {
+  const ep = data.episode && FALLEN_EPISODES[data.episode.id];
+  return !!(data.finished && ep && ep.riddle && !data.episode.closed && !data.pending);
+}
+function episodeAwaitsReply(data) {
+  const ep = data.episode && FALLEN_EPISODES[data.episode.id];
+  if (ep && ep.riddle) return false;
+  return !!(data.finished && ep && !data.episode.closed && !data.pending && data.episode.step < ep.replies.length);
+}
+function closeEpisode(data) {
+  if (!data.episode || data.episode.closed) return;
+  const p = '<p style="color:#ff4d4d;">> Connexion perdue.</p>';
+  data.history += p;
+  if (chatIsVisible()) chatOutput.insertAdjacentHTML("beforeend", p);
+  data.episode.closed = true;
+}
+function openChatOnFallen() {
+  const icon = document.querySelector('.icon[data-window="chat"]');
+  if (icon) icon.click();
+}
+
+async function pushFallenEpisode(id) {
+  const ep = FALLEN_EPISODES[id];
+  const data = chatData.anonymous;
+  if (!ep || !data.finished) return false;
+  data.epDone = data.epDone || [];
+  if (data.epDone.includes(id)) return false;
+  data.epDone.push(id);
+  // Attendre la fin d'une réponse en cours
+  while (data.pending) await chatWait(300);
+  closeEpisode(data);
+  data.episode = { id, step: 0, closed: false };
+  data.pending = true;
+  const visible = chatIsVisible();
+  if (visible) {
+    chatReplyBtn.style.display = "none";
+    traceIpBtn.style.display = "none";
+  }
+  const sys = '<p class="sys-incoming">> Système :<br>> &nbsp;&nbsp;Connexion entrante — ANONYME</p>';
+  data.history += sys;
+  if (visible) chatOutput.insertAdjacentHTML("beforeend", sys);
+  playChatBeep(520, 120);
+  for (const m of ep.msgs) {
+    const html = `<p>${anonLine(m)}</p>`;
+    data.history += html;
+    if (chatIsVisible()) {
+      await chatWait(900);
+      await appendTyped(html, 24);
+    }
+  }
+  if (ep.riddle) data.episode.riddle = true;
+  else if (!ep.replies.length) closeEpisode(data);
+  data.pending = false;
+  if (!visible) {
+    incrementUnreadCount("anonymous");
+    window.OS?.toast?.("Messagerie chiffrée", "ANONYME : " + ep.msgs[0].slice(0, 60) + (ep.msgs[0].length > 60 ? "…" : ""), "chat", openChatOnFallen);
+  }
+  commitChat("anonymous");
+  if (chatIsVisible()) updateChatInterface("anonymous");
+  return true;
+}
+
+async function handleEpisodeReply() {
+  const data = chatData.anonymous;
+  const ep = data.episode && FALLEN_EPISODES[data.episode.id];
+  if (!ep || data.episode.closed || data.pending) return;
+  const r = ep.replies[data.episode.step];
+  if (!r) return;
+  data.pending = true;
+  chatReplyBtn.style.display = "none";
+  const u = `<p style="color: white;">${userLine(r.user)}</p><br/>`;
+  data.history += u;
+  if (chatIsVisible()) await appendTyped(u, 14);
+  await chatWait(1000);
+  const typing = document.createElement("p");
+  typing.className = "typing-indicator";
+  typing.textContent = "> ANONYME est en train d'écrire...";
+  if (chatIsVisible()) {
+    chatOutput.appendChild(typing);
+    chatOutput.scrollTop = chatOutput.scrollHeight;
+  }
+  await chatWait(2200);
+  typing.remove();
+  const a = `<p>${anonLine(r.anon)}</p>`;
+  data.history += a;
+  if (chatIsVisible()) await appendTyped(a, 22);
+  else incrementUnreadCount("anonymous");
+  data.episode.step++;
+  if (data.episode.step >= ep.replies.length) closeEpisode(data);
+  data.pending = false;
+  commitChat("anonymous");
+  if (chatIsVisible()) updateChatInterface("anonymous");
+}
+
+window.FallenChat = {
+  done: () => !!chatData.anonymous.finished,
+  push: pushFallenEpisode,
+  has: (id) => (chatData.anonymous.epDone || []).includes(id),
+  open: openChatOnFallen,
+};
+
+
+/* ---------- Énigmes de Fallen : réponse écrite ---------- */
+const chatRiddleForm = document.createElement("form");
+chatRiddleForm.className = "chat-riddle";
+chatRiddleForm.hidden = true;
+chatRiddleForm.autocomplete = "off";
+chatRiddleForm.innerHTML = '<label class="visually-hidden" for="chat-riddle-in">Votre réponse</label><input id="chat-riddle-in" placeholder="Votre réponse…" spellcheck="false" autocomplete="off" /><button type="submit">Envoyer</button>';
+document.getElementById("chat-actions")?.prepend(chatRiddleForm);
+window.chatRiddleForm = chatRiddleForm;
+chatRiddleForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const data = chatData.anonymous;
+  const ep = data.episode && FALLEN_EPISODES[data.episode.id];
+  const input = chatRiddleForm.querySelector("input");
+  const raw = input.value.trim();
+  if (!raw || !ep || !ep.riddle || data.pending) return;
+  input.value = "";
+  data.pending = true;
+  chatRiddleForm.hidden = true;
+  const u = `<p style="color: white;">${userLine(raw.replace(/[<>&]/g, ""))}</p><br/>`;
+  data.history += u;
+  if (chatIsVisible()) await appendTyped(u, 14);
+  await chatWait(1200);
+  const v = raw.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const ok = ep.riddle.answers.includes(v);
+  data.episode.tries = (data.episode.tries || 0) + 1;
+  const lines = ok ? ep.riddle.ok : [ep.riddle.ko[Math.min(data.episode.tries - 1, ep.riddle.ko.length - 1)]];
+  for (const l of lines) {
+    const a = `<p>${anonLine(l)}</p>`;
+    data.history += a;
+    if (chatIsVisible()) {
+      await appendTyped(a, 22);
+      await chatWait(500);
+    }
+  }
+  if (ok) closeEpisode(data);
+  data.pending = false;
+  commitChat("anonymous");
+  if (chatIsVisible()) updateChatInterface("anonymous");
+  if (ok) document.dispatchEvent(new CustomEvent("chat:riddle", { detail: { id: data.episode.id } }));
+});

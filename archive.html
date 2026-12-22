@@ -2,213 +2,147 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bureau sécurisé - Aaron Selina</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>GPD-OS — Session d’Aaron Sélina</title>
+    <meta name="description" content="Poste de travail sécurisé de l’unité spéciale de la police de Golza. Expérience immersive Chimère." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#06080b" />
+    <link rel="icon" href="assets/web/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Special+Elite&display=swap"
+    />
     <link rel="stylesheet" href="./css/style-archive.css" />
   </head>
-  <body>
-    <nav>
-      <div class="burger" id="burger">
-        <span></span>
-        <span></span>
-        <span></span>
+  <body class="os">
+    <!-- ===================== ÉCRAN DE VERROUILLAGE ===================== -->
+    <div id="login-screen" class="lock">
+      <div class="lock__wall" aria-hidden="true"></div>
+      <a id="back-btn" class="lock__back" href="./immersion.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+        Quitter
+      </a>
+
+      <div class="lock__time" aria-hidden="true">
+        <p class="lock__clock" data-clock="time">00:00</p>
+        <p class="lock__date" data-clock="date"></p>
       </div>
-      <ul id="nav-links">
-        <li><a href="auteur.html">Auteur</a></li>
-        <li><a href="livre.html">Le Livre</a></li>
-        <li><a href="personnages.html">Personnages</a></li>
-        <li><a href="immersion.html">Immersion</a></li>
-        <li><a href="index.html" id="replay-door">Accueil</a></li>
-      </ul>
-    </nav>
-    <div id="login-screen">
-      <a id="back-btn" href="./immersion.html">&#8592; Retour</a>
-      <div class="login-box">
-        <h2>Session sécurisée</h2>
-        <p>Utilisateur : <strong>Aaron Selina</strong></p>
-        <input type="password" id="password-input" placeholder="Mot de passe" />
-        <button id="login-btn">Connexion</button>
-        <p id="login-error"></p>
+
+      <form class="lock__card" id="login-form" autocomplete="off" onsubmit="return false">
+        <img class="lock__avatar" src="assets/web/aaron.webp" alt="" width="96" height="96" />
+        <h1 class="lock__user">Aaron Sélina</h1>
+        <p class="lock__role">Chef d’unité · Unité spéciale</p>
+        <label class="visually-hidden" for="password-input">Mot de passe de la session</label>
+        <div class="lock__field">
+          <input type="password" id="password-input" placeholder="Mot de passe" autocomplete="off" autocapitalize="off" spellcheck="false" />
+          <button id="login-btn" type="submit" aria-label="Se connecter">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </button>
+        </div>
+        <p id="login-error" role="alert"></p>
+        <p class="lock__resume" id="lock-resume" hidden>Progression de l’enquête sauvegardée sur cet appareil.</p>
+        <p class="lock__help">Poste sécurisé GPD-OS · Toute connexion est journalisée.</p>
+      </form>
+
+      <aside class="postit" aria-label="Post-it collé sur l’écran">
+        <span class="postit__tape" aria-hidden="true"></span>
+        <span class="postit__l">Session Aaron</span>
+        <span class="postit__l">mdp :</span>
+        <strong class="postit__pw">azerty</strong>
+        <span class="postit__sc">change-le !!!</span>
+      </aside>
+
+      <div class="lock__foot" aria-hidden="true">
+        <span class="tray-ico" data-ico="wifi"></span>
+        <span class="tray-ico" data-ico="battery"></span>
       </div>
     </div>
 
+    <!-- ===================== BUREAU ===================== -->
     <div id="desktop" class="hidden">
-      <div class="desktop-icons">
-        <div class="icon" data-window="reports">
-          <img
-            src="https://img.icons8.com/color/64/document--v1.png"
-            alt="Rapports"
-          />
-          <span>Rapports</span>
-        </div>
-        <div class="icon" data-window="mails">
-          <img
-            src="https://img.icons8.com/color/64/filled-sent.png"
-            alt="Mails"
-          />
-          <span>Boîte mail</span>
-        </div>
-        <div class="icon" data-window="photos">
-          <img
-            src="https://img.icons8.com/color/64/camera--v1.png"
-            alt="Photos"
-          />
-          <span>Photos</span>
-        </div>
-        <div class="icon" id="orphelinat-icon" data-window="orphelinat">
-          <img
-            src="https://img.icons8.com/color/64/lock--v1.png"
-            alt="Orphelinat"
-          />
-          <span>Orphelinat</span>
-        </div>
-        <div class="icon" data-window="trash">
-          <img
-            src="https://img.icons8.com/color/64/filled-trash.png"
-            alt="Corbeille"
-          />
-          <span>Corbeille</span>
-        </div>
-        <div class="icon" data-window="chat">
-          <img
-            src="https://img.icons8.com/color/64/speech-bubble--v1.png"
-            alt="Chat Sécurisé"
-          />
-          <span>Chat Sécurisé</span>
-          <span class="notification">1</span>
-        </div>
-        <div class="icon" data-window="map">
-          <img src="https://img.icons8.com/color/64/map-pin.png" alt="Carte" />
-          <span>Carte de la ville</span>
-        </div>
-        <div class="icon" data-window="terminal">
-          <img
-            src="https://img.icons8.com/color/64/console.png"
-            alt="Terminal"
-          />
-          <span>Terminal</span>
-        </div>
-        <div class="icon" data-window="notes">
-          <img src="https://img.icons8.com/color/64/note--v1.png" alt="Notes" />
-          <span>Notes</span>
-        </div>
-        <div class="icon" data-window="tictactoe">
-          <img
-            src="https://img.icons8.com/ios-filled/64/ffffff/tic-tac-toe.png"
-            alt="Morpion"
-          />
-          <span>Morpion</span>
-        </div>
-        <div class="icon" data-window="snake">
-          <img src="https://img.icons8.com/color/64/snake.png" alt="Snake" />
-          <span>Snake</span>
-        </div>
-        <div class="icon" data-window="calculator">
-          <img
-            src="https://img.icons8.com/color/64/calculator--v1.png"
-            alt="Calculatrice"
-          />
-          <span>Calculatrice</span>
-        </div>
-        <div class="icon" data-window="forensic-analyser">
-          <img
-            src="https://img.icons8.com/color/64/microscope.png"
-            alt="Analyse"
-          />
-          <span>Analyse</span>
-        </div>
-        <div class="icon" id="shutdown-btn">
-          <img
-            src="https://img.icons8.com/ios-filled/64/ffffff/power-off-button.png"
-            alt="Éteindre"
-          />
-          <span>Éteindre</span>
+      <div class="desktop__wall" aria-hidden="true"></div>
+
+      <div class="desktop-icons" role="list" aria-label="Applications">
+        <button class="icon" type="button" role="listitem" data-window="reports" data-ico="folder"><span class="app-ico"></span><span class="icon__label">Rapports</span></button>
+        <button class="icon" type="button" role="listitem" data-window="mails" data-ico="mail" data-net><span class="app-ico"></span><span class="icon__label">Messagerie</span></button>
+        <button class="icon" type="button" role="listitem" data-window="chat" data-ico="chat" data-net><span class="app-ico"></span><span class="icon__label">Chat chiffré</span><span class="notification">1</span></button>
+        <button class="icon" type="button" role="listitem" data-window="carnet" data-ico="notebook"><span class="app-ico"></span><span class="icon__label">Carnet</span></button>
+        <button class="icon" type="button" role="listitem" data-window="board" data-ico="board"><span class="app-ico"></span><span class="icon__label">Mur d’enquête</span></button>
+        <button class="icon act2-only" type="button" role="listitem" data-window="chronologie" data-ico="calendar"><span class="app-ico"></span><span class="icon__label">Chronologie</span></button>
+        <button class="icon act2-only" type="button" role="listitem" data-window="auditions" data-ico="file-doc"><span class="app-ico"></span><span class="icon__label">Auditions</span></button>
+        <button class="icon" type="button" role="listitem" data-window="intranet" data-ico="globe" data-net><span class="app-ico"></span><span class="icon__label">Intranet</span></button>
+        <button class="icon" type="button" role="listitem" data-window="photos" data-ico="photo"><span class="app-ico"></span><span class="icon__label">Pièces</span></button>
+        <button class="icon" type="button" role="listitem" data-window="database" data-ico="db" data-net><span class="app-ico"></span><span class="icon__label">Fichier central</span></button>
+        <button class="icon" type="button" role="listitem" data-window="forensic-analyser" data-ico="scope"><span class="app-ico"></span><span class="icon__label">Analyse</span></button>
+        <button class="icon" type="button" role="listitem" data-window="cctv" data-ico="cctv" data-net><span class="app-ico"></span><span class="icon__label">Caméras</span></button>
+        <button class="icon" type="button" role="listitem" data-window="ecoutes" data-ico="wave" data-net><span class="app-ico"></span><span class="icon__label">Écoutes</span></button>
+        <button class="icon" type="button" role="listitem" data-window="telephonie" data-ico="phone" data-net><span class="app-ico"></span><span class="icon__label">Téléphonie</span></button>
+        <button class="icon" type="button" role="listitem" data-window="map" data-ico="map" data-net><span class="app-ico"></span><span class="icon__label">Carte</span></button>
+        <button class="icon" type="button" role="listitem" id="orphelinat-icon" data-window="orphelinat" data-ico="lock"><span class="app-ico"></span><span class="icon__label">Orphelinat</span></button>
+        <button class="icon" type="button" role="listitem" data-window="terminal" data-ico="terminal"><span class="app-ico"></span><span class="icon__label">Terminal</span></button>
+        <button class="icon" type="button" role="listitem" data-window="notes" data-ico="notes"><span class="app-ico"></span><span class="icon__label">Notes</span></button>
+        <button class="icon" type="button" role="listitem" data-window="calculator" data-ico="calc"><span class="app-ico"></span><span class="icon__label">Calculatrice</span></button>
+        <button class="icon" type="button" role="listitem" data-window="tictactoe" data-ico="grid"><span class="app-ico"></span><span class="icon__label">Morpion</span></button>
+        <button class="icon" type="button" role="listitem" data-window="snake" data-ico="snake"><span class="app-ico"></span><span class="icon__label">Snake</span></button>
+        <button class="icon" type="button" role="listitem" data-window="sentinelle" data-ico="shield"><span class="app-ico"></span><span class="icon__label">Sentinelle</span></button>
+        <button class="icon" type="button" role="listitem" data-window="trash" data-ico="trash"><span class="app-ico"></span><span class="icon__label">Corbeille</span></button>
+      </div>
+
+      <!-- Barre des tâches -->
+      <div id="taskbar" role="toolbar" aria-label="Barre des tâches">
+        <button class="tb-start" id="start-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="start-menu" aria-label="Menu Démarrer">
+          <img src="assets/web/logo-c.webp" alt="" width="28" height="28" />
+        </button>
+        <div id="taskbar-icons" aria-label="Applications ouvertes"></div>
+        <div class="tb-tray">
+          <span class="tray-ico tray-ico--rec" title="Session enregistrée" aria-label="Session enregistrée"></span>
+          <button class="tray-btn" id="tray-net" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="fly-net" aria-label="Réseau : déconnecté" title="Réseau"><span class="tray-ico" data-ico="wifi-off"></span></button>
+          <button class="tray-btn" id="tray-sound" type="button" aria-pressed="false" aria-label="Couper le son" title="Son"><span class="tray-ico" data-ico="volume"></span></button>
+          <button class="tray-btn" id="tray-battery" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="fly-battery" aria-label="Batterie" title="Batterie"><span class="tray-ico" data-ico="battery"></span></button>
+          <button class="tb-clock" type="button" id="tb-clock" aria-haspopup="dialog" aria-expanded="false" aria-controls="fly-cal" aria-label="Calendrier et notifications">
+            <span data-clock="time">00:00</span>
+            <span data-clock="short">--/--/----</span>
+            <span class="tb-clock__badge" id="notif-badge" hidden>0</span>
+          </button>
+          <button class="tb-peek" id="tb-peek" type="button" aria-label="Afficher le bureau" title="Afficher le bureau"></button>
         </div>
       </div>
+
+      <!-- Menu Démarrer -->
+      <div class="start-menu" id="start-menu" role="menu" aria-label="Menu Démarrer" hidden>
+        <div class="start-menu__user">
+          <img src="assets/web/aaron.webp" alt="" width="48" height="48" />
+          <div>
+            <p class="start-menu__name">Aaron Sélina</p>
+            <p class="start-menu__role">Chef d’unité · Matricule 4471-G</p>
+          </div>
+          <button type="button" class="start-menu__power" id="shutdown-btn" role="menuitem" title="Éteindre le poste"><span class="tray-ico" data-ico="power"></span><span>Éteindre</span></button>
+        </div>
+        <p class="start-menu__h">Applications</p>
+        <div class="start-menu__apps" id="start-apps"></div>
+        <div class="start-menu__foot">
+          <button type="button" class="start-menu__action" id="guide-btn" role="menuitem"><span class="tray-ico" data-ico="help"></span>Guide</button>
+          <button type="button" class="start-menu__action" id="reset-btn" role="menuitem"><span class="tray-ico" data-ico="reset"></span>Recommencer</button>
+          <button type="button" class="start-menu__action" id="lock-btn" role="menuitem"><span class="tray-ico" data-ico="lock"></span>Verrouiller</button>
+          <a class="start-menu__action" href="./immersion.html" role="menuitem"><span class="tray-ico" data-ico="logout"></span>Quitter la session</a>
+        </div>
+      </div>
+
+      <!-- Notifications -->
+      <div class="toasts" id="toasts" aria-live="polite"></div>
     </div>
 
-    <div id="forensic-analyser-window" class="window hidden">
+    <!-- ===================== FENÊTRES ===================== -->
+    <section id="reports-window" class="window hidden" data-size="m" data-ico="folder" role="dialog" aria-label="Rapports d’enquête">
       <div class="window-header">
-        <span>Analyse médico-légale</span>
+        <button class="window-back" type="button" aria-label="Retour au bureau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg></button>
+        <span class="window-title"><span class="window-ico" data-ico="folder"></span><span class="window-name">Rapports d’enquête</span></span>
         <div class="window-controls">
-          <button class="minimize-btn">_</button>
-          <button class="close-btn">X</button>
-        </div>
-      </div>
-      <div class="window-content forensic-analyser-content">
-        <div class="image-container">
-          <img
-            id="forensic-img"
-            src="./assets/floue.png"
-            alt="Preuve"
-            class="analysed-img"
-          />
-        </div>
-        <div class="controls">
-          <label for="blur-slider"
-            >Flou (px): <span id="blur-value">0</span></label
-          >
-          <input type="range" id="blur-slider" min="0" max="10" value="0" />
-
-          <label for="contrast-slider"
-            >Contraste (%): <span id="contrast-value">100</span></label
-          >
-          <input
-            type="range"
-            id="contrast-slider"
-            min="50"
-            max="200"
-            value="100"
-          />
-
-          <label for="brightness-slider"
-            >Luminosité (%): <span id="brightness-value">100</span></label
-          >
-          <input
-            type="range"
-            id="brightness-slider"
-            min="0"
-            max="200"
-            value="100"
-          />
-
-          <label for="saturate-slider"
-            >Saturation (%): <span id="saturate-value">100</span></label
-          >
-          <input
-            type="range"
-            id="saturate-slider"
-            min="0"
-            max="200"
-            value="100"
-          />
-
-          <label for="grayscale-slider"
-            >Niveau de gris (%): <span id="grayscale-value">0</span></label
-          >
-          <input
-            type="range"
-            id="grayscale-slider"
-            min="0"
-            max="100"
-            value="0"
-          />
-
-          <button id="reset-filters-btn">Réinitialiser les filtres</button>
-        </div>
-      </div>
-      <div class="resize-handle top-left-handle"></div>
-      <div class="resize-handle top-right-handle"></div>
-      <div class="resize-handle bottom-left-handle"></div>
-      <div class="resize-handle bottom-right-handle"></div>
-    </div>
-
-    <div id="reports-window" class="window hidden">
-      <div class="window-header">
-        <span>Rapports d’enquête</span>
-        <div class="window-controls">
-          <button class="minimize-btn">_</button>
-          <button class="close-btn">X</button>
+          <button class="minimize-btn" type="button" aria-label="Réduire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg></button>
+          <button class="maximize-btn" type="button" aria-label="Agrandir"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" /></svg></button>
+          <button class="close-btn" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg></button>
         </div>
       </div>
       <div class="window-content reports-content"></div>
@@ -216,32 +150,710 @@
       <div class="resize-handle top-right-handle"></div>
       <div class="resize-handle bottom-left-handle"></div>
       <div class="resize-handle bottom-right-handle"></div>
-    </div>
+    </section>
 
-    <div id="mails-window" class="window hidden">
-  <div class="window-header">
-    <span>Boîte mail sécurisée</span>
-    <div class="window-controls">
-      <button class="minimize-btn">_</button>
-      <button class="close-btn">X</button>
-    </div>
-  </div>
-  <div class="window-content mails-content">
-    <div class="mail-sidebar">
-      <div class="mail-folder active" data-folder="inbox">Mails Reçus</div>
-      <div class="mail-folder" data-folder="sent">Mails Envoyés</div>
-      <div class="mail-folder" data-folder="spam">Spams</div>
-    </div>
-    <div class="mail-list" id="mail-list"></div>
-    <div class="mail-view" id="mail-view">
-      <h3>Sélectionnez un mail pour l’ouvrir</h3>
-    </div>
-  </div>
-  <div class="resize-handle top-left-handle"></div>
-  <div class="resize-handle top-right-handle"></div>
-  <div class="resize-handle bottom-left-handle"></div>
-  <div class="resize-handle bottom-right-handle"></div>
-</div>
+    <section id="mails-window" data-net class="window hidden" data-size="l" data-ico="mail" role="dialog" aria-label="Messagerie · Police de Golza">
+      <div class="window-header">
+        <button class="window-back" type="button" aria-label="Retour au bureau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg></button>
+        <span class="window-title"><span class="window-ico" data-ico="mail"></span><span class="window-name">Messagerie · Police de Golza</span></span>
+        <div class="window-controls">
+          <button class="minimize-btn" type="button" aria-label="Réduire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg></button>
+          <button class="maximize-btn" type="button" aria-label="Agrandir"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" /></svg></button>
+          <button class="close-btn" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg></button>
+        </div>
+      </div>
+      <div class="window-content mails-content">
+          <div class="mail-sidebar">
+            <div class="mail-folder active" data-folder="inbox">Mails Reçus</div>
+            <div class="mail-folder" data-folder="sent">Mails Envoyés</div>
+            <div class="mail-folder" data-folder="spam">Spams</div>
+          </div>
+          <div class="mail-list" id="mail-list"></div>
+          <div class="mail-view" id="mail-view">
+            <h3>Sélectionnez un mail pour l’ouvrir</h3>
+          </div>
+        </div>
+      <div class="resize-handle top-left-handle"></div>
+      <div class="resize-handle top-right-handle"></div>
+      <div class="resize-handle bottom-left-handle"></div>
+      <div class="resize-handle bottom-right-handle"></div>
+    </section>
+
+    <section id="photos-window" class="window hidden" data-size="m" data-ico="photo" role="dialog" aria-label="Pièces à conviction">
+      <div class="window-header">
+        <button class="window-back" type="button" aria-label="Retour au bureau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg></button>
+        <span class="window-title"><span class="window-ico" data-ico="photo"></span><span class="window-name">Pièces à conviction</span></span>
+        <div class="window-controls">
+          <button class="minimize-btn" type="button" aria-label="Réduire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg></button>
+          <button class="maximize-btn" type="button" aria-label="Agrandir"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" /></svg></button>
+          <button class="close-btn" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg></button>
+        </div>
+      </div>
+      <div class="window-content photos-content">
+              <div class="photos-bar">
+                <span class="photos-bar__path">Pièces &rsaquo; Affaire Fallen &rsaquo; Scellés</span>
+                <span class="photos-bar__hint">Glissez un fichier dans l’outil d’analyse, ou ouvrez-le directement.</span>
+              </div>
+              <div class="photos-grid" id="photos-container">
+                <div class="file-display" draggable="true" tabindex="0" role="button" aria-label="FICHIER_001.dat, Scène · secteur nord : ouvrir dans l’outil d’analyse" data-desc="Scène · secteur nord">
+                  <img src="assets/web/enquete1.webp" class="gallery-photo" alt="" />
+                  <span class="file-icon" data-ico="file-img" aria-hidden="true"></span>
+                  <span class="file-label">FICHIER_001.dat</span>
+                  <span class="file-desc">Scène · secteur nord</span>
+                </div>
+                <div class="file-display" draggable="true" tabindex="0" role="button" aria-label="FICHIER_002.dat, Périmètre de sécurité : ouvrir dans l’outil d’analyse" data-desc="Périmètre de sécurité">
+                  <img src="assets/web/crime1.webp" class="gallery-photo" alt="" />
+                  <span class="file-icon" data-ico="file-img" aria-hidden="true"></span>
+                  <span class="file-label">FICHIER_002.dat</span>
+                  <span class="file-desc">Périmètre de sécurité</span>
+                </div>
+                <div class="file-display" draggable="true" tabindex="0" role="button" aria-label="FICHIER_003.dat, Caméra de rue · 02:14 : ouvrir dans l’outil d’analyse" data-desc="Caméra de rue · 02:14">
+                  <img src="assets/web/fallen-rue.webp" class="gallery-photo" alt="" />
+                  <span class="file-icon" data-ico="file-img" aria-hidden="true"></span>
+                  <span class="file-label">FICHIER_003.dat</span>
+                  <span class="file-desc">Caméra de rue · 02:14</span>
+                </div>
+                <div class="file-display" draggable="true" tabindex="0" role="button" aria-label="FICHIER_004.dat, Témoin · capture floue : ouvrir dans l’outil d’analyse" data-desc="Témoin · capture floue">
+                  <img src="assets/web/fallen-silhouette.webp" class="gallery-photo" alt="" />
+                  <span class="file-icon" data-ico="file-img" aria-hidden="true"></span>
+                  <span class="file-label">FICHIER_004.dat</span>
+                  <span class="file-desc">Témoin · capture floue</span>
+                </div>
+                <div class="file-display is-corrupt" aria-label="FICHIER_005.dat : fichier endommagé" data-desc="Fichier endommagé">
+                  <span class="file-icon" data-ico="file-broken" aria-hidden="true"></span>
+                  <span class="file-label">FICHIER_005.dat</span>
+                  <span class="file-desc">Fichier endommagé</span>
+                </div>
+                <div class="file-display is-corrupt" aria-label="FICHIER_006.dat : fichier endommagé" data-desc="Fichier endommagé">
+                  <span class="file-icon" data-ico="file-broken" aria-hidden="true"></span>
+                  <span class="file-label">FICHIER_006.dat</span>
+                  <span class="file-desc">Fichier endommagé</span>
+                </div>
+                <div class="file-display is-corrupt" aria-label="FICHIER_007.dat : fichier endommagé" data-desc="Fichier endommagé">
+                  <span class="file-icon" data-ico="file-broken" aria-hidden="true"></span>
+                  <span class="file-label">FICHIER_007.dat</span>
+                  <span class="file-desc">Fichier endommagé</span>
+                </div>
+                <div class="file-display is-corrupt" aria-label="FICHIER_008.dat : fichier endommagé" data-desc="Fichier endommagé">
+                  <span class="file-icon" data-ico="file-broken" aria-hidden="true"></span>
+                  <span class="file-label">FICHIER_008.dat</span>
+                  <span class="file-desc">Fichier endommagé</span>
+                </div>
+                <p id="photos-instruction">Les fichiers sont chiffrés : seul l’outil d’analyse forensique peut les afficher.</p>
+              </div>
+            </div>
+      <div class="resize-handle top-left-handle"></div>
+      <div class="resize-handle top-right-handle"></div>
+      <div class="resize-handle bottom-left-handle"></div>
+      <div class="resize-handle bottom-right-handle"></div>
+    </section>
+
+    <section id="database-window" data-net class="window hidden" data-size="l" data-ico="db" role="dialog" aria-label="Fichier central des individus">
+      <div class="window-header">
+        <button class="window-back" type="button" aria-label="Retour au bureau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg></button>
+        <span class="window-title"><span class="window-ico" data-ico="db"></span><span class="window-name">Fichier central des individus</span></span>
+        <div class="window-controls">
+          <button class="minimize-btn" type="button" aria-label="Réduire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg></button>
+          <button class="maximize-btn" type="button" aria-label="Agrandir"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" /></svg></button>
+          <button class="close-btn" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg></button>
+        </div>
+      </div>
+      <div class="window-content db-content">
+        <div class="db-top">
+          <div class="db-brand">
+            <span class="db-brand__seal" aria-hidden="true">GPD</span>
+            <div>
+              <p class="db-brand__t">FCI — Fichier central des individus</p>
+              <p class="db-brand__s">Police de Golza · Consultation nominative journalisée</p>
+            </div>
+          </div>
+          <form class="db-search" id="db-form" role="search" autocomplete="off">
+            <label class="visually-hidden" for="db-q">Nom, prénom ou alias de l’individu</label>
+            <span class="db-search__ico" data-ico="search" aria-hidden="true"></span>
+            <input id="db-q" type="search" placeholder="Prénom et nom, ou alias…" autocomplete="off" autocapitalize="off" spellcheck="false" />
+            <button type="submit" class="db-search__go">Interroger</button>
+          </form>
+        </div>
+        <div class="db-body">
+          <aside class="db-side" aria-label="Historique des consultations">
+            <p class="fx-h">Fiches consultées <span class="fx-count" id="db-count">0</span></p>
+            <ul class="db-history" id="db-history"></ul>
+          </aside>
+          <section class="db-result" id="db-result" aria-live="polite"></section>
+        </div>
+      </div>
+      <div class="resize-handle top-left-handle"></div>
+      <div class="resize-handle top-right-handle"></div>
+      <div class="resize-handle bottom-left-handle"></div>
+      <div class="resize-handle bottom-right-handle"></div>
+    </section>
+
+    <section id="forensic-analyser-window" class="window hidden" data-size="xl" data-ico="scope" role="dialog" aria-label="Analyse forensique">
+      <div class="window-header">
+        <button class="window-back" type="button" aria-label="Retour au bureau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg></button>
+        <span class="window-title"><span class="window-ico" data-ico="scope"></span><span class="window-name">Analyse forensique</span></span>
+        <div class="window-controls">
+          <button class="minimize-btn" type="button" aria-label="Réduire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg></button>
+          <button class="maximize-btn" type="button" aria-label="Agrandir"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" /></svg></button>
+          <button class="close-btn" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg></button>
+        </div>
+      </div>
+      <div class="window-content forensic-analyser-content">
+              <aside class="fx-library" aria-label="Pièces disponibles">
+                <p class="fx-h">Pièces</p>
+                <div class="fx-files" id="fx-files"></div>
+                <p class="fx-tip">Glissez une photo depuis « Pièces » ou touchez un fichier.</p>
+              </aside>
+      
+              <section class="fx-main">
+                <div class="fx-toolbar" role="toolbar" aria-label="Outils d’image">
+                  <button type="button" class="fx-tool" data-act="fit" title="Ajuster (0)"><span data-ico="fit"></span><span class="fx-tool__l">Ajuster</span></button>
+                  <button type="button" class="fx-tool" data-act="zoom-out" title="Zoom arrière (−)"><span data-ico="minus"></span></button>
+                  <span class="fx-zoom" id="fx-zoom">100 %</span>
+                  <button type="button" class="fx-tool" data-act="zoom-in" title="Zoom avant (+)"><span data-ico="plus"></span></button>
+                  <button type="button" class="fx-tool" data-act="rotate" title="Pivoter (R)"><span data-ico="rotate"></span></button>
+                  <span class="fx-sep" aria-hidden="true"></span>
+                  <button type="button" class="fx-tool" data-mode="compare" aria-pressed="false" title="Avant / après (C)"><span data-ico="split"></span><span class="fx-tool__l">Comparer</span></button>
+                  <button type="button" class="fx-tool" data-mode="loupe" aria-pressed="false" title="Loupe (L)"><span data-ico="loupe"></span><span class="fx-tool__l">Loupe</span></button>
+                  <button type="button" class="fx-tool" data-mode="grid" aria-pressed="false" title="Grille de mesure (G)"><span data-ico="grid"></span></button>
+                  <button type="button" class="fx-tool" data-mode="marker" aria-pressed="false" title="Marquer un indice (M)"><span data-ico="pin"></span><span class="fx-tool__l">Marquer</span></button>
+                  <span class="fx-sep" aria-hidden="true"></span>
+                  <button type="button" class="fx-tool" data-act="export" title="Exporter l’image traitée"><span data-ico="download"></span></button>
+                </div>
+      
+                <div class="fx-viewport image-container" id="fx-viewport" tabindex="0" aria-label="Zone d’analyse : glissez une image ici">
+                  <div class="fx-empty" id="fx-empty">
+                    <span class="fx-empty__ico" data-ico="scope"></span>
+                    <p class="fx-empty__t">Aucune pièce chargée</p>
+                    <p class="fx-empty__s">Glissez une photo ici, ou choisissez un fichier dans la liste.</p>
+                  </div>
+                  <div class="fx-stage" id="fx-stage">
+                    <img id="forensic-img" class="fx-img analysed-img" alt="Pièce en cours d’analyse" />
+                    <img id="fx-orig" class="fx-img fx-img--orig" alt="" />
+                    <div class="fx-noise" id="fx-noise" aria-hidden="true"></div>
+                    <div class="fx-clues" id="fx-clues"></div>
+                    <div class="fx-markers" id="fx-markers"></div>
+                  </div>
+                  <div class="fx-grid" aria-hidden="true"></div>
+                  <div class="fx-split" id="fx-split" aria-hidden="true"><span class="fx-split__l">Signal brut</span><span class="fx-split__r">Traité</span><span class="fx-split__knob"></span></div>
+                  <div class="fx-loupe" id="fx-loupe" aria-hidden="true"><div class="fx-loupe__inner" id="fx-loupe-inner"></div></div>
+                  <div class="fx-scan" aria-hidden="true"></div>
+                  <div class="fx-drop" aria-hidden="true"><span>Déposer pour analyser</span></div>
+                  <div class="fx-quality" id="fx-quality" hidden>
+                    <span class="fx-quality__l">Reconstitution</span>
+                    <span class="fx-quality__bar"><i id="fx-quality-bar"></i></span>
+                    <output id="fx-quality-val">0 %</output>
+                  </div>
+                  <div class="fx-success" id="fx-success" hidden>
+                    <div class="fx-success__card">
+                      <span class="fx-success__ico" data-ico="check"></span>
+                      <p class="fx-success__t">Pièce reconstituée</p>
+                      <p class="fx-success__f" id="fx-success-file"></p>
+                      <p class="fx-success__s">Image versée à l’album des scellés · statut <strong>validé</strong></p>
+                    </div>
+                  </div>
+                </div>
+      
+                <div class="fx-status" aria-live="polite">
+                  <span id="fx-st-file">—</span>
+                  <span id="fx-st-dim">—</span>
+                  <span id="fx-st-pos">x — · y —</span>
+                  <span id="fx-st-state">Prêt</span>
+                </div>
+              </section>
+      
+              <aside class="fx-panel controls" aria-label="Réglages">
+                <div class="fx-tabs" role="tablist">
+                  <button type="button" role="tab" class="fx-tab" aria-selected="true" data-tab="adjust">Réglages</button>
+                  <button type="button" role="tab" class="fx-tab" aria-selected="false" data-tab="info">Rapport</button>
+                </div>
+      
+                <div class="fx-pane" data-pane="adjust">
+                  <div class="fx-lab">
+                    <p class="fx-lab__t">Signal dégradé : retrouvez les bons réglages pour rendre la pièce lisible.</p>
+                    <button type="button" class="fx-lab__btn" id="fx-hint-btn" disabled>Demander l’avis du labo</button>
+                    <p class="fx-lab__msg" id="fx-hint" aria-live="polite"></p>
+                  </div>
+                  <p class="fx-h">Préréglages</p>
+                  <div class="fx-presets" id="fx-presets">
+                    <button type="button" class="fx-chip is-on" data-preset="normal">Normal</button>
+                    <button type="button" class="fx-chip" data-preset="night">Nocturne</button>
+                    <button type="button" class="fx-chip" data-preset="luminol">Luminol</button>
+                    <button type="button" class="fx-chip" data-preset="edges">Contours</button>
+                    <button type="button" class="fx-chip" data-preset="negative">Négatif</button>
+                    <button type="button" class="fx-chip" data-preset="forensic">Contraste max.</button>
+                  </div>
+      
+                  <p class="fx-h">Exposition</p>
+                  <div class="fx-slider"><label for="fx-brightness">Luminosité</label><output id="brightness-value">100</output><input type="range" id="fx-brightness" data-k="brightness" min="0" max="300" value="100" /></div>
+                  <div class="fx-slider"><label for="fx-contrast">Contraste</label><output id="contrast-value">100</output><input type="range" id="fx-contrast" data-k="contrast" min="0" max="300" value="100" /></div>
+                  <div class="fx-slider"><label for="fx-gamma">Ombres</label><output>0</output><input type="range" id="fx-gamma" data-k="shadows" min="0" max="100" value="0" /></div>
+      
+                  <p class="fx-h">Couleur</p>
+                  <div class="fx-slider"><label for="fx-saturate">Saturation</label><output id="saturate-value">100</output><input type="range" id="fx-saturate" data-k="saturate" min="0" max="300" value="100" /></div>
+                  <div class="fx-slider"><label for="fx-hue">Teinte</label><output>0</output><input type="range" id="fx-hue" data-k="hue" min="-180" max="180" value="0" /></div>
+                  <div class="fx-seg" role="radiogroup" aria-label="Canal">
+                    <span class="fx-seg__l">Canal</span>
+                    <button type="button" role="radio" aria-checked="true" data-channel="all">RVB</button>
+                    <button type="button" role="radio" aria-checked="false" data-channel="r">R</button>
+                    <button type="button" role="radio" aria-checked="false" data-channel="g">V</button>
+                    <button type="button" role="radio" aria-checked="false" data-channel="b">B</button>
+                  </div>
+      
+                  <p class="fx-h">Détail</p>
+                  <div class="fx-slider"><label for="fx-sharp">Netteté</label><output>0</output><input type="range" id="fx-sharp" data-k="sharpen" min="0" max="100" value="0" /></div>
+                  <div class="fx-slider"><label for="fx-blur">Flou</label><output id="blur-value">0</output><input type="range" id="fx-blur" data-k="blur" min="0" max="10" step="0.5" value="0" /></div>
+                  <div class="fx-slider"><label for="fx-threshold">Seuil</label><output>off</output><input type="range" id="fx-threshold" data-k="threshold" min="0" max="100" value="0" /></div>
+                  <div class="fx-toggles">
+                    <label class="fx-switch"><input type="checkbox" data-k="invert" /><span></span>Négatif</label>
+                    <label class="fx-switch"><input type="checkbox" data-k="edges" /><span></span>Contours</label>
+                    <label class="fx-switch"><input type="checkbox" data-k="luminol" /><span></span>Luminol</label>
+                  </div>
+      
+                  <button id="reset-filters-btn" type="button" class="fx-reset">Réinitialiser les réglages</button>
+                </div>
+      
+                <div class="fx-pane" data-pane="info" hidden>
+                  <p class="fx-h">Histogramme</p>
+                  <div class="fx-histo"><canvas id="fx-histo" width="256" height="90"></canvas><p class="fx-histo__msg" id="fx-histo-msg">Chargez une pièce.</p></div>
+                  <p class="fx-h">Métadonnées</p>
+                  <dl class="fx-meta" id="fx-meta"><div><dt>Fichier</dt><dd>—</dd></div></dl>
+                  <p class="fx-h">Indices marqués <span class="fx-count" id="fx-count">0</span></p>
+                  <ol class="fx-notes" id="fx-notes"></ol>
+                </div>
+              </aside>
+            </div>
+      <div class="resize-handle top-left-handle"></div>
+      <div class="resize-handle top-right-handle"></div>
+      <div class="resize-handle bottom-left-handle"></div>
+      <div class="resize-handle bottom-right-handle"></div>
+    </section>
+
+    <section id="orphelinat-window" class="window hidden" data-size="s" data-ico="lock" role="dialog" aria-label="Dossier Orphelinat">
+      <div class="window-header">
+        <button class="window-back" type="button" aria-label="Retour au bureau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg></button>
+        <span class="window-title"><span class="window-ico" data-ico="lock"></span><span class="window-name">Dossier Orphelinat</span></span>
+        <div class="window-controls">
+          <button class="minimize-btn" type="button" aria-label="Réduire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg></button>
+          <button class="maximize-btn" type="button" aria-label="Agrandir"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" /></svg></button>
+          <button class="close-btn" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg></button>
+        </div>
+      </div>
+      <div class="window-content">
+              <p>Ce fichier est protégé par mot de passe secondaire.</p>
+              <input
+                type="password"
+                id="orphelinat-pass"
+                placeholder="Mot de passe"
+              />
+              <button id="orphelinat-btn">Déverrouiller</button>
+              <p id="orphelinat-error"></p>
+              <div id="orphelinat-data" class="hidden">
+                <h3>Dossier classifié : Orphelinat de Golza</h3>
+                <p>Enfants disparus 2021-2022, projet Chimère.</p>
+              </div>
+            </div>
+      <div class="resize-handle top-left-handle"></div>
+      <div class="resize-handle top-right-handle"></div>
+      <div class="resize-handle bottom-left-handle"></div>
+      <div class="resize-handle bottom-right-handle"></div>
+    </section>
+
+    <section id="trash-window" class="window hidden" data-size="m" data-ico="trash" role="dialog" aria-label="Corbeille">
+      <div class="window-header">
+        <button class="window-back" type="button" aria-label="Retour au bureau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg></button>
+        <span class="window-title"><span class="window-ico" data-ico="trash"></span><span class="window-name">Corbeille</span></span>
+        <div class="window-controls">
+          <button class="minimize-btn" type="button" aria-label="Réduire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg></button>
+          <button class="maximize-btn" type="button" aria-label="Agrandir"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" /></svg></button>
+          <button class="close-btn" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg></button>
+        </div>
+      </div>
+      <div class="window-content reports-content">
+              <div id="file-list-view">
+                <h3 class="trash-title">Fichiers supprimés récupérables</h3>
+                <div class="trash-content"></div>
+                <p class="trash-hint">Sélectionnez un fichier pour lire son contenu.</p>
+              </div>
+      
+              <div id="file-detail-view" class="hidden">
+                <button class="back-to-list-btn">← Retour à la Corbeille</button>
+                <h3 id="detail-title"></h3>
+                <p class="detail-meta">
+                  <strong>Date :</strong> <span id="detail-date"></span>
+                </p>
+                <hr />
+                <div id="detail-content" class="file-content-body"></div>
+      
+                <button id="restore-file-btn" class="restore-button">
+                  Restaurer le fichier sur le bureau
+                </button>
+              </div>
+            </div>
+      <div class="resize-handle top-left-handle"></div>
+      <div class="resize-handle top-right-handle"></div>
+      <div class="resize-handle bottom-left-handle"></div>
+      <div class="resize-handle bottom-right-handle"></div>
+    </section>
+
+    <section id="chat-window" data-net class="window hidden" data-size="l" data-ico="chat" role="dialog" aria-label="Messagerie chiffrée">
+      <div class="window-header">
+        <button class="window-back" type="button" aria-label="Retour au bureau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg></button>
+        <span class="window-title"><span class="window-ico" data-ico="chat"></span><span class="window-name">Messagerie chiffrée</span></span>
+        <div class="window-controls">
+          <button class="toggle-contacts-btn" type="button" aria-label="Afficher les contacts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" /></svg></button>
+          <button class="minimize-btn" type="button" aria-label="Réduire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg></button>
+          <button class="maximize-btn" type="button" aria-label="Agrandir"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" /></svg></button>
+          <button class="close-btn" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg></button>
+        </div>
+      </div>
+      <div class="window-content chat-interface-container">
+              
+              <div class="chat-contacts-list">
+                  <div class="chat-contact-search">
+                      <input type="text" placeholder="Rechercher..." disabled> 
+                  </div>
+                  
+                  <div class="chat-contact-item active" data-contact-id="anonymous">
+                      <div class="contact-status online"></div>
+                      <div class="contact-info">
+                          <strong>ANONYME</strong>
+                          <small class="last-message-preview">En ligne.</small>
+                          <span class="unread-count hidden"></span>
+                      </div>
+                  </div>
+                  
+                  <div class="chat-contact-item" data-contact-id="earl">
+                      <div class="contact-status online"></div>
+                      <div class="contact-info">
+                          <strong>Earl - Chef du département</strong>
+                          <small class="last-message-preview">En ligne.</small>
+                          <span class="unread-count hidden"></span>
+                      </div>
+                  </div>
+                  
+                  <div class="chat-contact-item" data-contact-id="kylia">
+                      <div class="contact-status online"></div>
+                      <div class="contact-info">
+                          <strong>Kylia Selina</strong>
+                          <small class="last-message-preview">En ligne</small>
+                          <span class="unread-count hidden"></span> 
+                      </div>
+                  </div>
+      
+                  <div class="chat-contact-item" data-contact-id="emilie">
+                      <div class="contact-status online"></div>
+                      <div class="contact-info">
+                          <strong>Dr. Emilie Dubois - Médecin légiste</strong>
+                          <small class="last-message-preview">En ligne.</small>
+                          <span class="unread-count hidden"></span>
+                      </div>
+                  </div>
+                  
+                  <div class="chat-contact-item" data-contact-id="lucy">
+                      <div class="contact-status online"></div>
+                      <div class="contact-info">
+                          <strong>Lucy Selina</strong>
+                          <small class="last-message-preview">En ligne.</small>
+                          <span class="unread-count hidden"></span>
+                      </div>
+                  </div>
+                  
+                  <div class="chat-contact-item" data-contact-id="lea">
+                      <div class="contact-status offline"></div>
+                      <div class="contact-info">
+                          <strong>Léa Dupuis</strong>
+                          <small class="last-message-preview">Hors ligne.</small>
+                          <span class="unread-count hidden"></span>
+                      </div>
+                  </div>
+      
+                  <div class="chat-contact-item" data-contact-id="catherine">
+                      <div class="contact-status online"></div>
+                      <div class="contact-info">
+                          <strong>Catherine Morel</strong>
+                          <small class="last-message-preview">En ligne.</small>
+                          <span class="unread-count hidden"></span>
+                      </div>
+                  </div>
+                  
+                  <div class="chat-contact-item" data-contact-id="marc">
+                      <div class="contact-status away"></div>
+                      <div class="contact-info">
+                          <strong>Marc Dubois</strong>
+                          <small class="last-message-preview">Absent.</small>
+                          <span class="unread-count hidden"></span>
+                      </div>
+                  </div>
+                  
+                  <div class="chat-contact-item" data-contact-id="sophie">
+                      <div class="contact-status away"></div>
+                      <div class="contact-info">
+                          <strong>Sophie Blanc</strong>
+                          <small class="last-message-preview">Absent.</small>
+                          <span class="unread-count hidden"></span>
+                      </div>
+                  </div>
+      
+                  <div class="chat-contact-item" data-contact-id="david">
+                      <div class="contact-status online"></div>
+                      <div class="contact-info">
+                          <strong>David Chen</strong>
+                          <small class="last-message-preview">En ligne.</small>
+                          <span class="unread-count hidden"></span>
+                      </div>
+                  </div>
+      
+                  <div class="chat-contact-item" data-contact-id="service">
+                      <div class="contact-status online"></div>
+                      <div class="contact-info">
+                          <strong>Service Technique</strong>
+                          <small class="last-message-preview">En ligne.</small>
+                          <span class="unread-count hidden"></span>
+                      </div>
+                  </div>
+                  
+              </div>
+              
+              <div class="chat-conversation-area">
+                  
+                  <div id="chat-output" class="chat-output-scroll">
+                      </div>
+                  
+                  <div id="chat-actions">
+                      <button id="chat-reply-btn">Répondre</button>
+                      <button id="trace-ip-btn" style="display: none">
+                          Retracer l'adresse IP
+                      </button>
+      
+                      <div id="response-choices-container" style="display: none;">
+                          </div>
+                  </div>
+                  
+              </div>
+      
+          </div>
+      <div class="resize-handle top-left-handle"></div>
+      <div class="resize-handle top-right-handle"></div>
+      <div class="resize-handle bottom-left-handle"></div>
+      <div class="resize-handle bottom-right-handle"></div>
+    </section>
+
+    <section id="map-window" data-net class="window hidden" data-size="l" data-ico="map" role="dialog" aria-label="Carte de Golza">
+      <div class="window-header">
+        <button class="window-back" type="button" aria-label="Retour au bureau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg></button>
+        <span class="window-title"><span class="window-ico" data-ico="map"></span><span class="window-name">Carte de Golza</span></span>
+        <div class="window-controls">
+          <button class="minimize-btn" type="button" aria-label="Réduire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg></button>
+          <button class="maximize-btn" type="button" aria-label="Agrandir"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" /></svg></button>
+          <button class="close-btn" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg></button>
+        </div>
+      </div>
+      <div class="window-content map-content">
+              <div class="map-responsive-container">
+                <img
+                  src="./assets/web/map.webp"
+                  alt="Carte de la ville"
+                  class="city-map-img"
+                />
+                <div class="map-overlay">
+                  <div class="poi" id="poi-orphelinat" role="button" tabindex="0" style="top: 20%; left: 30%">
+                    <span class="poi-label">Orphelinat de Golza</span>
+                  </div>
+                  <div class="poi" id="poi-industriel" role="button" tabindex="0" style="top: 50%; left: 60%">
+                    <span class="poi-label">Secteur industriel</span>
+                  </div>
+                  <div class="poi" id="poi-entrepot" role="button" tabindex="0" style="top: 75%; left: 15%">
+                    <span class="poi-label">Ancien entrepôt</span>
+                  </div>
+                  <div class="poi" id="poi-north" role="button" tabindex="0" style="top: 10%; left: 70%">
+                    <span class="poi-label">Quartier Nord</span>
+                  </div>
+                  <div class="poi" id="poi-south" role="button" tabindex="0" style="top: 85%; left: 40%">
+                    <span class="poi-label">Quartier Sud</span>
+                  </div>
+                </div>
+              </div>
+      
+              <p class="map-swipe" aria-hidden="true">↔ Glissez pour parcourir la carte</p>
+              <div id="poi-details-container" class="hidden">
+                <h2 id="poi-title"></h2>
+                <img
+                  id="poi-image"
+                  src=""
+                  alt="Détails du lieu"
+                  class="poi-detail-img"
+                />
+                <div class="poi-description-card">
+                  <p id="poi-description"></p>
+                </div>
+                <button id="back-to-map-btn" class="return-button">
+                  Retour à la carte
+                </button>
+              </div>
+            </div>
+      <div class="resize-handle top-left-handle"></div>
+      <div class="resize-handle top-right-handle"></div>
+      <div class="resize-handle bottom-left-handle"></div>
+      <div class="resize-handle bottom-right-handle"></div>
+    </section>
+
+    <section id="terminal-window" class="window hidden" data-size="m" data-ico="terminal" role="dialog" aria-label="Terminal · décryptage">
+      <div class="window-header">
+        <button class="window-back" type="button" aria-label="Retour au bureau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg></button>
+        <span class="window-title"><span class="window-ico" data-ico="terminal"></span><span class="window-name">Terminal · décryptage</span></span>
+        <div class="window-controls">
+          <button class="minimize-btn" type="button" aria-label="Réduire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg></button>
+          <button class="maximize-btn" type="button" aria-label="Agrandir"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" /></svg></button>
+          <button class="close-btn" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg></button>
+        </div>
+      </div>
+      <div class="window-content terminal-content">
+              <div id="terminal-output">
+                <p>> Terminal V2.4. Prêt.</p>
+                <p>> Tapez 'ls' pour lister les fichiers disponibles.</p>
+                <p>> Tapez 'help' pour les commandes.</p>
+                <br />
+              </div>
+              <div class="terminal-input-line">
+                <span>C:\></span><input type="text" id="terminal-input" autocomplete="off" spellcheck="false" autocapitalize="off" />
+                <button id="send-btn">Envoyer</button>
+              </div>
+            </div>
+      <div class="resize-handle top-left-handle"></div>
+      <div class="resize-handle top-right-handle"></div>
+      <div class="resize-handle bottom-left-handle"></div>
+      <div class="resize-handle bottom-right-handle"></div>
+    </section>
+
+    <section id="notes-window" class="window hidden" data-size="s" data-ico="notes" role="dialog" aria-label="Bloc-notes">
+      <div class="window-header">
+        <button class="window-back" type="button" aria-label="Retour au bureau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg></button>
+        <span class="window-title"><span class="window-ico" data-ico="notes"></span><span class="window-name">Bloc-notes</span></span>
+        <div class="window-controls">
+          <button class="minimize-btn" type="button" aria-label="Réduire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg></button>
+          <button class="maximize-btn" type="button" aria-label="Agrandir"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" /></svg></button>
+          <button class="close-btn" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg></button>
+        </div>
+      </div>
+      <div class="window-content">
+              <textarea
+                id="notes-textarea"
+                placeholder="Commencez à taper ici..."
+              ></textarea>
+            </div>
+      <div class="resize-handle top-left-handle"></div>
+      <div class="resize-handle top-right-handle"></div>
+      <div class="resize-handle bottom-left-handle"></div>
+      <div class="resize-handle bottom-right-handle"></div>
+    </section>
+
+    <section id="tictactoe-window" class="window hidden" data-size="s" data-ico="grid" role="dialog" aria-label="Morpion">
+      <div class="window-header">
+        <button class="window-back" type="button" aria-label="Retour au bureau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg></button>
+        <span class="window-title"><span class="window-ico" data-ico="grid"></span><span class="window-name">Morpion</span></span>
+        <div class="window-controls">
+          <button class="minimize-btn" type="button" aria-label="Réduire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg></button>
+          <button class="maximize-btn" type="button" aria-label="Agrandir"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" /></svg></button>
+          <button class="close-btn" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg></button>
+        </div>
+      </div>
+      <div class="window-content game-content">
+              <div id="game-board">
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+              </div>
+              <div id="game-status">Au tour de X</div>
+              <button id="reset-game-btn">Recommencer</button>
+            </div>
+      <div class="resize-handle top-left-handle"></div>
+      <div class="resize-handle top-right-handle"></div>
+      <div class="resize-handle bottom-left-handle"></div>
+      <div class="resize-handle bottom-right-handle"></div>
+    </section>
+
+    <section id="snake-window" class="window hidden" data-size="s" data-ico="snake" role="dialog" aria-label="Snake">
+      <div class="window-header">
+        <button class="window-back" type="button" aria-label="Retour au bureau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg></button>
+        <span class="window-title"><span class="window-ico" data-ico="snake"></span><span class="window-name">Snake</span></span>
+        <div class="window-controls">
+          <button class="minimize-btn" type="button" aria-label="Réduire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg></button>
+          <button class="maximize-btn" type="button" aria-label="Agrandir"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" /></svg></button>
+          <button class="close-btn" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg></button>
+        </div>
+      </div>
+      <div class="window-content snake-content">
+              <canvas id="game-canvas" width="600" height="600"></canvas>
+              <div id="game-controls">
+                <div id="game-info">
+                  <p>Score : <span id="score">0</span></p>
+                  <button id="start-snake-btn">Commencer</button>
+                </div>
+                <div class="mobile-controls">
+                  <button class="arrow-btn" id="up-btn">▲</button>
+                  <div>
+                    <button class="arrow-btn" id="left-btn">◀</button>
+                    <button class="arrow-btn" id="right-btn">▶</button>
+                  </div>
+                  <button class="arrow-btn" id="down-btn">▼</button>
+                </div>
+              </div>
+              <p id="game-message" class="hidden">
+                Utilisez les flèches du clavier pour vous déplacer.
+              </p>
+            </div>
+      <div class="resize-handle top-left-handle"></div>
+      <div class="resize-handle top-right-handle"></div>
+      <div class="resize-handle bottom-left-handle"></div>
+      <div class="resize-handle bottom-right-handle"></div>
+    </section>
+
+    <section id="calculator-window" class="window hidden" data-size="xs" data-ico="calc" role="dialog" aria-label="Calculatrice">
+      <div class="window-header">
+        <button class="window-back" type="button" aria-label="Retour au bureau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg></button>
+        <span class="window-title"><span class="window-ico" data-ico="calc"></span><span class="window-name">Calculatrice</span></span>
+        <div class="window-controls">
+          <button class="minimize-btn" type="button" aria-label="Réduire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg></button>
+          <button class="maximize-btn" type="button" aria-label="Agrandir"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" /></svg></button>
+          <button class="close-btn" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg></button>
+        </div>
+      </div>
+      <div class="window-content calculator-content">
+              <div id="calculator-display">0</div>
+              <div class="calculator-buttons">
+                <button class="calc-btn op-btn" data-value="C">C</button>
+                <button class="calc-btn op-btn" data-value="±">±</button>
+                <button class="calc-btn op-btn" data-value="%">%</button>
+                <button class="calc-btn op-btn" data-value="/">/</button>
+                <button class="calc-btn num-btn" data-value="7">7</button>
+                <button class="calc-btn num-btn" data-value="8">8</button>
+                <button class="calc-btn num-btn" data-value="9">9</button>
+                <button class="calc-btn op-btn" data-value="*">x</button>
+                <button class="calc-btn num-btn" data-value="4">4</button>
+                <button class="calc-btn num-btn" data-value="5">5</button>
+                <button class="calc-btn num-btn" data-value="6">6</button>
+                <button class="calc-btn op-btn" data-value="-">-</button>
+                <button class="calc-btn num-btn" data-value="1">1</button>
+                <button class="calc-btn num-btn" data-value="2">2</button>
+                <button class="calc-btn num-btn" data-value="3">3</button>
+                <button class="calc-btn op-btn" data-value="+">+</button>
+                <button class="calc-btn num-btn zero-btn" data-value="0">0</button>
+                <button class="calc-btn num-btn" data-value=".">.</button>
+                <button class="calc-btn equals-btn" data-value="=">=</button>
+              </div>
+            </div>
+      <div class="resize-handle top-left-handle"></div>
+      <div class="resize-handle top-right-handle"></div>
+      <div class="resize-handle bottom-left-handle"></div>
+      <div class="resize-handle bottom-right-handle"></div>
+    </section>
 
 <!-- SECURITE REALISTE -->
 <div id="security-popup" class="security-popup hidden">
@@ -280,558 +892,48 @@
   </div>
 </div>
 
+    <!-- Filtres SVG de l'outil d'analyse -->
+    <svg class="fx-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <filter id="fx-sharpen" color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3" preserveAlpha="true" kernelMatrix="0 0 0 0 1 0 0 0 0" />
+      </filter>
+      <filter id="fx-edges" color-interpolation-filters="sRGB">
+        <feColorMatrix type="saturate" values="0" />
+        <feConvolveMatrix order="3" preserveAlpha="true" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" />
+        <feComponentTransfer>
+          <feFuncR type="linear" slope="3" />
+          <feFuncG type="linear" slope="3" />
+          <feFuncB type="linear" slope="3" />
+        </feComponentTransfer>
+      </filter>
+      <filter id="fx-threshold" color-interpolation-filters="sRGB">
+        <feColorMatrix type="saturate" values="0" />
+        <feComponentTransfer>
+          <feFuncR type="discrete" tableValues="0 1" />
+          <feFuncG type="discrete" tableValues="0 1" />
+          <feFuncB type="discrete" tableValues="0 1" />
+        </feComponentTransfer>
+      </filter>
+      <filter id="fx-ch-r" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 1 0" /></filter>
+      <filter id="fx-ch-g" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 1 0 0 0  0 1 0 0 0  0 1 0 0 0  0 0 0 1 0" /></filter>
+      <filter id="fx-ch-b" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 1 0 0  0 0 1 0 0  0 0 1 0 0  0 0 0 1 0" /></filter>
+      <!-- Luminol : les zones rouges (sang) ressortent en bleu-vert fluorescent sur une image assombrie -->
+      <filter id="fx-luminol" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" result="glow"
+          values="0.036 0.0708 0.0132 0 0
+                  1.645 -0.7115 -0.7835 0 0
+                  2.06 -0.882 -0.978 0 0
+                  0 0 0 1 0" />
+        <feGaussianBlur in="glow" stdDeviation="2.5" result="blur" />
+        <feMerge><feMergeNode in="blur" /><feMergeNode in="glow" /></feMerge>
+      </filter>
+    </svg>
 
-    <div id="photos-window" class="window hidden">
-      <div class="window-header">
-        <span>Galerie photos</span>
-        <div class="window-controls">
-          <button class="minimize-btn">_</button>
-          <button class="close-btn">X</button>
-        </div>
-      </div>
-      <div class="window-content photos-content" id="photos-container">
-        <div class="file-display" draggable="true">
-          <img
-            src="./assets/enquete1.png"
-            class="gallery-photo"
-            alt="Photo 1"
-          />
-          <img
-            src="https://img.icons8.com/color/48/picture.png"
-            class="file-icon"
-            alt="Icône de fichier"
-          />
-          <span class="file-label">FICHIER_001.dat</span>
-        </div>
-        <div class="file-display" draggable="true">
-          <img
-            src="https://img.icons8.com/ios-filled/200/ffffff/camera.png"
-            class="gallery-photo"
-            alt="Photo 2"
-          />
-          <img
-            src="https://img.icons8.com/color/48/picture.png"
-            class="file-icon"
-            alt="Icône de fichier"
-          />
-          <span class="file-label">FICHIER_002.dat</span>
-        </div>
-        <div class="file-display" draggable="true">
-          <img
-            src="https://img.icons8.com/ios-filled/200/ffffff/camera.png"
-            class="gallery-photo"
-            alt="Photo 3"
-          />
-          <img
-            src="https://img.icons8.com/color/48/picture.png"
-            class="file-icon"
-            alt="Icône de fichier"
-          />
-          <span class="file-label">FICHIER_003.dat</span>
-        </div>
-        <div class="file-display" draggable="true">
-          <img
-            src="https://img.icons8.com/ios-filled/200/ffffff/camera.png"
-            class="gallery-photo"
-            alt="Photo 4"
-          />
-          <img
-            src="https://img.icons8.com/color/48/picture.png"
-            class="file-icon"
-            alt="Icône de fichier"
-          />
-          <span class="file-label">FICHIER_004.dat</span>
-        </div>
-        <div class="file-display" draggable="true">
-          <img
-            src="https://img.icons8.com/ios-filled/200/ffffff/camera.png"
-            class="gallery-photo"
-            alt="Photo 5"
-          />
-          <img
-            src="https://img.icons8.com/color/48/picture.png"
-            class="file-icon"
-            alt="Icône de fichier"
-          />
-          <span class="file-label">FICHIER_005.dat</span>
-        </div>
-        <div class="file-display" draggable="true">
-          <img
-            src="https://img.icons8.com/ios-filled/200/ffffff/camera.png"
-            class="gallery-photo"
-            alt="Photo 6"
-          />
-          <img
-            src="https://img.icons8.com/color/48/picture.png"
-            class="file-icon"
-            alt="Icône de fichier"
-          />
-          <span class="file-label">FICHIER_006.dat</span>
-        </div>
-        <div class="file-display" draggable="true">
-          <img
-            src="https://img.icons8.com/ios-filled/200/ffffff/camera.png"
-            class="gallery-photo"
-            alt="Photo 7"
-          />
-          <img
-            src="https://img.icons8.com/color/48/picture.png"
-            class="file-icon"
-            alt="Icône de fichier"
-          />
-          <span class="file-label">FICHIER_007.dat</span>
-        </div>
-        <div class="file-display" draggable="true">
-          <img
-            src="https://img.icons8.com/ios-filled/200/ffffff/camera.png"
-            class="gallery-photo"
-            alt="Photo 8"
-          />
-          <img
-            src="https://img.icons8.com/color/48/picture.png"
-            class="file-icon"
-            alt="Icône de fichier"
-          />
-          <span class="file-label">FICHIER_008.dat</span>
-        </div>
-
-        <p id="photos-instruction">
-          Pour visualiser les images, veuillez ouvrir l'outil d'analyse d'images
-          et glisser déposer une image à l'intérieur.
-        </p>
-      </div>
-      <div class="resize-handle top-left-handle"></div>
-      <div class="resize-handle top-right-handle"></div>
-      <div class="resize-handle bottom-left-handle"></div>
-      <div class="resize-handle bottom-right-handle"></div>
-    </div>
-
-    <div id="orphelinat-window" class="window hidden">
-      <div class="window-header">
-        <span>Dossier Orphelinat</span>
-        <div class="window-controls">
-          <button class="minimize-btn">_</button>
-          <button class="close-btn">X</button>
-        </div>
-      </div>
-      <div class="window-content">
-        <p>Ce fichier est protégé par mot de passe secondaire.</p>
-        <input
-          type="password"
-          id="orphelinat-pass"
-          placeholder="Mot de passe"
-        />
-        <button id="orphelinat-btn">Déverrouiller</button>
-        <p id="orphelinat-error"></p>
-        <div id="orphelinat-data" class="hidden">
-          <h3>Dossier classifié : Orphelinat de Golza</h3>
-          <p>Enfants disparus 2021-2022, projet Chimère.</p>
-        </div>
-      </div>
-      <div class="resize-handle top-left-handle"></div>
-      <div class="resize-handle top-right-handle"></div>
-      <div class="resize-handle bottom-left-handle"></div>
-      <div class="resize-handle bottom-right-handle"></div>
-    </div>
-
-    <div id="trash-window" class="window hidden">
-      <div class="window-header">
-        <span>Corbeille - Fichiers Supprimés</span>
-        <div class="window-controls">
-          <button class="minimize-btn">_</button>
-          <button class="close-btn">X</button>
-        </div>
-      </div>
-      <div class="window-content reports-content">
-        <div id="file-list-view">
-          <h3 style="color: var(--neon-red); margin-bottom: 10px">
-            Fichiers à restaurer
-          </h3>
-          <div class="trash-content"></div>
-          <p style="margin-top: 20px; color: #888; font-size: 0.8em">
-            Cliquez sur un fichier pour lire son contenu.
-          </p>
-        </div>
-
-        <div id="file-detail-view" class="hidden">
-          <button class="back-to-list-btn">← Retour à la Corbeille</button>
-          <h3 id="detail-title"></h3>
-          <p style="color: #ccc">
-            <strong>Date :</strong> <span id="detail-date"></span>
-          </p>
-          <hr />
-          <div id="detail-content" class="file-content-body"></div>
-
-          <button id="restore-file-btn" class="restore-button">
-            Restaurer le fichier sur le bureau
-          </button>
-        </div>
-      </div>
-      <div class="resize-handle top-left-handle"></div>
-      <div class="resize-handle top-right-handle"></div>
-      <div class="resize-handle bottom-left-handle"></div>
-      <div class="resize-handle bottom-right-handle"></div>
-    </div>
-  <div id="chat-window" class="window hidden" style="width: 700px; height: 500px;">
-    <div class="window-header">
-        <span>C:\> Chat Sécurisé</span>
-        <div class="window-controls">
-            <button class="toggle-contacts-btn">☰</button>
-            <button class="minimize-btn">_</button>
-            <button class="close-btn">X</button>
-        </div>
-    </div>
-    
-    <div class="window-content chat-interface-container">
-        
-        <div class="chat-contacts-list">
-            <div class="chat-contact-search">
-                <input type="text" placeholder="Rechercher..." disabled> 
-            </div>
-            
-            <div class="chat-contact-item active" data-contact-id="anonymous">
-                <div class="contact-status online"></div>
-                <div class="contact-info">
-                    <strong>ANONYME</strong>
-                    <small class="last-message-preview">En ligne.</small>
-                    <span class="unread-count hidden"></span>
-                </div>
-            </div>
-            
-            <div class="chat-contact-item" data-contact-id="earl">
-                <div class="contact-status online"></div>
-                <div class="contact-info">
-                    <strong>Earl - Chef du département</strong>
-                    <small class="last-message-preview">En ligne.</small>
-                    <span class="unread-count hidden"></span>
-                </div>
-            </div>
-            
-            <div class="chat-contact-item" data-contact-id="kylia">
-                <div class="contact-status online"></div>
-                <div class="contact-info">
-                    <strong>Kylia Selina</strong>
-                    <small class="last-message-preview">En ligne</small>
-                    <span class="unread-count hidden"></span> 
-                </div>
-            </div>
-
-            <div class="chat-contact-item" data-contact-id="emilie">
-                <div class="contact-status online"></div>
-                <div class="contact-info">
-                    <strong>Dr. Emilie Dubois - Médecin légiste</strong>
-                    <small class="last-message-preview">En ligne.</small>
-                    <span class="unread-count hidden"></span>
-                </div>
-            </div>
-            
-            <div class="chat-contact-item" data-contact-id="lucy">
-                <div class="contact-status online"></div>
-                <div class="contact-info">
-                    <strong>Lucy Selina</strong>
-                    <small class="last-message-preview">En ligne.</small>
-                    <span class="unread-count hidden"></span>
-                </div>
-            </div>
-            
-            <div class="chat-contact-item" data-contact-id="lea">
-                <div class="contact-status offline"></div>
-                <div class="contact-info">
-                    <strong>Léa Dupuis</strong>
-                    <small class="last-message-preview">Hors ligne.</small>
-                    <span class="unread-count hidden"></span>
-                </div>
-            </div>
-
-            <div class="chat-contact-item" data-contact-id="catherine">
-                <div class="contact-status online"></div>
-                <div class="contact-info">
-                    <strong>Catherine Morel</strong>
-                    <small class="last-message-preview">En ligne.</small>
-                    <span class="unread-count hidden"></span>
-                </div>
-            </div>
-            
-            <div class="chat-contact-item" data-contact-id="marc">
-                <div class="contact-status away"></div>
-                <div class="contact-info">
-                    <strong>Marc Dubois</strong>
-                    <small class="last-message-preview">Absent.</small>
-                    <span class="unread-count hidden"></span>
-                </div>
-            </div>
-            
-            <div class="chat-contact-item" data-contact-id="sophie">
-                <div class="contact-status away"></div>
-                <div class="contact-info">
-                    <strong>Sophie Blanc</strong>
-                    <small class="last-message-preview">Absent.</small>
-                    <span class="unread-count hidden"></span>
-                </div>
-            </div>
-
-            <div class="chat-contact-item" data-contact-id="david">
-                <div class="contact-status online"></div>
-                <div class="contact-info">
-                    <strong>David Chen</strong>
-                    <small class="last-message-preview">En ligne.</small>
-                    <span class="unread-count hidden"></span>
-                </div>
-            </div>
-
-            <div class="chat-contact-item" data-contact-id="service">
-                <div class="contact-status online"></div>
-                <div class="contact-info">
-                    <strong>Service Technique</strong>
-                    <small class="last-message-preview">En ligne.</small>
-                    <span class="unread-count hidden"></span>
-                </div>
-            </div>
-            
-        </div>
-        
-        <div class="chat-conversation-area">
-            
-            <div id="chat-output" class="chat-output-scroll">
-                </div>
-            
-            <div id="chat-actions">
-                <button id="chat-reply-btn">Répondre</button>
-                <button id="trace-ip-btn" style="display: none">
-                    Retracer l'adresse IP
-                </button>
-
-                <div id="response-choices-container" style="display: none;">
-                    </div>
-            </div>
-            
-        </div>
-        
-    </div>
-</div>
-
-    
-    <div class="resize-handle top-left-handle"></div>
-    <div class="resize-handle top-right-handle"></div>
-    <div class="resize-handle bottom-left-handle"></div>
-    <div class="resize-handle bottom-right-handle"></div>
-    
-</div>
-      <div class="resize-handle top-left-handle"></div>
-      <div class="resize-handle top-right-handle"></div>
-      <div class="resize-handle bottom-left-handle"></div>
-      <div class="resize-handle bottom-right-handle"></div>
-    </div>
-
-    <div id="map-window" class="window hidden">
-      <div class="window-header">
-        <span>Carte de l'enquête</span>
-        <div class="window-controls">
-          <button class="minimize-btn">_</button>
-          <button class="close-btn">X</button>
-        </div>
-      </div>
-      <div class="window-content map-content">
-        <div class="map-responsive-container">
-          <img
-            src="./assets/map.png"
-            alt="Carte de la ville"
-            class="city-map-img"
-          />
-          <div class="map-overlay">
-            <div class="poi" id="poi-orphelinat" style="top: 20%; left: 30%">
-              <span class="poi-label">Orphelinat de Golza</span>
-            </div>
-            <div class="poi" id="poi-industriel" style="top: 50%; left: 60%">
-              <span class="poi-label">Secteur industriel</span>
-            </div>
-            <div class="poi" id="poi-entrepot" style="top: 75%; left: 15%">
-              <span class="poi-label">Ancien entrepôt</span>
-            </div>
-            <div class="poi" id="poi-north" style="top: 10%; left: 70%">
-              <span class="poi-label">Quartier Nord</span>
-            </div>
-            <div class="poi" id="poi-south" style="top: 85%; left: 40%">
-              <span class="poi-label">Quartier Sud</span>
-            </div>
-          </div>
-        </div>
-
-        <div id="poi-details-container" class="hidden">
-          <h2 id="poi-title"></h2>
-          <img
-            id="poi-image"
-            src=""
-            alt="Détails du lieu"
-            class="poi-detail-img"
-          />
-          <div class="poi-description-card">
-            <p id="poi-description"></p>
-          </div>
-          <button id="back-to-map-btn" class="return-button">
-            Retour à la carte
-          </button>
-        </div>
-      </div>
-      <div class="resize-handle top-left-handle"></div>
-      <div class="resize-handle top-right-handle"></div>
-      <div class="resize-handle bottom-left-handle"></div>
-      <div class="resize-handle bottom-right-handle"></div>
-    </div>
-
-    <div id="terminal-window" class="window hidden">
-      <div class="window-header">
-        <span>Terminal de Décryptage</span>
-        <div class="window-controls">
-          <button class="minimize-btn">_</button>
-          <button class="close-btn">X</button>
-        </div>
-      </div>
-      <div class="window-content terminal-content">
-        <div id="terminal-output">
-          <p>> Terminal V2.4. Prêt.</p>
-          <p>> Tapez 'ls' pour lister les fichiers disponibles.</p>
-          <p>> Tapez 'help' pour les commandes.</p>
-          <br />
-        </div>
-        <div class="terminal-input-line">
-          <span>C:\></span><input type="text" id="terminal-input" autofocus />
-          <button id="send-btn">Envoyer</button>
-        </div>
-      </div>
-      <div class="resize-handle top-left-handle"></div>
-      <div class="resize-handle top-right-handle"></div>
-      <div class="resize-handle bottom-left-handle"></div>
-      <div class="resize-handle bottom-right-handle"></div>
-    </div>
-
-    <div id="notes-window" class="window hidden">
-      <div class="window-header">
-        <span>Bloc-notes</span>
-        <div class="window-controls">
-          <button class="minimize-btn">_</button>
-          <button class="close-btn">X</button>
-        </div>
-      </div>
-      <div class="window-content">
-        <textarea
-          id="notes-textarea"
-          placeholder="Commencez à taper ici..."
-        ></textarea>
-      </div>
-      <div class="resize-handle top-left-handle"></div>
-      <div class="resize-handle top-right-handle"></div>
-      <div class="resize-handle bottom-left-handle"></div>
-      <div class="resize-handle bottom-right-handle"></div>
-    </div>
-
-    <div id="tictactoe-window" class="window hidden">
-      <div class="window-header">
-        <span>Morpion</span>
-        <div class="window-controls">
-          <button class="minimize-btn">_</button>
-          <button class="close-btn">X</button>
-        </div>
-      </div>
-      <div class="window-content game-content">
-        <div id="game-board">
-          <div class="cell" data-index="0"></div>
-          <div class="cell" data-index="1"></div>
-          <div class="cell" data-index="2"></div>
-          <div class="cell" data-index="3"></div>
-          <div class="cell" data-index="4"></div>
-          <div class="cell" data-index="5"></div>
-          <div class="cell" data-index="6"></div>
-          <div class="cell" data-index="7"></div>
-          <div class="cell" data-index="8"></div>
-        </div>
-        <div id="game-status">Au tour de X</div>
-        <button id="reset-game-btn">Recommencer</button>
-      </div>
-      <div class="resize-handle top-left-handle"></div>
-      <div class="resize-handle top-right-handle"></div>
-      <div class="resize-handle bottom-left-handle"></div>
-      <div class="resize-handle bottom-right-handle"></div>
-    </div>
-
-    <div id="snake-window" class="window hidden">
-      <div class="window-header">
-        <span>Snake</span>
-        <div class="window-controls">
-          <button class="minimize-btn">_</button>
-          <button class="close-btn">X</button>
-        </div>
-      </div>
-      <div class="window-content snake-content">
-        <canvas id="game-canvas" width="600" height="600"></canvas>
-        <div id="game-controls">
-          <div id="game-info">
-            <p>Score : <span id="score">0</span></p>
-            <button id="start-snake-btn">Commencer</button>
-          </div>
-          <div class="mobile-controls">
-            <button class="arrow-btn" id="up-btn">▲</button>
-            <div>
-              <button class="arrow-btn" id="left-btn">◀</button>
-              <button class="arrow-btn" id="right-btn">▶</button>
-            </div>
-            <button class="arrow-btn" id="down-btn">▼</button>
-          </div>
-        </div>
-        <p id="game-message" class="hidden">
-          Utilisez les flèches du clavier pour vous déplacer.
-        </p>
-      </div>
-      <div class="resize-handle top-left-handle"></div>
-      <div class="resize-handle top-right-handle"></div>
-      <div class="resize-handle bottom-left-handle"></div>
-      <div class="resize-handle bottom-right-handle"></div>
-    </div>
-
-    <div id="calculator-window" class="window hidden">
-      <div class="window-header">
-        <span>Calculatrice</span>
-        <div class="window-controls">
-          <button class="minimize-btn">_</button>
-          <button class="close-btn">X</button>
-        </div>
-      </div>
-      <div class="window-content calculator-content">
-        <div id="calculator-display">0</div>
-        <div class="calculator-buttons">
-          <button class="calc-btn op-btn" data-value="C">C</button>
-          <button class="calc-btn op-btn" data-value="±">±</button>
-          <button class="calc-btn op-btn" data-value="%">%</button>
-          <button class="calc-btn op-btn" data-value="/">/</button>
-          <button class="calc-btn num-btn" data-value="7">7</button>
-          <button class="calc-btn num-btn" data-value="8">8</button>
-          <button class="calc-btn num-btn" data-value="9">9</button>
-          <button class="calc-btn op-btn" data-value="*">x</button>
-          <button class="calc-btn num-btn" data-value="4">4</button>
-          <button class="calc-btn num-btn" data-value="5">5</button>
-          <button class="calc-btn num-btn" data-value="6">6</button>
-          <button class="calc-btn op-btn" data-value="-">-</button>
-          <button class="calc-btn num-btn" data-value="1">1</button>
-          <button class="calc-btn num-btn" data-value="2">2</button>
-          <button class="calc-btn num-btn" data-value="3">3</button>
-          <button class="calc-btn op-btn" data-value="+">+</button>
-          <button class="calc-btn num-btn zero-btn" data-value="0">0</button>
-          <button class="calc-btn num-btn" data-value=".">.</button>
-          <button class="calc-btn equals-btn" data-value="=">=</button>
-        </div>
-      </div>
-      <div class="resize-handle top-left-handle"></div>
-      <div class="resize-handle top-right-handle"></div>
-      <div class="resize-handle bottom-left-handle"></div>
-      <div class="resize-handle bottom-right-handle"></div>
-    </div>
-
-    <div id="taskbar">
-      <div id="taskbar-icons"></div>
-    </div>
-
-    <script src="./js/login.js"></script>
+    <script src="./js/os-store.js"></script>
+    <script src="./js/enquete-data.js"></script>
+    <script src="./js/acte2-data.js"></script>
     <script src="./js/window.js"></script>
+    <script src="./js/login.js"></script>
     <script src="./js/rapports.js"></script>
     <script src="./js/mails.js"></script>
     <script src="./js/corbeille.js"></script>
@@ -840,7 +942,14 @@
     <script src="./js/map.js"></script>
     <script src="./js/morpion.js"></script>
     <script src="./js/snake.js"></script>
-    <script src="./js/analyse.js"></script>
     <script src="./js/calculate.js"></script>
+    <script src="./js/analyse.js"></script>
+    <script src="./js/db-data.js"></script>
+    <script src="./js/database.js"></script>
+    <script src="./js/enquete.js"></script>
+    <script src="./js/enquete-apps.js"></script>
+    <script src="./js/fallen.js"></script>
+    <script src="./js/acte2.js"></script>
+    <script src="./js/os-session.js"></script>
   </body>
 </html>

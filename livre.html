@@ -2,288 +2,195 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nos Livres - Chimère</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>La saga — Chimère</title>
+    <meta name="description" content="Les huit tomes de Chimère, le thriller sombre et poétique de Nexx. Découvrez chaque volume de la saga." />
+    <meta name="theme-color" content="#070606" />
+    <link rel="icon" href="assets/web/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Special+Elite&display=swap"
+    />
+    <link rel="stylesheet" href="./css/base.css" />
     <link rel="stylesheet" href="./css/style-livre.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
   </head>
-  <body>
-    <nav aria-label="Menu principal">
-      <div
-        class="burger"
-        id="burger"
-        aria-label="Ouvrir le menu de navigation"
-        aria-expanded="false"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-      <ul id="nav-links" role="list">
-        <li><a href="auteur.html">Auteur</a></li>
-        <li class="current-page">
-          <a href="livre.html" aria-current="page">Le Livre</a>
-        </li>
-        <li><a href="personnages.html">Personnages</a></li>
-        <li><a href="immersion.html">Immersion</a></li>
-        <li><a href="index.html" id="replay-door">Accueil</a></li>
-      </ul>
-    </nav>
+  <body class="page-livre">
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <div class="page-curtain is-covering" aria-hidden="true"></div>
 
-    <main class="book-container">
-      <h1 class="page-title">Nos Livres</h1>
-
-      <div class="books-grid" id="books-grid">
-        <figure class="book" data-index="0">
-          <div class="book-inner">
-            <div class="book-front">
-              <img src="./assets/tome1.png" alt="Couverture du Tome 1" />
-              <figcaption><h2>Tome 1</h2></figcaption>
-              <button class="flip-btn" aria-label="Voir le dos du Tome 1">
-                Voir le dos
-              </button>
-            </div>
-            <div class="book-back">
-              <p>
-                Dans l’obscurité de la ville de Golza, la nuit devient le
-                théâtre de l'horreur. 'Chimère' nous plonge dans un monde où les
-                cicatrices du passé et la quête de justice se croisent...
-              </p>
-              <button
-                class="flip-btn"
-                aria-label="Revenir à la couverture du Tome 1"
-              >
-                Revenir
-              </button>
-            </div>
-          </div>
-        </figure>
-
-        <figure class="book" data-index="1">
-          <div class="book-inner">
-            <div class="book-front">
-              <img src="./assets/tome2.png" alt="Couverture du Tome 2" />
-              <figcaption><h2>Tome 2</h2></figcaption>
-              <button class="flip-btn" aria-label="Voir le dos du Tome 2">
-                Voir le dos
-              </button>
-            </div>
-            <div class="book-back">
-              <p>
-                Dans l’obscurité de la ville de Golza, la nuit devient le
-                théâtre de l'horreur. 'Chimère' nous plonge dans un monde où les
-                cicatrices du passé et la quête de justice se croisent...
-              </p>
-              <button
-                class="flip-btn"
-                aria-label="Revenir à la couverture du Tome 2"
-              >
-                Revenir
-              </button>
-            </div>
-          </div>
-        </figure>
-
-        <figure class="book" data-index="2">
-          <div class="book-inner">
-            <div class="book-front">
-              <img src="./assets/tome3.png" alt="Couverture du Tome 3" />
-              <figcaption><h2>Tome 3</h2></figcaption>
-              <button class="flip-btn" aria-label="Voir le dos du Tome 3">
-                Voir le dos
-              </button>
-            </div>
-            <div class="book-back">
-              <p>
-                Dans l’obscurité de la ville de Golza, la nuit devient le
-                théâtre de l'horreur. 'Chimère' nous plonge dans un monde où les
-                cicatrices du passé et la quête de justice se croisent...
-              </p>
-              <button
-                class="flip-btn"
-                aria-label="Revenir à la couverture du Tome 3"
-              >
-                Revenir
-              </button>
-            </div>
-          </div>
-        </figure>
-
-        <figure class="book" data-index="3">
-          <div class="book-inner">
-            <div class="book-front">
-              <img src="./assets/tome4.png" alt="Couverture du Tome 4" />
-              <figcaption><h2>Tome 4</h2></figcaption>
-              <button class="flip-btn" aria-label="Voir le dos du Tome 4">
-                Voir le dos
-              </button>
-            </div>
-            <div class="book-back">
-              <p>
-                Dans l’obscurité de la ville de Golza, la nuit devient le
-                théâtre de l'horreur. 'Chimère' nous plonge dans un monde où les
-                cicatrices du passé et la quête de justice se croisent...
-              </p>
-              <button
-                class="flip-btn"
-                aria-label="Revenir à la couverture du Tome 4"
-              >
-                Revenir
-              </button>
-            </div>
-          </div>
-        </figure>
-
-        <figure class="book" data-index="4">
-          <div class="book-inner">
-            <div class="book-front">
-              <img src="./assets/tome5.png" alt="Couverture du Tome 5" />
-              <figcaption><h2>Tome 5</h2></figcaption>
-              <button class="flip-btn" aria-label="Voir le dos du Tome 5">
-                Voir le dos
-              </button>
-            </div>
-            <div class="book-back">
-              <p>
-                Dans l’obscurité de la ville de Golza, la nuit devient le
-                théâtre de l'horreur. 'Chimère' nous plonge dans un monde où les
-                cicatrices du passé et la quête de justice se croisent...
-              </p>
-              <button
-                class="flip-btn"
-                aria-label="Revenir à la couverture du Tome 5"
-              >
-                Revenir
-              </button>
-            </div>
-          </div>
-        </figure>
-
-        <figure class="book" data-index="5">
-          <div class="book-inner">
-            <div class="book-front">
-              <img
-                src="./assets/tome6.png"
-                alt="Couverture du Tome 6 : Chimère"
-              />
-              <figcaption><h2>Tome 6</h2></figcaption>
-              <button
-                class="flip-btn"
-                aria-label="Voir le dos du livre Chimère"
-              >
-                Voir le dos
-              </button>
-            </div>
-            <div class="book-back">
-              <p>
-                Dans l’obscurité de la ville de Golza, la nuit devient le
-                théâtre de l'horreur. 'Chimère' nous plonge dans un monde où les
-                cicatrices du passé et la quête de justice se croisent...
-              </p>
-              <button
-                class="flip-btn"
-                aria-label="Revenir à la couverture du livre Chimère"
-              >
-                Revenir
-              </button>
-            </div>
-          </div>
-        </figure>
-
-        <figure class="book" data-index="6">
-          <div class="book-inner">
-            <div class="book-front">
-              <img src="./assets/tome7.png" alt="Couverture du Tome 7" />
-              <figcaption><h2>Tome 7</h2></figcaption>
-              <button class="flip-btn" aria-label="Voir le dos du Tome 7">
-                Voir le dos
-              </button>
-            </div>
-            <div class="book-back">
-              <p>
-                Dans l’obscurité de la ville de Golza, la nuit devient le
-                théâtre de l'horreur. 'Chimère' nous plonge dans un monde où les
-                cicatrices du passé et la quête de justice se croisent...
-              </p>
-              <button
-                class="flip-btn"
-                aria-label="Revenir à la couverture du Tome 7"
-              >
-                Revenir
-              </button>
-            </div>
-          </div>
-        </figure>
-
-        <figure class="book" data-index="7">
-          <div class="book-inner">
-            <div class="book-front">
-              <img src="./assets/tome8.png" alt="Couverture du Tome 8" />
-              <figcaption><h2>Tome 8</h2></figcaption>
-              <button class="flip-btn" aria-label="Voir le dos du Tome 8">
-                Voir le dos
-              </button>
-            </div>
-            <div class="book-back">
-              <p>
-                Dans l’obscurité de la ville de Golza, la nuit devient le
-                théâtre de l'horreur. 'Chimère' nous plonge dans un monde où les
-                cicatrices du passé et la quête de justice se croisent...
-              </p>
-              <button
-                class="flip-btn"
-                aria-label="Revenir à la couverture du Tome 8"
-              >
-                Revenir
-              </button>
-            </div>
-          </div>
-        </figure>
-      </div>
-
-      <div class="carousel-controls" id="carousel-controls">
-        <button id="prev-btn" aria-label="Livre précédent">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M15 18l-6-6 6-6" />
-          </svg>
-        </button>
-        <span id="current-page-info" aria-live="polite">1 / 8</span>
-        <button id="next-btn" aria-label="Livre suivant">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M9 18l6-6-6-6" />
-          </svg>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Chimère, retour à l'accueil">
+          <img src="assets/web/logo-c.webp" alt="" width="38" height="38" />
+          <span class="brand__text"><span class="brand__name">CHIMÈRE</span><span class="brand__sub">Un roman de Nexx</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Navigation principale">
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="livre.html" aria-current="page">Le Livre</a></li>
+            <li><a href="chimere.html">L'univers</a></li>
+            <li><a href="personnages.html">Personnages</a></li>
+            <li><a href="auteur.html">Auteur</a></li>
+            <li class="nav-cta"><a href="immersion.html"><span class="pulse-dot" aria-hidden="true"></span>Immersion</a></li>
+          </ul>
+        </nav>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu">
+          <span class="nav-toggle__lines" aria-hidden="true"></span>
         </button>
       </div>
+    </header>
 
-      <footer class="site-footer">
-        <div class="footer-content">
-          <p>&copy; 2025 Chimère. Tous droits réservés.</p>
-          <p>
-            Créé avec <span class="blood-heart">❤️</span> dans les ténèbres.
-          </p>
+    <div class="mobile-menu" id="mobile-menu">
+      <nav aria-label="Navigation mobile">
+        <ol>
+          <li style="--i: 0"><a href="index.html">Accueil</a></li>
+          <li style="--i: 1"><a href="livre.html" aria-current="page">Le Livre</a></li>
+          <li style="--i: 2"><a href="chimere.html">L'univers</a></li>
+          <li style="--i: 3"><a href="personnages.html">Personnages</a></li>
+          <li style="--i: 4"><a href="auteur.html">Auteur</a></li>
+          <li style="--i: 5"><a href="profilage.html">Profilage</a></li>
+          <li style="--i: 6"><a href="immersion.html">Immersion</a></li>
+        </ol>
+      </nav>
+      <p class="mobile-menu__foot">« Tuer, tu hais, tu es. »</p>
+    </div>
+
+    <main id="contenu" tabindex="-1">
+      <!-- ============ TOME I ============ -->
+      <section class="feature page-top" aria-labelledby="feature-title">
+        <div class="feature__bg" aria-hidden="true"></div>
+        <div class="container feature__grid">
+          <div class="feature__stage" data-reveal>
+            <div class="book3d book3d--hero" data-book>
+              <div class="book3d__obj">
+                <div class="book3d__face book3d__front">
+                  <img src="assets/web/tome1.webp" alt="Couverture du tome I de Chimère" width="800" height="1200" />
+                </div>
+                <div class="book3d__face book3d__spine" aria-hidden="true">
+                  <span>CHIMÈRE · I</span>
+                </div>
+                <div class="book3d__face book3d__pages" aria-hidden="true"></div>
+                <div class="book3d__face book3d__back">
+                  <p class="book3d__back-kicker">Tome I</p>
+                  <p>
+                    Dans l’obscurité de la ville de Golza, la nuit devient le théâtre de l’horreur.
+                    <em>Chimère</em> nous plonge dans un monde où les cicatrices du passé et la quête de
+                    justice se croisent…
+                  </p>
+                  <p class="book3d__back-sign">Nexx</p>
+                </div>
+              </div>
+              <div class="book3d__shadow" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="feature__copy">
+            <p class="overline" data-reveal>La saga · Tome I</p>
+            <h1 class="title-xl feature__title" id="feature-title" data-reveal>Chimère</h1>
+            <p class="lead" data-reveal>
+              Dans l’obscurité de la ville de Golza, la nuit devient le théâtre de l’horreur. Un tueur
+              signe ses crimes d’une poésie macabre, et chaque indice rapproche l’enquête d’une vérité
+              que personne ne veut regarder en face.
+            </p>
+            <dl class="specs" data-reveal>
+              <div><dt>Genre</dt><dd>Thriller psychologique</dd></div>
+              <div><dt>Lieu</dt><dd>Golza, hiver</dd></div>
+              <div><dt>Auteur</dt><dd>Nexx</dd></div>
+            </dl>
+            <div class="feature__actions" data-reveal>
+              <button class="btn btn--blood" type="button" data-flip-hero aria-pressed="false">
+                <span>Lire la quatrième</span>
+              </button>
+              <a class="btn btn--ghost" href="chimere.html">Explorer l’univers</a>
+            </div>
+          </div>
         </div>
-      </footer>
+      </section>
+
+      <!-- ============ ÉTAGÈRE ============ -->
+      <section class="section shelf" aria-labelledby="shelf-title">
+        <div class="container">
+          <header class="section-head section-head--center" data-reveal>
+            <p class="overline">Huit volumes, une seule obsession</p>
+            <h2 class="title-lg" id="shelf-title">Les <em>tomes</em></h2>
+            <p class="lead shelf__lead">Touchez une couverture pour la retourner.</p>
+          </header>
+        </div>
+
+        <div class="shelf__track" id="shelf-track" tabindex="0" aria-label="Les huit tomes de la saga, faites défiler horizontalement sur mobile">
+          <ol class="shelf__list" role="list">
+            <!-- Les tomes sont générés par js/script-livre.js à partir de la liste TOMES -->
+          </ol>
+        </div>
+
+        <div class="shelf__nav container" aria-hidden="false">
+          <button class="shelf__arrow" type="button" data-shelf="prev" aria-label="Tome précédent">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+          </button>
+          <div class="shelf__progress" aria-hidden="true"><span id="shelf-bar"></span></div>
+          <p class="shelf__count" id="shelf-count" aria-live="polite">01 / 08</p>
+          <button class="shelf__arrow" type="button" data-shelf="next" aria-label="Tome suivant">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ============ APPEL ============ -->
+      <section class="section cta-band" aria-labelledby="cta-title">
+        <div class="cta-band__bg" aria-hidden="true"></div>
+        <div class="container cta-band__inner" data-reveal>
+          <p class="overline">Pièce à conviction n° 1</p>
+          <h2 class="title-lg" id="cta-title">Le dossier est <em>ouvert</em>.</h2>
+          <p class="lead">Mettez-vous dans la peau des enquêteurs de Golza et accédez à la session d’Aaron Selina.</p>
+          <div class="cta-band__actions">
+            <a class="btn btn--blood" href="immersion.html"><span>Commencer l’immersion</span></a>
+            <a class="btn btn--ghost" href="personnages.html">Les suspects</a>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <script src="./js/script-livre.js"></script>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html" aria-label="Chimère, retour à l'accueil">
+              <img src="assets/web/logo-c.webp" alt="" width="38" height="38" />
+              <span class="brand__text"><span class="brand__name">CHIMÈRE</span><span class="brand__sub">Un roman de Nexx</span></span>
+            </a>
+            <p>Un thriller sombre et poétique sur les abîmes de l'âme humaine.</p>
+          </div>
+          <div class="footer-col">
+            <h3>Explorer</h3>
+            <ul>
+              <li><a href="livre.html">Le Livre</a></li>
+              <li><a href="chimere.html">L'univers</a></li>
+              <li><a href="personnages.html">Personnages</a></li>
+              <li><a href="auteur.html">Auteur</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>L'enquête</h3>
+            <ul>
+              <li><a href="immersion.html">Immersion</a></li>
+              <li><a href="profilage.html">Profilage</a></li>
+              <li><a href="archive.html">Session d'Aaron</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2025 Chimère — Nexx. Tous droits réservés.</span>
+          <span>Créé dans les <span class="blood">ténèbres</span>.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./js/site.js" defer></script>
+    <script src="./js/script-livre.js" defer></script>
   </body>
 </html>

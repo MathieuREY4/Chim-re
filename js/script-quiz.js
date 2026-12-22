@@ -1,3 +1,8 @@
+/* =====================================================================
+   CHIMÈRE — Page « Immersion »
+   La traque (quiz) + dossier confidentiel à mot de passe.
+   ===================================================================== */
+
 // -------------------- QUIZ --------------------
 const questions = [
   {
@@ -107,14 +112,46 @@ const questions = [
   },
 ];
 
+const WIN_SCORE = 15;
 let currentQuestionIndex = 0;
 let score = 0;
 let attempts = 0;
+// Bloque les clics pendant la transition vers la question suivante
+let isTransitioning = false;
+// Avance sur Fallen (0 = rattrapé, 100 = hors d'atteinte)
+let lead = 45;
 
 const questionEl = document.getElementById("question");
 const answersEl = document.getElementById("answers");
 const feedbackEl = document.getElementById("feedback");
 const finalResultEl = document.getElementById("final-result");
+const quizEl = document.getElementById("quiz");
+const stepEl = document.getElementById("quiz-step");
+const scoreEl = document.getElementById("quiz-score");
+const barEl = document.getElementById("quiz-bar");
+const fallenEl = document.getElementById("chase-fallen");
+const gapEl = document.getElementById("chase-gap");
+const chaseLabel = document.getElementById("chase-label");
+const pad = (n) => String(n).padStart(2, "0");
+
+function updateChase() {
+  lead = Math.max(4, Math.min(92, lead));
+  // Fallen avance de la gauche vers le joueur (à droite)
+  const fallenPos = 92 - lead;
+  fallenEl.style.left = fallenPos + "%";
+  gapEl.style.left = fallenPos + "%";
+  gapEl.style.width = lead + "%";
+  quizEl.style.setProperty("--danger", ((100 - lead) / 100).toFixed(2));
+  quizEl.classList.toggle("is-close", lead < 22);
+  chaseLabel.textContent =
+    lead >= 60 ? "Tu l’as semé… pour l’instant" : lead >= 35 ? "Il te suit à distance" : lead >= 20 ? "Il se rapproche" : "Il est juste derrière toi";
+}
+
+function updateMeta() {
+  stepEl.textContent = `Question ${pad(Math.min(currentQuestionIndex + 1, questions.length))} / ${pad(questions.length)}`;
+  scoreEl.textContent = score;
+  barEl.style.transform = `scaleX(${currentQuestionIndex / questions.length})`;
+}
 
 function showQuestion() {
   const current = questions[currentQuestionIndex];
@@ -122,73 +159,127 @@ function showQuestion() {
   answersEl.innerHTML = "";
   feedbackEl.classList.add("hidden");
   attempts = 0;
+  isTransitioning = false;
+  updateMeta();
 
   current.answers.forEach((answer, index) => {
     const btn = document.createElement("button");
+    btn.type = "button";
     btn.classList.add("answer-btn");
-    btn.textContent = answer;
+    btn.innerHTML = `<span class="answer-btn__key">${String.fromCharCode(65 + index)}</span><span class="answer-btn__text"></span>`;
+    btn.querySelector(".answer-btn__text").textContent = answer;
     btn.addEventListener("click", () => checkAnswer(index, btn));
     answersEl.appendChild(btn);
   });
+  questionEl.parentElement.classList.remove("is-in");
+  void questionEl.offsetWidth;
+  questionEl.parentElement.classList.add("is-in");
+}
+
+function next(delay) {
+  setTimeout(() => {
+    currentQuestionIndex++;
+    if (currentQuestionIndex < questions.length) showQuestion();
+    else showFinalResult();
+  }, delay);
 }
 
 function checkAnswer(index, button) {
+  if (isTransitioning || button.disabled) return;
   const correctIndex = questions[currentQuestionIndex].correct;
   if (index === correctIndex) {
+    isTransitioning = true;
     button.classList.add("correct");
-    score += attempts === 0 ? 3 : attempts === 1 ? 1 : 0;
-    setTimeout(() => {
-      currentQuestionIndex++;
-      if (currentQuestionIndex < questions.length) {
-        showQuestion();
-      } else {
-        showFinalResult();
-      }
-    }, 800);
+    const gain = attempts === 0 ? 3 : attempts === 1 ? 1 : 0;
+    score += gain;
+    lead += gain === 3 ? 7 : 2;
+    feedbackEl.textContent = gain === 3 ? "Bonne réponse. Tu gagnes du terrain." : "Bonne réponse, mais il a gagné du temps.";
+    feedbackEl.className = "is-good";
+    updateChase();
+    scoreEl.textContent = score;
+    next(900);
   } else {
     button.classList.add("wrong");
-    feedbackEl.textContent = "Mauvaise réponse, Fallen est à tes trousses...";
-    feedbackEl.classList.remove("hidden");
+    button.disabled = true;
     attempts++;
+    lead -= 9;
+    updateChase();
+    quizEl.classList.remove("is-hit");
+    void quizEl.offsetWidth;
+    quizEl.classList.add("is-hit");
+    feedbackEl.className = "is-bad";
     if (attempts >= 2) {
-      setTimeout(() => {
-        currentQuestionIndex++;
-        if (currentQuestionIndex < questions.length) {
-          showQuestion();
-        } else {
-          showFinalResult();
-        }
-      }, 1000);
+      isTransitioning = true;
+      feedbackEl.textContent = "Trop tard. Fallen est à tes trousses…";
+      // Montre la bonne réponse avant de passer à la suite
+      answersEl.children[correctIndex].classList.add("reveal");
+      next(1400);
     } else {
-      setTimeout(() => {
-        button.classList.remove("wrong");
-        feedbackEl.classList.add("hidden");
-      }, 600);
+      feedbackEl.textContent = "Mauvaise réponse, Fallen se rapproche…";
     }
   }
 }
 
 function showFinalResult() {
-  questionEl.textContent = "";
-  answersEl.innerHTML = "";
-  feedbackEl.classList.add("hidden");
-  if (score >= 15) {
-    finalResultEl.textContent = `Félicitations, tu as semé Fallen ! Tu as obtenu ${score} points. File vite te cacher pendant que c'est safe.`;
-  } else {
-    finalResultEl.textContent = `Fallen t'a rattrapé... Tu as obtenu ${score} points. Tu es mort.`;
-  }
+  questionEl.parentElement.classList.add("hidden");
+  barEl.style.transform = "scaleX(1)";
+  stepEl.textContent = "Fin de la traque";
+  const win = score >= WIN_SCORE;
+  quizEl.classList.add(win ? "is-won" : "is-lost");
+  finalResultEl.innerHTML = win
+    ? `<p class="final__kicker">Tu as survécu</p>
+       <p class="final__title">Tu as semé Fallen.</p>
+       <p class="final__text">Tu as obtenu <strong>${score} points</strong>. File vite te cacher pendant que c’est encore sûr.</p>`
+    : `<p class="final__kicker">Fin de partie</p>
+       <p class="final__title">Fallen t’a rattrapé…</p>
+       <p class="final__text">Tu as obtenu <strong>${score} points</strong>. Tu es mort.</p>`;
+  finalResultEl.insertAdjacentHTML(
+    "beforeend",
+    `<div class="final__actions">
+       <button type="button" class="btn btn--ghost" id="quiz-restart">Recommencer la traque</button>
+       <a class="btn btn--blood" href="archive.html"><span>Session d’Aaron</span></a>
+     </div>`
+  );
   finalResultEl.classList.remove("hidden");
+  document.getElementById("quiz-restart").addEventListener("click", restart);
+  finalResultEl.focus?.();
 }
 
+function restart() {
+  currentQuestionIndex = 0;
+  score = 0;
+  lead = 45;
+  quizEl.classList.remove("is-won", "is-lost", "is-close");
+  finalResultEl.classList.add("hidden");
+  finalResultEl.innerHTML = "";
+  questionEl.parentElement.classList.remove("hidden");
+  updateChase();
+  showQuestion();
+}
+
+// Raccourcis clavier A/B/C ou 1/2/3 quand le quiz est à l'écran
+document.addEventListener("keydown", (e) => {
+  if (e.target.closest("input, textarea")) return;
+  const map = { a: 0, b: 1, c: 2, 1: 0, 2: 1, 3: 2 };
+  const i = map[e.key.toLowerCase?.()];
+  if (i === undefined) return;
+  const r = quizEl.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > window.innerHeight) return;
+  answersEl.children[i]?.click();
+});
+
+updateChase();
 showQuestion();
 
-// -------------------- CARTE INTERACTIVE --------------------
+// -------------------- DOSSIER CONFIDENTIEL --------------------
 const passwordInput = document.getElementById("password-input");
 const submitBtn = document.getElementById("submit-btn");
-const passwordFeedback = document.getElementById("password-feedback"); // message spécifique mot de passe
+const passwordFeedback = document.getElementById("password-feedback");
 const codeCard = document.querySelector(".code-card");
 const validationOverlay = document.querySelector(".validation-overlay");
 const validationText = document.getElementById("validation-text");
+const journalTitle = document.getElementById("journal-title");
+const journalContent = document.getElementById("journal-content");
 
 const journalTexts = {
   alix: "Journal Intime de l'Ombre - 24 Mai\nLes jours se ressemblent et les nuits sont courtes. Je pensais trouver un peu de paix ici...",
@@ -231,12 +322,8 @@ submitBtn.addEventListener("click", () => {
   const generalInput = userInput.toLowerCase();
 
   let journalEntry = null;
-
-  if (userInput === specialPassword) {
-    journalEntry = specialJournalText;
-  } else if (journalTexts[generalInput]) {
-    journalEntry = journalTexts[generalInput];
-  }
+  if (userInput === specialPassword) journalEntry = specialJournalText;
+  else if (journalTexts[generalInput]) journalEntry = journalTexts[generalInput];
 
   if (journalEntry) {
     passwordFeedback.textContent = "";
@@ -244,36 +331,38 @@ submitBtn.addEventListener("click", () => {
     validationText.textContent = "Accès autorisé";
     validationOverlay.classList.add("visible");
 
-    const cardBackText = codeCard.querySelector(".journal-page p");
-    cardBackText.textContent = journalEntry;
+    // Première ligne = titre du journal, le reste = contenu
+    const [title, ...rest] = journalEntry.split("\n");
+    journalTitle.textContent = title;
+    journalContent.textContent = rest.join("\n");
 
     setTimeout(() => {
       codeCard.classList.add("flipped");
-    }, 500);
+      setTimeout(() => document.getElementById("return-btn").focus({ preventScroll: true }), 700);
+    }, 700);
   } else {
-    passwordFeedback.textContent = "Connexion refusée";
+    passwordFeedback.textContent = "Accès refusé";
     passwordFeedback.classList.add("error");
+    codeCard.classList.remove("shake");
+    void codeCard.offsetWidth;
+    codeCard.classList.add("shake");
     submitBtn.classList.add("shake");
     setTimeout(() => submitBtn.classList.remove("shake"), 500);
-
     setTimeout(() => {
       passwordFeedback.textContent = "";
       passwordFeedback.classList.remove("error");
-    }, 2000);
+    }, 2200);
   }
 });
 
-passwordInput.addEventListener("keypress", (e) => {
+passwordInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") submitBtn.click();
 });
 
-const returnBtn = document.getElementById("return-btn");
-returnBtn.addEventListener("click", () => {
+document.getElementById("return-btn").addEventListener("click", () => {
   codeCard.classList.remove("flipped");
-  validationOverlay.classList.remove("visible");
+  setTimeout(() => {
+    validationOverlay.classList.remove("visible");
+    passwordInput.value = "";
+  }, 500);
 });
-
-// -------------------- MENU BURGER --------------------
-const burger = document.getElementById("burger");
-const navLinks = document.getElementById("nav-links");
-burger.addEventListener("click", () => navLinks.classList.toggle("active"));

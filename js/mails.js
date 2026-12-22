@@ -10,7 +10,7 @@ const mails = {
       sender: "Admin",
       date: "03/09/2025, 14:00",
       subject: "Mise à jour sur Fallen",
-      body: "Agent Selina, Vous trouverez sur votre bureau plusieurs onglets utilisables.<br><br> - L'onglet 'Rapports' Vous donneras accès à l'avancée de l'enquête.<br><br> - L'onglet 'Boite mail' vous donnera certaines informations importantes pour votre enquête.<br><br> - L'onglet 'Photos' contient des images liées à l'enquête que vous devrait glisser/déposer dans l'onglet 'Analyse' afin de procéder aux retouches.<br><br> - L'onglet 'Orphelinat' est un fichier sécurisé que vous devez réussir à ouvrir en trouvant le bon mot de passe.<br><br> - L'onglet 'corbeille' contient peut-être des choses intéressantes. Ou pas.<br><br> - L'onglet 'Chat sécurisé' sera votre point de départ idéal pour débuter votre immersion. Il simulera un échange dans lequel vous aurez seulement besoin de cliquer sur 'Répondre' lorsque votre interlocuteur aura répondu.<br><br> - L'onglet 'Carte de la ville' vous aidera à mieux situer l'enquête et vous donnera probablement quelques pistes.<br><br> - l'onglet 'Terminal' sera votre meilleur ami pour résoudre l'enquête. Il vous permettra de naviguer dans les fichiers afin de récolter de précieux indices.<br><br> - L'onglet 'Notes' contient un bloc note ordinaire afin de faciliter votre immersion et de pouvoir écrire vos notes tout au long de votre enquête.<br><br> - Les onglets 'Morpion' et 'Snake' Sont simplement là pour vous divertir un peu lors de vos pauses.<br><br> - l'onglet calculatrice vous aidera à... réviser vos multiplications?<br><br> - L'onglet 'Analyse' vous permettra de retoucher les images importées directement depuis l'onglet 'Photos'.<br><br> - L'onglet 'Eteindre' vous déconnectera directement de la session. Attention, si vous cliquez dessus, vous perdrez votre progression! ",
+      body: "Agent Selina, Vous trouverez sur votre bureau plusieurs onglets utilisables.<br><br> - L'onglet 'Rapports' Vous donneras accès à l'avancée de l'enquête.<br><br> - L'onglet 'Boite mail' vous donnera certaines informations importantes pour votre enquête.<br><br> - L'onglet 'Photos' contient des images liées à l'enquête que vous devrait glisser/déposer dans l'onglet 'Analyse' afin de procéder aux retouches.<br><br> - L'onglet 'Orphelinat' est un fichier sécurisé que vous devez réussir à ouvrir en trouvant le bon mot de passe.<br><br> - L'onglet 'corbeille' contient peut-être des choses intéressantes. Ou pas.<br><br> - L'onglet 'Chat sécurisé' sera votre point de départ idéal pour débuter votre immersion. Il simulera un échange dans lequel vous aurez seulement besoin de cliquer sur 'Répondre' lorsque votre interlocuteur aura répondu.<br><br> - L'onglet 'Carte de la ville' vous aidera à mieux situer l'enquête et vous donnera probablement quelques pistes.<br><br> - l'onglet 'Terminal' sera votre meilleur ami pour résoudre l'enquête. Il vous permettra de naviguer dans les fichiers afin de récolter de précieux indices.<br><br> - L'onglet 'Notes' contient un bloc note ordinaire afin de faciliter votre immersion et de pouvoir écrire vos notes tout au long de votre enquête.<br><br> - Les onglets 'Morpion' et 'Snake' Sont simplement là pour vous divertir un peu lors de vos pauses.<br><br> - l'onglet calculatrice vous aidera à... réviser vos multiplications?<br><br> - L'onglet 'Analyse' vous permettra de retoucher les images importées directement depuis l'onglet 'Photos'.<br><br> - L'onglet 'Eteindre' vous déconnectera directement de la session. Pas d'inquiétude : votre progression est sauvegardée sur ce poste.",
       reply:
         "Merci pour les informations. Je me familiarise avec l'interface et je débute l'enquête.",
       replied: false,
@@ -121,6 +121,48 @@ const mails = {
   },
 };
 
+// ------------------ Sauvegarde (localStorage) ------------------
+// On ne sauvegarde que l'état (lu, répondu, supprimé, réponses envoyées) :
+// le contenu des mails reste celui de ce fichier.
+const MAIL_KEY = "mails";
+const initialMailIds = Object.fromEntries(Object.entries(mails).map(([f, o]) => [f, Object.keys(o)]));
+function saveMails() {
+  if (!window.OSStore) return;
+  const st = { flags: {}, removed: [], sent: [] };
+  Object.entries(initialMailIds).forEach(([folder, ids]) =>
+    ids.forEach((id) => {
+      const m = mails[folder] && mails[folder][id];
+      if (!m) st.removed.push(folder + "/" + id);
+      else st.flags[folder + "/" + id] = { read: !!m.read, replied: !!m.replied, ignored: !!m.ignored };
+    })
+  );
+  Object.values(mails.sent || {}).forEach((m) => m._added && st.sent.push(m));
+  window.OSStore.set(MAIL_KEY, st);
+}
+(function restoreMails() {
+  const st = window.OSStore && window.OSStore.get(MAIL_KEY, null);
+  if (!st) return;
+  Object.entries(st.flags || {}).forEach(([key, fl]) => {
+    const [folder, id] = key.split("/");
+    const m = mails[folder] && mails[folder][id];
+    if (!m) return;
+    m.read = fl.read;
+    m.replied = fl.replied;
+    if (fl.ignored && !m.ignored) {
+      m.ignored = true;
+      m.body = (m.body || "") + "<br><em>— Ignoré par l'utilisateur</em>";
+    }
+  });
+  (st.removed || []).forEach((key) => {
+    const [folder, id] = key.split("/");
+    if (mails[folder]) delete mails[folder][id];
+  });
+  (st.sent || []).forEach((m) => {
+    mails.sent = mails.sent || {};
+    mails.sent[Object.keys(mails.sent).length + 1] = m;
+  });
+})();
+
 // ------------------ DOM refs ------------------
 const mailListDiv = document.getElementById("mail-list");
 const mailContentDiv = document.getElementById("mail-view");
@@ -186,7 +228,9 @@ const displayMailContent = (mail, id, folder) => {
     content += `<button class="reply-button">Répondre</button>`;
   }
 
-  mailContentDiv.innerHTML = content;
+  mailContentDiv.innerHTML = `<button type="button" class="mail-back" aria-label="Retour à la liste">&larr; Boîte de réception</button>` + content;
+  mailContentDiv.closest(".mails-content")?.classList.add("is-reading");
+  mailContentDiv.scrollTop = 0;
 
   // Bouton réponse
   if (folder === "inbox" && mail.reply && !mail.replied) {
@@ -205,7 +249,9 @@ const displayMailContent = (mail, id, folder) => {
           subject: `RE: ${mail.subject}`,
           body: mail.reply,
           read: true,
+          _added: true,
         };
+        saveMails();
         replyButton.remove();
       });
     }
@@ -226,10 +272,12 @@ const displayMailContent = (mail, id, folder) => {
 // ------------------ Display mail list ------------------
 const displayMails = (folder) => {
   mailListDiv.innerHTML = "";
-  mailContentDiv.innerHTML = "";
+  // Remet le message d'accueil du HTML (avant : panneau de lecture vide)
+  mailContentDiv.innerHTML = "<h3>Sélectionnez un mail pour l’ouvrir</h3>";
+  mailContentDiv.closest(".mails-content")?.classList.remove("is-reading");
   const currentMails = mails[folder] || {};
   unreadMails = Object.values(currentMails).filter((mail) => !mail.read).length;
-  for (let id in currentMails) {
+  for (let id of mailOrder(currentMails)) {
     const mail = currentMails[id];
     const mailDiv = document.createElement("div");
     mailDiv.classList.add("mail-item");
@@ -254,6 +302,11 @@ mailSidebar.addEventListener("click", (e) => {
   }
 });
 
+// Retour à la liste (mobile)
+mailContentDiv.addEventListener("click", (e) => {
+  if (e.target.closest(".mail-back")) mailContentDiv.closest(".mails-content")?.classList.remove("is-reading");
+});
+
 // ------------------ Mail click ------------------
 mailListDiv.addEventListener("click", (e) => {
   const item = e.target.closest(".mail-item");
@@ -268,6 +321,7 @@ mailListDiv.addEventListener("click", (e) => {
       item.classList.remove("unread");
       unreadMails--;
       updateMailNotification();
+      saveMails();
     }
   }
 });
@@ -286,6 +340,7 @@ function ensureAudio() {
   return audioCtx;
 }
 function playBeep(freq = 880, dur = 0.08, type = "sine", gain = 0.06) {
+  if (window.OS?.muted?.()) return;
   const ctx = ensureAudio();
   if (!ctx) return;
   const o = ctx.createOscillator();
@@ -366,7 +421,7 @@ function buildAdvancedAntivirusUI() {
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M12 2L3 5v6c0 5 3.8 9.8 9 11 5.2-1.2 9-6 9-11V5l-9-3z" fill="#01320f"/><path d="M9 12l2 2 4-4" stroke="#eaffea" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
     <div style="line-height:1;">
-      <div style="font-weight:800;color:#eaffea;">Windows Defender — Analyse approfondie</div>
+      <div style="font-weight:800;color:#eaffea;">GPD Sentinel — Analyse approfondie</div>
       <div style="font-size:0.85rem;color:#bfffc1;">Inspection en cours — simulation réaliste</div>
     </div>
   </div>
@@ -585,7 +640,9 @@ async function runFullScan(href, folder, mailId) {
           (mails[folder][mailId].body || "") +
           "<br><em>— Ignoré par l'utilisateur</em>";
         mails[folder][mailId].read = true;
+        mails[folder][mailId].ignored = true;
       }
+      saveMails();
       antivirusPopup.classList.add("hidden");
       antivirusPopup.setAttribute("aria-hidden", "true");
       try {
@@ -621,3 +678,59 @@ if (launchAntivirusBtn) {
 
 // -- show inbox by default --
 displayMails("inbox");
+
+
+// ------------------ Mails reçus en cours de partie (enquête) ------------------
+// Les plus récents d'abord, avant les mails d'origine
+function mailOrder(box) {
+  const ids = Object.keys(box);
+  const extra = ids.filter((id) => box[id]._extra).sort((a, b) => box[b]._t - box[a]._t);
+  return [...extra, ...ids.filter((id) => !box[id]._extra)];
+}
+(function () {
+  const EXTRA = "mailsExtra";
+  const persist = () =>
+    window.OSStore?.set(
+      EXTRA,
+      Object.entries(mails.inbox)
+        .filter(([, m]) => m._extra)
+        .map(([id, m]) => ({ id, ...m }))
+    );
+  (window.OSStore?.get(EXTRA, []) || []).forEach((m) => (mails.inbox[m.id] = m));
+  const base = saveMails;
+  saveMails = function () {
+    base();
+    persist();
+  };
+  unreadMails = Object.values(mails.inbox).filter((m) => !m.read).length;
+  updateMailNotification();
+  window.OSMail = {
+    push(id, m) {
+      if (mails.inbox[id]) return false;
+      const now = new Date();
+      mails.inbox[id] = {
+        sender: m.sender,
+        subject: m.subject,
+        body: m.body,
+        date: now.toLocaleDateString("fr-FR") + ", " + now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }),
+        read: false,
+        _extra: true,
+        _t: now.getTime(),
+      };
+      persist();
+      const win = document.getElementById("mails-window");
+      const reading = mailContentDiv.closest(".mails-content")?.classList.contains("is-reading");
+      if (currentFolder === "inbox" && (!win || win.classList.contains("hidden") || !reading)) displayMails("inbox");
+      else {
+        unreadMails = Object.values(mails.inbox).filter((x) => !x.read).length;
+        updateMailNotification();
+      }
+      try {
+        playBeep(660, 0.09);
+        setTimeout(() => playBeep(880, 0.09), 120);
+      } catch (_) {}
+      window.OS?.toast?.("Nouveau mail · " + m.sender, m.subject, "mail", () => window.OS.open("mails"));
+      return true;
+    },
+  };
+})();

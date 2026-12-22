@@ -21,7 +21,7 @@ Votre mission, Agent SELINA, est de parcourir les répertoires et d’explorer l
 Cette immersion est conçue pour être instructive et captivante : elle ne divulgue pas l’histoire principale, mais vous offre un aperçu concret de votre environnement de travail simulé.<br><br>
 
 Instructions de base :<br>
-- Tapez "ls" pour lister les fichiers et dossiers du répertoire courant.<br>
+- Tapez "ls" pour lister les fichiers et dossiers du répertoire courant ("ls -a" affiche aussi les fichiers masqués).<br>
 - Tapez "cd <nom_du_dossier>" pour changer de répertoire.<br>
 - Tapez "cd .." pour revenir au dossier précédent.<br>
 - Utilisez "decrypt + "nom_du_fichier" pour ouvrir un fichier crypté et en découvrir le contenu.<br>
@@ -31,7 +31,7 @@ Instructions de base :<br>
 - Utilisez "TAB" pour compléter automatiquement les noms de fichiers et gagner du temps.<br>
 - Vous pouvez à tout moment réduire la fenêtre dans la barre des tâches ou bien la fermer sans perdre votre progression.<br>
 - Vous pouvez également réduire ou augmenter la taille de la fenêtre afin d'en ouvrir plusieures en simultanées.<br>
-- Attention cependant, si vous actualisez la page vous devrez recommencer car ce site ne contient pas de base de données réelles.<br>
+- Votre progression est sauvegardée sur cet appareil : vous pouvez actualiser la page ou revenir plus tard.<br>
 - Explorez attentivement les fichiers et dossiers : chaque indice compte pour votre réussite.<br><br>
 
 Astuces de navigation :<br> 
@@ -468,6 +468,10 @@ Strictement confidentiel – Diffusion limitée aux unités d’enquête et auto
   },
 };
 
+// Dossiers ajoutés par l'enquête (js/enquete-data.js) · les noms en « . » sont masqués (ls -a)
+if (window.ENQ_DATA && window.ENQ_DATA.terminal) Object.assign(filesystem, window.ENQ_DATA.terminal);
+window.TERMINAL_FS = filesystem;
+
 let currentPath = [];
 
 function getCurrentDir() {
@@ -542,14 +546,17 @@ terminalInput.addEventListener("keydown", (event) => {
 
     const lowerCmd = cmd.toLowerCase();
     const lowerArgs = args.map((arg) => arg.toLowerCase());
-    const firstArg = lowerArgs[0];
+    // "" par défaut : "cd" ou "decrypt" tapés sans argument faisaient planter le script
+    const firstArg = lowerArgs[0] || "";
 
     if (!currentDir) {
       terminalOutput.innerHTML += `<p>ERREUR : Le chemin spécifié est introuvable.</p>`;
     } else if (lowerCmd === "ls") {
       terminalOutput.innerHTML += `<p style="color: #72ff54;">[SYSTEM] Command accepted: ls</p>`;
+      const showHidden = lowerArgs.includes("-a");
       let listHtml = "<p>> Contenu du répertoire :</p>";
       for (const name in currentDir) {
+        if (name.startsWith(".") && !showHidden) continue;
         const item = currentDir[name];
         if (item.type === "dir") {
           listHtml += `<p style="color: #4da6ff;">> DIR : ${name}</p>`;
@@ -588,7 +595,11 @@ terminalInput.addEventListener("keydown", (event) => {
       if (match && currentDir[match].type === "file") {
         terminalOutput.innerHTML += `<p style="color: #ffff54;">[DECRYPTING] ${match}... Please wait...</p>`;
         setTimeout(() => {
-          terminalOutput.innerHTML += currentDir[match].content;
+          const M = window.ENQ_DATA && window.ENQ_DATA.manifest;
+          terminalOutput.innerHTML += currentDir[match].cipher && M
+            ? `<p>> FICHIER ${match} · chiffré (Vigenère)</p><p style="color:#9aa">${M.plain.map((l) => vigenere(l, M.key, 1)).join("<br>")}</p><p style="color:#ffff54">> Ce fichier exige une clé : decode ${match} [clé]</p>`
+            : currentDir[match].content;
+          document.dispatchEvent(new CustomEvent("term:decrypt", { detail: { file: match } }));
           terminalOutput.scrollTop = terminalOutput.scrollHeight;
         }, 1000); // Délai de 1 seconde
       } else if (match && currentDir[match].type === "dir") {
@@ -596,13 +607,34 @@ terminalInput.addEventListener("keydown", (event) => {
       } else {
         terminalOutput.innerHTML += `<p>ERREUR : Fichier '${firstArg}' introuvable ou non décryptable.</p>`;
       }
+    } else if (lowerCmd === "decode") {
+      const M = window.ENQ_DATA && window.ENQ_DATA.manifest;
+      const match = Object.keys(currentDir).find((name) => name.toLowerCase() === firstArg);
+      const key = (args[1] || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z]/g, "");
+      if (!match || !currentDir[match].cipher || !M) {
+        terminalOutput.innerHTML += `<p>ERREUR : aucun fichier chiffré nommé '${firstArg}' dans ce répertoire.</p>`;
+      } else if (!key) {
+        terminalOutput.innerHTML += `<p>ERREUR : clé manquante. Usage : decode [fichier] [clé]</p>`;
+      } else {
+        terminalOutput.innerHTML += `<p style="color: #ffff54;">[DECODE] ${match} · algorithme : Vigenère · clé : ${"*".repeat(key.length)}</p>`;
+        const out = M.plain.map((l) => vigenere(vigenere(l, M.key, 1), key, -1));
+        const ok = key === M.key;
+        setTimeout(() => {
+          terminalOutput.innerHTML += `<p style="color:${ok ? "#e6e6e6" : "#ff8a8a"}">${out.join("<br>")}</p>`;
+          if (!ok) terminalOutput.innerHTML += `<p style="color:#ff8a8a">[DECODE] Résultat incohérent : mauvaise clé ?</p>`;
+          document.dispatchEvent(new CustomEvent("term:decode", { detail: { file: match, ok } }));
+          terminalOutput.scrollTop = terminalOutput.scrollHeight;
+        }, 900);
+      }
     } else if (lowerCmd === "help") {
       terminalOutput.innerHTML += `
                 <p>> Commandes disponibles :</p>
                 <p>> - ls : Lister les fichiers et dossiers du répertoire courant.</p>
+                <p>> - ls -a : Lister aussi les fichiers et dossiers masqués.</p>
                 <p>> - cd [nom_du_dossier] : Changer de répertoire.</p>
                 <p>> - cd .. : Remonter au répertoire parent.</p>
                 <p>> - decrypt [nom_de_fichier] : Décrypter un fichier spécifique.</p>
+                <p>> - decode [fichier] [clé] : Déchiffrer un fichier .enc avec sa clé.</p>
                 <p>> - history : Afficher l'historique des commandes.</p>
                 <p>> - clear : Effacer l'historique du terminal.</p>
             `;
@@ -635,5 +667,15 @@ if (sendBtn) {
       key: "Enter",
     });
     document.getElementById("terminal-input").dispatchEvent(event);
+  });
+}
+
+
+// Chiffre de Vigenère (lettres A-Z uniquement, le reste est conservé)
+function vigenere(text, key, dir) {
+  let j = 0;
+  return text.replace(/[A-Z]/g, (c) => {
+    const k = key.charCodeAt(j++ % key.length) - 65;
+    return String.fromCharCode(((c.charCodeAt(0) - 65 + dir * k + 26 * 2) % 26) + 65);
   });
 }

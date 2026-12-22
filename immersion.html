@@ -2,100 +2,251 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Immersion - Quiz Fallen</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Immersion — La traque · Chimère</title>
+    <meta name="description" content="Échapperez-vous à Fallen ? Répondez aux questions, ouvrez le dossier confidentiel et accédez à la session d’Aaron Sélina." />
+    <meta name="theme-color" content="#070606" />
+    <link rel="icon" href="assets/web/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Special+Elite&display=swap"
+    />
+    <link rel="stylesheet" href="./css/base.css" />
     <link rel="stylesheet" href="./css/style-immersion.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
   </head>
-  <body>
-    <nav>
-      <div class="burger" id="burger">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-      <ul id="nav-links">
-        <li><a href="auteur.html">Auteur</a></li>
-        <li><a href="livre.html">Le Livre</a></li>
-        <li><a href="personnages.html">Personnages</a></li>
-        <li><a href="immersion.html">Immersion</a></li>
-        <li><a href="index.html" id="replay-door">Accueil</a></li>
-      </ul>
-    </nav>
+  <body class="page-immersion">
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <div class="page-curtain is-covering" aria-hidden="true"></div>
 
-    <main class="quiz-container">
-      <h1 class="quiz-title">Es-tu prêt à échapper à Fallen ?</h1>
-      <p class="quiz-instructions">
-        Réponds correctement aux questions pour échapper à Fallen. Moins de 15
-        bonnes réponses, et il te rattrape...
-      </p>
-      <div class="question-box">
-        <h2 id="question"></h2>
-        <div id="answers"></div>
-        <p id="feedback" class="hidden"></p>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Chimère, retour à l'accueil">
+          <img src="assets/web/logo-c.webp" alt="" width="38" height="38" />
+          <span class="brand__text"><span class="brand__name">CHIMÈRE</span><span class="brand__sub">Un roman de Nexx</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Navigation principale">
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="livre.html">Le Livre</a></li>
+            <li><a href="chimere.html">L'univers</a></li>
+            <li><a href="personnages.html">Personnages</a></li>
+            <li><a href="auteur.html">Auteur</a></li>
+            <li class="nav-cta"><a href="immersion.html" aria-current="page"><span class="pulse-dot" aria-hidden="true"></span>Immersion</a></li>
+          </ul>
+        </nav>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu">
+          <span class="nav-toggle__lines" aria-hidden="true"></span>
+        </button>
       </div>
-      <div id="final-result" class="hidden"></div>
-    </main>
+    </header>
 
-    <div class="redirect-button-wrapper">
-      <a href="archive.html">
-        <button id="session-aaron-btn">Accéder à la session d'Aaron</button>
-      </a>
+    <div class="mobile-menu" id="mobile-menu">
+      <nav aria-label="Navigation mobile">
+        <ol>
+          <li style="--i: 0"><a href="index.html">Accueil</a></li>
+          <li style="--i: 1"><a href="livre.html">Le Livre</a></li>
+          <li style="--i: 2"><a href="chimere.html">L'univers</a></li>
+          <li style="--i: 3"><a href="personnages.html">Personnages</a></li>
+          <li style="--i: 4"><a href="auteur.html">Auteur</a></li>
+          <li style="--i: 5"><a href="profilage.html">Profilage</a></li>
+          <li style="--i: 6"><a href="immersion.html" aria-current="page">Immersion</a></li>
+        </ol>
+      </nav>
+      <p class="mobile-menu__foot">« Tuer, tu hais, tu es. »</p>
     </div>
 
-    <div class="separator"></div>
-    <section class="code-card-wrapper">
-      <div class="code-card">
-        <div class="card-face card-front">
-          <div class="police-report-header">
-            <h3>Rapport d'enquête | Affaire "Chimere"</h3>
-            <p class="report-id">Réf: Dossier #34-738 | Confidentiel</p>
-          </div>
-          <p class="police-report-text">
-            Objet : Surveillance et suivi des individus impliqués dans les
-            incidents de Golza. Le suspect principal a été observé à plusieurs
-            reprises dans des zones périphériques de la ville, notamment près
-            des anciens entrepôts abandonnés. Les témoins rapportent des
-            comportements erratiques et un intérêt marqué pour les événements
-            traumatisants survenus dans le passé. Selon les dossiers précédents,
-            certains individus montrent des signes de fixation sur des figures
-            clés du réseau criminel local, ce qui pourrait indiquer une volonté
-            de régler des comptes personnels. Note d’investigation : pour
-            accéder aux notes plus intimes de ce dossier, identifier
-            correctement l’individu concerné reste essentiel. Les indices
-            rassemblés suggèrent que la clef de déverrouillage pourrait être
-            associée directement à l’identité connue des protagonistes.
-          </p>
-          <div class="password-input-area">
-            <input
-              type="text"
-              id="password-input"
-              placeholder="Entrez le mot de passe"
-            />
-            <button id="submit-btn">VALIDER</button>
-            <p id="password-feedback" class="feedback-text"></p>
-          </div>
-          <div class="validation-overlay">
-            <p id="validation-text"></p>
-          </div>
-        </div>
+    <main id="contenu" tabindex="-1">
+      <!-- ============ LA TRAQUE ============ -->
+      <section class="hunt page-top" aria-labelledby="hunt-title">
+        <div class="hunt__bg" aria-hidden="true"></div>
+        <div class="container hunt__inner">
+          <header class="section-head section-head--center" data-reveal>
+            <p class="overline">Immersion · Épreuve I</p>
+            <h1 class="title-lg" id="hunt-title">Es-tu prêt à échapper à <em>Fallen</em> ?</h1>
+            <p class="lead hunt__lead">
+              Réponds correctement pour garder ton avance. Chaque erreur le rapproche. Moins de
+              <strong>15 points</strong> à l’arrivée… et il te rattrape.
+            </p>
+          </header>
 
-        <div class="card-face card-back">
-          <div class="journal-page">
-            <h3 id="journal-title"></h3>
-            <p id="journal-content"></p>
+          <div class="quiz" id="quiz" data-reveal>
+            <!-- Poursuite -->
+            <div class="chase" aria-hidden="true">
+              <div class="chase__track">
+                <span class="chase__fallen" id="chase-fallen" title="Fallen"></span>
+                <span class="chase__gap" id="chase-gap"></span>
+                <span class="chase__you" id="chase-you"></span>
+              </div>
+              <div class="chase__legend">
+                <span>Fallen</span>
+                <span id="chase-label">Il est loin… pour l’instant</span>
+                <span>Toi</span>
+              </div>
+            </div>
+
+            <div class="quiz__meta">
+              <p class="quiz__step" id="quiz-step">Question 01 / 20</p>
+              <p class="quiz__score">Score <span id="quiz-score">0</span></p>
+            </div>
+            <div class="quiz__progress" aria-hidden="true"><span id="quiz-bar"></span></div>
+
+            <div class="question-box" aria-live="polite">
+              <h2 id="question"></h2>
+              <div id="answers" role="group" aria-label="Réponses possibles"></div>
+              <p id="feedback" class="hidden" role="status"></p>
+            </div>
+
+            <div id="final-result" class="hidden" role="status"></div>
           </div>
-          <button id="return-btn">Retourner</button>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <!-- ============ SESSION D'AARON ============ -->
+      <section class="session" aria-labelledby="session-title">
+        <div class="container session__inner" data-reveal>
+          <div class="session__screen" aria-hidden="true">
+            <img src="assets/web/ordinateur.webp" alt="" width="1536" height="1024" loading="lazy" />
+            <span class="session__scan"></span>
+            <span class="session__lock">
+              <svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="1.5" /><path d="M8 10.5V7.5a4 4 0 018 0v3" /></svg>
+            </span>
+          </div>
+          <div class="session__copy">
+            <p class="overline">Épreuve II · Accès restreint</p>
+            <h2 class="title-md" id="session-title">La session d’<em>Aaron Sélina</em></h2>
+            <p>
+              L’ordinateur du chef de l’unité spéciale est resté allumé au commissariat de Golza.
+              Mails, rapports, messagerie chiffrée, corbeille… Le réseau, lui, a sauté : à vous de le rétablir.
+            </p>
+            <p class="session__cred">
+              <span class="session__cred-l">Mot de passe de la session</span>
+              <kbd>azerty</kbd>
+              <span class="session__cred-n">Aaron ne l’a jamais changé. Votre progression est ensuite sauvegardée sur cet appareil.</span>
+            </p>
+            <a class="btn btn--blood" href="archive.html" id="session-aaron-btn">
+              <span>Accéder à la session d’Aaron</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ DOSSIER CONFIDENTIEL ============ -->
+      <section class="section casefile" aria-labelledby="casefile-title">
+        <div class="container">
+          <header class="section-head section-head--center" data-reveal>
+            <p class="overline">Épreuve III · Pièce scellée</p>
+            <h2 class="title-lg" id="casefile-title">Le <em>dossier</em> 34-738</h2>
+          </header>
+
+          <div class="code-card-wrapper" data-reveal>
+            <div class="code-card">
+              <div class="card-face card-front">
+                <span class="paper-clip" aria-hidden="true"></span>
+                <span class="stamp stamp--confidential" aria-hidden="true">Confidentiel</span>
+                <div class="police-report-header">
+                  <p class="report-org">Police de Golza · Unité spéciale</p>
+                  <h3>Rapport d’enquête — Affaire « Chimère »</h3>
+                  <p class="report-id">Réf. : Dossier #34-738 · Classification : confidentiel</p>
+                </div>
+                <p class="police-report-text">
+                  <strong>Objet :</strong> surveillance et suivi des individus impliqués dans les incidents
+                  de Golza. Le suspect principal a été observé à plusieurs reprises dans des zones
+                  périphériques de la ville, notamment près des anciens entrepôts abandonnés. Les témoins
+                  rapportent des comportements erratiques et un intérêt marqué pour les événements
+                  traumatisants survenus dans le passé.
+                </p>
+                <p class="police-report-text">
+                  Selon les dossiers précédents, certains individus montrent des signes de fixation sur des
+                  figures clés du réseau criminel local, ce qui pourrait indiquer une volonté de régler des
+                  comptes personnels.
+                </p>
+                <p class="police-report-text police-report-note">
+                  <strong>Note d’investigation :</strong> pour accéder aux notes plus intimes de ce dossier,
+                  identifier correctement l’individu concerné reste essentiel. Les indices rassemblés
+                  suggèrent que la clef de déverrouillage pourrait être associée directement à l’identité
+                  connue des protagonistes.
+                </p>
+                <div class="password-input-area">
+                  <label class="visually-hidden" for="password-input">Mot de passe du dossier</label>
+                  <input
+                    type="text"
+                    id="password-input"
+                    placeholder="Mot de passe"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                  />
+                  <button id="submit-btn" type="button">Valider</button>
+                  <p id="password-feedback" class="feedback-text" role="status"></p>
+                </div>
+                <div class="validation-overlay">
+                  <p id="validation-text"></p>
+                </div>
+              </div>
+              <div class="card-face card-back">
+                <div class="journal-page">
+                  <h3 id="journal-title">Journal</h3>
+                  <p id="journal-content"></p>
+                </div>
+                <button id="return-btn" type="button">Refermer le journal</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PROFILAGE ============ -->
+      <section class="next-test" aria-label="Épreuve suivante">
+        <a class="container next-test__link" href="profilage.html" data-reveal>
+          <span class="overline">Épreuve IV</span>
+          <span class="next-test__title">Quel profil se cache en toi ?</span>
+          <span class="link-arrow">Passer le profilage</span>
+        </a>
+      </section>
+    </main>
 
     <footer class="site-footer">
-      <div class="footer-content">
-        <p>&copy; 2025 Chimère. Tous droits réservés.</p>
-        <p>Créé avec <span class="blood-heart">❤️</span> dans les ténèbres.</p>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html" aria-label="Chimère, retour à l'accueil">
+              <img src="assets/web/logo-c.webp" alt="" width="38" height="38" />
+              <span class="brand__text"><span class="brand__name">CHIMÈRE</span><span class="brand__sub">Un roman de Nexx</span></span>
+            </a>
+            <p>Un thriller sombre et poétique sur les abîmes de l'âme humaine.</p>
+          </div>
+          <div class="footer-col">
+            <h3>Explorer</h3>
+            <ul>
+              <li><a href="livre.html">Le Livre</a></li>
+              <li><a href="chimere.html">L'univers</a></li>
+              <li><a href="personnages.html">Personnages</a></li>
+              <li><a href="auteur.html">Auteur</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>L'enquête</h3>
+            <ul>
+              <li><a href="immersion.html">Immersion</a></li>
+              <li><a href="profilage.html">Profilage</a></li>
+              <li><a href="archive.html">Session d'Aaron</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2025 Chimère — Nexx. Tous droits réservés.</span>
+          <span>Créé dans les <span class="blood">ténèbres</span>.</span>
+        </div>
       </div>
     </footer>
 
-    <script src="./js/script-quiz.js"></script>
+    <script src="./js/site.js" defer></script>
+    <script src="./js/script-quiz.js" defer></script>
   </body>
 </html>

@@ -126,33 +126,4 @@ reports.forEach((r) => {
   `;
   reportsContent.appendChild(div);
 });
-// ----------------- ORPHELINAT -----------------
-const orphelinatIcon = document.getElementById("orphelinat-icon");
-const orphelinatWindow = document.getElementById("orphelinat-window");
-const orphelinatBtn = document.getElementById("orphelinat-btn");
-const orphelinatInput = document.getElementById("orphelinat-pass");
-const orphelinatError = document.getElementById("orphelinat-error");
-const orphelinatData = document.getElementById("orphelinat-data");
-const ORPHELINAT_PASSWORD = "golza";
-orphelinatIcon.addEventListener("click", () => {
-  orphelinatWindow.classList.remove("hidden");
-  orphelinatInput.value = "";
-  orphelinatError.textContent = "";
-  orphelinatData.classList.add("hidden");
-});
-orphelinatBtn.addEventListener("click", () => {
-  if (orphelinatInput.value === ORPHELINAT_PASSWORD) {
-    orphelinatData.classList.remove("hidden");
-    orphelinatError.textContent = "";
-  } else {
-    orphelinatError.textContent = "Mot de passe incorrect.";
-    orphelinatData.classList.add("hidden");
-  }
-});
-// --- MENU BURGER ---
-const burger = document.getElementById("burger");
-const navLinks = document.getElementById("nav-links");
-
-burger.addEventListener("click", () => {
-  navLinks.classList.toggle("active");
-});
+// Le dossier Orphelinat (coffre PVDS) est géré par js/enquete.js

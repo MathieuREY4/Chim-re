@@ -926,3 +926,54 @@ html.js [data-reveal].is-visible {
 main:focus {
   outline: none;
 }
+
+/* =====================================================================
+   TÉLÉPHONE / TABLETTE : stabilité des animations
+   Les mêmes effets, en version légère pour les GPU mobiles :
+   - le grain ne se déplace plus (il faisait « trembler » tout l'écran)
+   - l'en-tête n'utilise plus de flou d'arrière-plan (scintillement au défilement)
+   - le menu s'ouvre en fondu au lieu d'un découpage circulaire plein écran
+   ===================================================================== */
+@media (pointer: coarse), (max-width: 760px) {
+  body::before {
+    inset: 0;
+    animation: none;
+  }
+  .site-header.is-scrolled {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(7, 6, 6, 0.95);
+  }
+  .site-header {
+    transition: opacity 0.8s, background-color 0.5s;
+  }
+  .mobile-menu {
+    clip-path: none;
+    opacity: 0;
+    transform: translate3d(0, -12px, 0);
+    transition: opacity 0.4s var(--ease-out), transform 0.5s var(--ease-out), visibility 0s linear 0.5s;
+    overscroll-behavior: contain;
+    will-change: opacity, transform;
+  }
+  .mobile-menu.is-open {
+    clip-path: none;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.4s var(--ease-out), transform 0.5s var(--ease-out), visibility 0s;
+  }
+  .mobile-menu::before {
+    mix-blend-mode: normal;
+    opacity: 0.13;
+  }
+  .mobile-menu li {
+    transition: opacity 0.4s, transform 0.5s var(--ease-out);
+    transition-delay: calc(0.04s * var(--i, 0));
+  }
+  .mobile-menu.is-open li {
+    transition-delay: calc(0.12s + 0.05s * var(--i, 0));
+  }
+  html.js [data-reveal] {
+    filter: none;
+    transition: opacity 1s var(--ease-out), transform 1s var(--ease-out);
+  }
+}

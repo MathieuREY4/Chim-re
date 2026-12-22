@@ -896,11 +896,12 @@
     const panel = $("#st-panel", st);
     if (hk.step === 1) {
       panel.innerHTML = `<p>${H.adminLabel || "Les contre-mesures exigent les droits administrateur du poste. Saisissez le <strong>matricule de l’agent titulaire</strong>."}</p>
-        <form class="st-form" id="st-admin" autocomplete="off"><input placeholder="Matricule" autocapitalize="characters" spellcheck="false" aria-label="Matricule administrateur" /><button type="submit">Valider</button></form>`;
+        <form class="st-form" id="st-admin" autocomplete="off"><input placeholder="Matricule" autocapitalize="characters" spellcheck="false" aria-label="Matricule administrateur" value="${esc(hk.draft || "")}" /><button type="submit">Valider</button></form>`;
       $("#st-admin", panel).addEventListener("submit", (e) => {
         e.preventDefault();
         const v = e.currentTarget.querySelector("input").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
         if (v === H.adminCode) {
+          hk.draft = "";
           hk.step = 2;
           renderThreat();
           stMsg("Droits administrateur accordés.", "is-good");
@@ -911,6 +912,13 @@
         }
       });
       if (!OS.isMobile()) setTimeout(() => $("input", panel)?.focus(), 60);
+      // Ce qui est tapé survit à un aller-retour vers une autre fenêtre
+      $("input", panel)?.addEventListener("input", (e) => (hk.draft = e.target.value));
+      // Téléphone : quand le clavier s'ouvre, le champ remonte au-dessus de lui
+      $("input", panel)?.addEventListener("focus", (e) => {
+        if (!OS.isMobile()) return;
+        [350, 700].forEach((t) => setTimeout(() => e.target.scrollIntoView({ block: "center", behavior: "smooth" }), t));
+      });
     } else if (hk.step === 2) {
       panel.innerHTML = `<p>Terminez les processus qui n’ont rien à faire là. <small>Attention : terminer un processus du système fait perdre du temps.</small></p>
         <div class="st-table-wrap"><table class="st-table"><thead><tr><th>Processus</th><th>Éditeur</th><th>CPU</th><th>Connexion</th><th></th></tr></thead><tbody>${H.processes
@@ -1036,6 +1044,7 @@
     hk.penalty = 0;
     hk.killed = [];
     hk.step = 1;
+    hk.draft = "";
     if (n === 2) await fakeReboot(true);
     await takeover(n === 2 ? "ILS SONT ENTRÉS." : "ACCÈS DISTANT ÉTABLI.", { ms: 1400, tone: "is-red" });
     body.classList.add("is-hacked");

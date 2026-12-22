@@ -8337,6 +8337,14 @@ body.is-hacked #desktop {
   body.is-hacked .window:not(.hidden) .window-content {
     padding-bottom: 96px;
   }
+  /* Sentinelle à l'écran : elle a déjà sa barre de progression, le bandeau
+     (qui remontait au-dessus du clavier et masquait le champ du matricule) s'efface */
+  body.is-hacked:has(#sentinelle-window.is-focused:not(.hidden)) .hack-hud {
+    display: none;
+  }
+  body.is-hacked #sentinelle-window.is-focused:not(.hidden) .window-content {
+    padding-bottom: 1rem;
+  }
 }
 
 /* ---------- Sentinelle ---------- */

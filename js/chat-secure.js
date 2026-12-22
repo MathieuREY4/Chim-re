@@ -98,6 +98,10 @@ function appendTyped(html, speed) {
 
 // ---------- Sauvegarde de la progression ----------
 const CHAT_SAVE_KEY = "chat";
+// Version des dialogues des contacts (hors Fallen et service technique) :
+// à incrémenter quand on les réécrit, pour ne pas restaurer d'anciennes étapes.
+const CHAT_CONTENT_VERSION = 2;
+const CHAT_KEEP_ALWAYS = ["anonymous", "service"];
 const stripTyping = (h) => (h || "").replace(/<p class="typing-indicator"[^>]*>[\s\S]*?<\/p>/g, "");
 function commitChat(contactId) {
   const d = chatData[contactId];
@@ -113,7 +117,7 @@ function persistChat() {
   document.querySelectorAll(".chat-contact-item").forEach((el) => {
     unread[el.dataset.contactId] = parseInt(el.querySelector(".unread-count")?.textContent) || 0;
   });
-  window.OSStore.set(CHAT_SAVE_KEY, { contacts, unread });
+  window.OSStore.set(CHAT_SAVE_KEY, { contacts, unread, cv: CHAT_CONTENT_VERSION });
 }
 
 // ---------- Sélection / rendu d'un contact ----------
@@ -231,330 +235,196 @@ const chatData = {
   },
 
   // -------------------------------------------------------------------
-  // EARL : CHEMINS UNIQUES IMPLÉMENTÉS
+  // CONTACTS DE LA MESSAGERIE CHIFFRÉE (hors Fallen)
+  // Fil rouge : l'incendie de l'orphelinat Saint-Joseph, nuit du 11 au 12/11/2056.
+  // Moteur : le message d'ouverture est « initialMessage » ; chaque choix
+  // d'Aaron reçoit la réponse « reply » ; l'étape suivante propose de nouveaux
+  // choix, ou termine la conversation (end: true).
   // -------------------------------------------------------------------
+
+  // EARL : le supérieur d'Aaron, autoritaire, et qui en sait plus qu'il ne le dit
   earl: {
+    name: "EARL",
     initialMessage: null,
     currentStep: "step1",
     history: null,
     finished: false,
-    typingDelay: 800,
+    typingDelay: 900,
     conversations: {
       step1: {
         choices: [
           {
-            text: "Chef, une personne a infiltré notre réseau et nos terminaux cryptés, la sécurité est compromise, je suspecte que ce soit signé Fallen.",
-            next: "step2_r1",
-            reply:
-              "As-tu réussis à le tracer? Je préviens la DSI de mettre nos serveur en quarantaine!",
+            text: "Chef, quelqu'un s'est introduit dans la messagerie chiffrée. Il parle de l'affaire comme s'il l'avait vécue.",
+            next: "step2_intrus",
+            reply: "Tu l'as tracé ? Je préviens la DSI. Et tu n'en parles à personne d'autre, Aaron. À personne.",
           },
           {
             text: "Chef, nous avons un problème.",
-            next: "step2_r2",
+            next: "step2_nous",
             reply: "Nous ?",
           },
           {
-            text: "Bonjour Chef, avez-vous lu le rapport que j'ai déposé sur votre bureau ce matin ?",
-            next: "step2_r3",
-            reply:
-              "Bonjour Aaron, sors tout juste d'un entretien avec le procureur, je regarde ça rapidement.",
+            text: "Bonjour Chef. Le rapport des pompiers sur Saint-Joseph est sur votre bureau.",
+            next: "step2_rapport",
+            reply: "Je sors d'une heure avec le procureur. Il veut un accident. Dis-moi que tu m'apportes un accident.",
           },
         ],
       },
 
-      step2_r1: {
+      step2_intrus: {
         choices: [
           {
-            text: "Il semblerait que le hacker ait placé des fichiers cryptés dans notre base de données, je vais tenter de tirer ça au clair.",
-            next: "step3_r1_c1",
-            reply: "Bien, tenez-moi au courant de l'avancée.",
+            text: "Impossible de le tracer. Il a déposé des fichiers chiffrés sur mon poste.",
+            next: "end",
+            reply: "Alors déchiffre-les. Mais ce que tu trouves, tu me le dis à moi, et à moi seul. Pas au Commandement.",
           },
           {
-            text: "Savez-vous où est Carl? Je ne l'ai pas vu ce matin...",
-            next: "step3_r1_c2",
-            reply: "Carl est à la scientifique , il ne devrait pas tarder.",
+            text: "Il parle de « Rivières », de « Montagnes » et d'« Ancres ». Ça vous dit quelque chose ?",
+            next: "end",
+            reply: "Non. … Et ne répète pas ces mots sur cette messagerie. Elle n'est pas aussi chiffrée que tu le crois.",
           },
           {
-            text: "Quelque chose m'intrigue au sujet de l'affaire Fallen...",
-            next: "step3_r1_c3",
-            reply:
-              "Alors faisons en sorte d'élucider ce mystère rapidement, nous avons suffisament de cadavres sur les bras.",
+            text: "Où est Carl ? Je ne l'ai pas vu ce matin.",
+            next: "end",
+            reply: "À la scientifique, avec les scellés de Saint-Joseph. Il ne devrait pas tarder.",
           },
         ],
       },
 
-      step2_r2: {
+      step2_nous: {
         choices: [
           {
-            text: "J'ai reçu un message étrange, impossible de retracer l'ip. Je pense que notre sécurité est corrompue. ",
-            next: "step3_r2_c1",
-            reply: "Vous êtes en retard, Selina. Agissez vite.",
+            text: "J'ai reçu un message anonyme. Impossible de retracer l'adresse IP.",
+            next: "end",
+            reply: "Vingt ans de métier et un corbeau te fait peur ? Fais ton travail, Sélina.",
           },
           {
-            text: "Je le délègue à un subordonné, je n'ai pas le temps.",
-            next: "step3_r2_c2",
-            reply:
-              "Vous n'avez pas cette autorité ! Si vous ne le faites pas, je le ferai remonter à la direction.",
+            text: "J'ai besoin de savoir ce qu'est « Chimère ».",
+            next: "step3_chimere",
+            reply: "Tu ne t'occupes pas de Chimère. Fin du débat. Le rapport d'abord.",
           },
           {
-            text: "J'ai besoin de savoir ce qu'est 'Chimera'.",
-            next: "step3_r2_c3",
-            reply:
-              "Ne vous occupez pas de 'Chimera' ! Fin du débat. Le rapport d'abord.",
+            text: "La gérante de Saint-Joseph était soi-disant « hors de Golza ». Je n'y crois pas.",
+            next: "end",
+            reply: "Alors prouve-le. Avec des pièces, pas avec ton instinct.",
           },
         ],
       },
 
-      step2_r3: {
+      step3_chimere: {
+        choices: [
+          { text: "Bien, Chef.", next: "end", reply: "Bien." },
+          {
+            text: "Pourquoi ? Qu'est-ce que vous savez ?",
+            next: "end",
+            reply: "Dernier avertissement, Aaron. Il y a des dossiers qui brûlent ceux qui les ouvrent. Demande à cet orphelinat.",
+          },
+        ],
+      },
+
+      step2_rapport: {
         choices: [
           {
-            text: "Un témoin clé a disparu.",
-            next: "step3_r3_c1",
-            reply:
-              "L'enquête est en pause jusqu'à ce que ce rapport soit sur mon bureau. C'est l'ordre.",
+            text: "Je n'ai pas d'accident. J'ai un départ de feu dans une chapelle vide, en pleine nuit.",
+            next: "end",
+            reply: "Alors tu as intérêt à avoir des preuves solides avant ce soir. Le Commandement ne lâchera rien.",
           },
           {
-            text: "Je pense que Fallen est en ville.",
-            next: "step3_r3_c2",
-            reply:
-              "Fallen est une piste froide ! Concentrez-vous sur votre tâche. Ne me dérangez plus.",
+            text: "Je pense que Fallen est lié à cet orphelinat.",
+            next: "end",
+            reply: "Fallen est une piste froide. Concentre-toi sur l'incendie, et ne prononce pas ce nom devant le procureur.",
           },
           {
-            text: "J'ai besoin d'un accès de niveau 4.",
-            next: "step3_r3_c3",
-            reply:
-              "Votre niveau 3 est suffisant. Arrêtez de me faire perdre mon temps et envoyez ce rapport.",
+            text: "J'ai besoin d'un accès de niveau 4 aux archives.",
+            next: "end",
+            reply: "Ton niveau 3 suffit. … Et je ne veux pas savoir comment tu comptes t'en passer.",
           },
         ],
       },
 
-      step3_r1_c1: {
-        bossReply: "Parfait. Maintenant, ne me dérangez plus.",
-        end: true,
-        choices: [],
-      },
-      step3_r1_c2: {
-        bossReply: "Inacceptable. Je vous attends avant 17h. Est-ce clair ?",
-        choices: [{ text: "Oui Chef.", next: "step_end_earl", reply: "Bien." }],
-      },
-      step3_r1_c3: {
-        bossReply: "Bien. Fin de la conversation.",
-        end: true,
-        choices: [],
-      },
-
-      step3_r2_c1: {
-        bossReply: "J'espère bien. Fin de la conversation.",
-        end: true,
-        choices: [],
-      },
-      step3_r2_c2: {
-        bossReply:
-          "Si vous le faites, vous êtes virée. C'est ça ou la direction. Votre choix est fait.",
-        end: true,
-        choices: [],
-      },
-      step3_r2_c3: {
-        bossReply:
-          "Dernier avertissement : ne vous occupez pas de Chimera. C'est un ordre.",
-        end: true,
-        choices: [],
-      },
-
-      step3_r3_c1: {
-        bossReply:
-          "Je me fiche des témoins ! Envoyez le rapport et attendez mes ordres pour la suite de l'enquête.",
-        end: true,
-        choices: [],
-      },
-      step3_r3_c2: {
-        bossReply:
-          "N'inventez pas des histoires de Fallen. Retournez au bureau, Selina.",
-        end: true,
-        choices: [],
-      },
-      step3_r3_c3: {
-        bossReply:
-          "Absolument pas. Je coupe la communication. Fin de l'abus de messagerie.",
-        end: true,
-        choices: [],
-      },
-
-      step_end_earl: {
-        bossReply:
-          "Fin de la conversation. Je suis en réunion. Ne me dérangez plus sauf urgence vitale.",
-        end: true,
-        choices: [],
-      },
+      end: { end: true, choices: [] },
     },
   },
 
-  // -------------------------------------------------------------------
-  // KYLIA : CHEMINS UNIQUES IMPLÉMENTÉS
-  // -------------------------------------------------------------------
+  // KYLIA : la fille d'Aaron, nouvelle à Golza
   kylia: {
+    name: "KYLIA",
     initialMessage:
-      "> Kylia Selina :<br>> &nbsp;&nbsp;Papa, tu vas bien ? J'ai entendu le répondeur de Maman, elle avait l'air bizarre. Rappelle-moi.",
+      "> Kylia Sélina :<br>> &nbsp;&nbsp;Papa, au lycée tout le monde parle de l'incendie de l'orphelinat. C'est toi qui t'en occupes ?",
     currentStep: "step1",
     history: null,
     finished: false,
     typingDelay: 1000,
     conversations: {
       step1: {
-        bossReply:
-          "Je suis au travail, je vais bien. Qu'est-ce qui t'inquiète ? Tu es avec ta mère ?",
         choices: [
           {
-            text: "Oui, je suis avec elle.",
-            next: "step2_r1",
-            reply: "Bien. Dis-lui que je l'appelle ce soir.",
+            text: "Oui, c'est mon enquête. Ne t'inquiète pas.",
+            next: "step2_garcon",
+            reply: "Il y a un garçon dans ma classe qui a grandi là-bas. Il n'a pas dit un mot de la journée. Il fixait la fenêtre.",
           },
           {
-            text: "Non, je finis un dossier important.",
-            next: "step2_r2",
-            reply: "Très bien, je t'appelle plus tard. Concentre-toi.",
+            text: "Je ne peux pas en parler, ma puce.",
+            next: "step2_garcon",
+            reply: "Je sais, je sais. C'est juste qu'un garçon de ma classe a grandi là-bas, et il n'a pas dit un mot de la journée.",
           },
           {
-            text: "Pourquoi l'as-tu appelée si tu vas bien ?",
-            next: "step2_r3",
-            reply:
-              "Je voulais juste prendre de ses nouvelles, c'est tout. Qu'est-ce qui t'inquiète ?",
+            text: "Qui t'en a parlé ?",
+            next: "step2_abby",
+            reply: "Tout le monde ! Abby dit que c'est Fallen qui a fait ça. Elle avait l'air presque contente. Ça m'a mise mal à l'aise.",
           },
         ],
       },
 
-      step2_r1: {
-        bossReply:
-          "Elle ne m'a pas dit que tu étais rentrée. Qu'est-ce que tu entends par 'bizarre' ? Elle était juste fatiguée.",
+      step2_garcon: {
         choices: [
           {
-            text: "Rien, je me suis fait des idées.",
-            next: "step3_r1_c1",
-            reply: "C'est le stress. Tout va bien, ma puce.",
+            text: "Sois gentille avec lui. Il a sûrement perdu des amis.",
+            next: "end",
+            reply: "Justement, c'est ça le plus bizarre. Il a dit : « Il n'y avait plus personne à perdre là-bas, depuis longtemps. » Et il est parti.",
           },
           {
-            text: "Elle m'a paru stressée par l'enquête.",
-            next: "step3_r1_c2",
-            reply:
-              "Elle a beaucoup de travail. Rien de plus. Je gère l'enquête.",
+            text: "Il t'a dit quelque chose sur l'orphelinat ?",
+            next: "end",
+            reply: "Juste une phrase : « Ils ne fermaient jamais la chapelle à clé. Sauf certaines nuits. » Tu crois que ça veut dire quelque chose ?",
           },
           {
-            text: "Elle a l'air de cacher quelque chose, Papa.",
-            next: "step3_r1_c3",
-            reply: "Elle ne te cache rien. Nous allons bien, je t'assure.",
-          },
-        ],
-      },
-      step2_r2: {
-        bossReply:
-          "Je suis d'accord, c'est mieux que tu te concentres. Qu'est-ce qui te fait dire qu'elle était bizarre ?",
-        choices: [
-          {
-            text: "Rien, je me suis fait des idées.",
-            next: "step3_r2_c1",
-            reply: "C'est le stress. Tout va bien, ma puce.",
-          },
-          {
-            text: "Elle m'a paru stressée par l'enquête.",
-            next: "step3_r2_c2",
-            reply:
-              "Elle a beaucoup de travail. Rien de plus. Je gère l'enquête.",
-          },
-          {
-            text: "Elle a l'air de cacher quelque chose, Papa.",
-            next: "step3_r2_c3",
-            reply: "Elle ne te cache rien. Nous allons bien, je t'assure.",
-          },
-        ],
-      },
-      step2_r3: {
-        bossReply:
-          "Juste un appel normal. Qu'est-ce qui t'inquiète ? Elle ne t'a pas dit quelque chose de spécifique ?",
-        choices: [
-          {
-            text: "Rien, je me suis fait des idées.",
-            next: "step3_r3_c1",
-            reply: "C'est le stress. Tout va bien, ma puce.",
-          },
-          {
-            text: "Elle m'a paru stressée par l'enquête.",
-            next: "step3_r3_c2",
-            reply:
-              "Elle a beaucoup de travail. Rien de plus. Je gère l'enquête.",
-          },
-          {
-            text: "Elle a l'air de cacher quelque chose, Papa.",
-            next: "step3_r3_c3",
-            reply: "Elle ne te cache rien. Nous allons bien, je t'assure.",
+            text: "Ne parle à personne de mon travail, d'accord ?",
+            next: "end",
+            reply: "Promis. Tu rentres ce soir ? Maman a fait des lasagnes.",
           },
         ],
       },
 
-      step3_r1_c1: {
-        bossReply:
-          "Je t'appelle plus tard pour en parler quand je serai hors du bureau.",
-        end: true,
-        choices: [],
-      },
-      step3_r1_c2: {
-        bossReply:
-          "Je t'assure que tout va bien, mon amour. C'est le stress du travail. Je t'appelle plus tard pour en parler quand je serai hors du bureau.",
-        end: true,
-        choices: [],
-      },
-      step3_r1_c3: {
-        bossReply:
-          "Elle ne te cache rien. Nous allons bien, je t'assure. Je t'appelle plus tard pour en parler quand je serai hors du bureau.",
-        end: true,
-        choices: [],
-      },
-
-      step3_r2_c1: {
-        bossReply:
-          "Je t'appelle plus tard pour en parler quand je serai hors du bureau.",
-        end: true,
-        choices: [],
-      },
-      step3_r2_c2: {
-        bossReply:
-          "Je t'assure que tout va bien, mon amour. C'est le stress du travail. Je t'appelle plus tard pour en parler quand je serai hors du bureau.",
-        end: true,
-        choices: [],
-      },
-      step3_r2_c3: {
-        bossReply:
-          "Elle ne te cache rien. Nous allons bien, je t'assure. Je t'appelle plus tard pour en parler quand je serai hors du bureau.",
-        end: true,
-        choices: [],
+      step2_abby: {
+        choices: [
+          {
+            text: "Abby ne devrait pas dire ça. Fallen a tué des gens.",
+            next: "end",
+            reply: "Je lui ai dit. Elle m'a montré un dessin qu'elle a fait de lui… Il était vraiment très beau. C'est ça qui m'a fait peur.",
+          },
+          {
+            text: "Ce n'est pas Fallen. Enfin… je ne crois pas.",
+            next: "end",
+            reply: "Tu « ne crois pas » ? Papa, tu me fais peur quand tu parles comme ça.",
+          },
+          {
+            text: "Reste loin de ces histoires, s'il te plaît.",
+            next: "end",
+            reply: "Ok. Promis. Rentre tôt ce soir.",
+          },
+        ],
       },
 
-      step3_r3_c1: {
-        bossReply:
-          "Je t'appelle plus tard pour en parler quand je serai hors du bureau.",
-        end: true,
-        choices: [],
-      },
-      step3_r3_c2: {
-        bossReply:
-          "Je t'assure que tout va bien, mon amour. C'est le stress du travail. Je t'appelle plus tard pour en parler quand je serai hors du bureau.",
-        end: true,
-        choices: [],
-      },
-      step3_r3_c3: {
-        bossReply:
-          "Elle ne te cache rien. Nous allons bien, je t'assure. Je t'appelle plus tard pour en parler quand je serai hors du bureau.",
-        end: true,
-        choices: [],
-      },
+      end: { end: true, choices: [] },
     },
   },
 
-  // -------------------------------------------------------------------
-  // EMILIE : CHEMINS UNIQUES IMPLÉMENTÉS
-  // -------------------------------------------------------------------
+  // DR ÉMILIE DUBOIS : la légiste qu'on a décommandée
   emilie: {
+    name: "DR DUBOIS",
     initialMessage:
-      "> Dr. Emilie Dubois :<br>> &nbsp;&nbsp;Aaron, j'ai les premiers résultats de l'autopsie. Pouvez-vous passer dans la journée ?",
+      "> Dr Émilie Dubois :<br>> &nbsp;&nbsp;Aaron, j'ai désobéi. Je suis allée à Saint-Joseph ce matin, avant l'ouverture du périmètre. Il faut que je te montre quelque chose.",
     currentStep: "step1",
     history: null,
     finished: false,
@@ -563,305 +433,262 @@ const chatData = {
       step1: {
         choices: [
           {
-            text: "Je peux me libérer vers 15h, cela vous convient ?",
-            next: "step2_r1",
-            reply: "C'est noté de mon coté, ",
+            text: "Qu'est-ce que tu as trouvé ?",
+            next: "step2",
+            reply: "Dans la cave, sous la chapelle : une boîte en fer, à peine noircie. Dedans, des bracelets d'hôpital. Des bracelets d'enfants, numérotés.",
           },
           {
-            text: "Je comprends. Transférez-moi le rapport complet.",
-            next: "step_end_final_emilie",
-            reply:
-              "Rapport transféré. Fin de la communication. Restez prudent.",
+            text: "Tu n'aurais pas dû y aller seule.",
+            next: "step2",
+            reply: "Je sais. Mais personne d'autre n'y serait allé. Dans la cave, sous la chapelle, il y avait une boîte en fer. Des bracelets d'hôpital d'enfants, numérotés.",
           },
           {
-            text: "Avez-vous trouvé des traces de l'antidote ?",
-            next: "step2_r3",
-            reply:
-              "Aucune. C'est ce qui nous inquiète. Le produit est inconnu. Je mets l'équipe sur l'analyse de la composition exacte.",
+            text: "Des victimes, finalement ?",
+            next: "step2",
+            reply: "Non. Aucun corps. C'est presque pire. Dans la cave, sous la chapelle : une boîte en fer pleine de bracelets d'hôpital d'enfants, numérotés.",
           },
         ],
       },
-      step2_r1: {
-        bossReply:
-          "Je ne peux pas confirmer le lien avec Chimère pour l'instant. Que faites-vous ?",
+      step2: {
         choices: [
           {
-            text: "Je m'occupe des bases de données militaires.",
-            next: "step_end_final_emilie",
-            reply: "Faites. Nous faisons tout ce que nous pouvons ici.",
+            text: "Combien de bracelets ?",
+            next: "end",
+            reply: "Trente et un. Numérotés de 704 à 735. J'ai compté trois fois, Aaron : il en manque un. Le 735.",
           },
           {
-            text: "Il faut une contre-analyse rapide!",
-            next: "step_end_final_emilie",
-            reply:
-              "Oui, nous sommes dessus. Ne perdez pas de temps de votre côté.",
+            text: "Quels numéros ?",
+            next: "end",
+            reply: "De 704 à 735. Trente-deux numéros, trente et un bracelets. Celui qui manque, c'est le 735.",
           },
           {
-            text: "C'est Fallen. Il utilise le même poison.",
-            next: "step_end_final_emilie",
-            reply:
-              "Je ne peux pas confirmer ça. Nous vous transférons le rapport. Restez prudent.",
+            text: "Mets-les sous scellé, discrètement.",
+            next: "end",
+            reply: "C'est fait, à mon nom, pas au registre du commissariat. Trente et un bracelets, de 704 à 735. Il manque le 735, Aaron.",
           },
         ],
       },
-      step2_r3: {
-        bossReply:
-          "L'absence d'antidote connu est la clé. Que faites-vous maintenant pour identifier le poison ?",
-        choices: [
-          {
-            text: "Je m'occupe des bases de données militaires.",
-            next: "step_end_final_emilie",
-            reply: "Faites. Nous faisons tout ce que nous pouvons ici.",
-          },
-          {
-            text: "Il faut une contre-analyse rapide!",
-            next: "step_end_final_emilie",
-            reply:
-              "Oui, nous sommes dessus. Ne perdez pas de temps de votre côté.",
-          },
-          {
-            text: "C'est Fallen. Il utilise le même poison.",
-            next: "step_end_final_emilie",
-            reply:
-              "Je ne peux pas confirmer ça. Nous vous transférons le rapport. Restez prudent.",
-          },
-        ],
-      },
-      step_end_final_emilie: {
-        bossReply:
-          "Rapport transféré. Fin de la communication. Restez prudent.",
-        end: true,
-        choices: [],
-      },
+      end: { end: true, choices: [] },
     },
   },
 
-  // -------------------------------------------------------------------
-  // CATHERINE : CHEMINS UNIQUES IMPLÉMENTÉS
-  // -------------------------------------------------------------------
+  // CATHERINE MOREL : technicienne de la police scientifique
   catherine: {
-    initialMessage: null,
+    name: "CATHERINE MOREL",
+    initialMessage:
+      "> Catherine Morel :<br>> &nbsp;&nbsp;Chef Sélina ? Catherine Morel, PTS. Je trie les débris de la chapelle. Il y a un objet qui n'a rien à faire dans les scellés officiels.",
     currentStep: "step1",
     history: null,
     finished: false,
-    typingDelay: 800,
+    typingDelay: 900,
     conversations: {
       step1: {
-        bossReply:
-          "J'ai fini l'analyse des traces de poudre sur la scène de crime 2. Vous voulez que je vous l'envoie ?",
         choices: [
           {
-            text: "Envoyez-moi les données, merci.",
-            next: "step_end_1_r1",
-            reply: "Fait. Données transférées. À votre disposition.",
+            text: "Quel objet ?",
+            next: "step2",
+            reply: "Un dessin d'enfant, plié dans un missel, presque intact. Une bête avec une tête de lion, un corps de chèvre et une queue de serpent.",
           },
           {
-            text: "Avez-vous trouvé une correspondance dans la base de données ?",
-            next: "step_end_1_r2",
-            reply:
-              "Négatif, aucune correspondance connue. Je vous envoie le rapport.",
+            text: "Pourquoi « rien à faire » ?",
+            next: "step2",
+            reply: "Parce que le registre dit six scellés, et qu'on m'a demandé de ne rien y ajouter. Mais il y a ce dessin d'enfant, dans un missel : une bête à tête de lion, avec une queue de serpent.",
           },
           {
-            text: "Où a-t-elle été trouvée exactement ?",
-            next: "step_end_1_r3",
-            reply:
-              "Sur le corps de la victime, mais pas autour. L'analyse est dans le rapport que je vous envoie.",
+            text: "Vous êtes sûre que ça vient de la chapelle ?",
+            next: "step2",
+            reply: "Sous le banc du fond, côté vitrail ouest, là où le feu a pris. Un dessin d'enfant plié dans un missel : une bête à tête de lion, avec une queue de serpent.",
           },
         ],
       },
-      step_end_1_r1: {
-        bossReply: "Fin de la communication.",
-        end: true,
-        choices: [],
+      step2: {
+        choices: [
+          {
+            text: "Il y a quelque chose d'écrit ?",
+            next: "end",
+            reply: "Au dos, au crayon, d'une écriture d'enfant : « Ils nous emmènent à la maison d'été. Il n'y a jamais d'été. »",
+          },
+          {
+            text: "Gardez-le hors registre et envoyez-moi une photo.",
+            next: "end",
+            reply: "La photo est trop sombre pour l'instant. Mais il y a une phrase au dos : « Ils nous emmènent à la maison d'été. »",
+          },
+          {
+            text: "Remettez-le avec les scellés officiels.",
+            next: "end",
+            reply: "Comme vous voulez. Mais si quelqu'un veut qu'il disparaisse, il disparaîtra. Il y avait une phrase au dos : « Ils nous emmènent à la maison d'été. »",
+          },
+        ],
       },
-      step_end_1_r2: {
-        bossReply: "Fin de la communication.",
-        end: true,
-        choices: [],
-      },
-      step_end_1_r3: {
-        bossReply: "Fin de la communication.",
-        end: true,
-        choices: [],
-      },
+      end: { end: true, choices: [] },
     },
   },
 
-  // -------------------------------------------------------------------
-  // DAVID : CHEMINS UNIQUES IMPLÉMENTÉS
-  // -------------------------------------------------------------------
+  // DAVID CHEN : un indic, qui vend ce qu'il sait
   david: {
-    initialMessage: null,
+    name: "DAVID",
+    initialMessage:
+      "> David Chen :<br>> &nbsp;&nbsp;Chef. On m'a dit que c'était vous, le nouveau sur Saint-Joseph. J'ai des choses à vendre sur cet orphelinat.",
     currentStep: "step1",
     history: null,
     finished: false,
     typingDelay: 2000,
     conversations: {
       step1: {
-        bossReply:
-          "J'ai des infos sur la fuite de données interne. 500 crédits si l'info est bonne.",
         choices: [
           {
-            text: "Quelles sont les infos ?",
-            next: "step_end_1_r1",
-            reply:
-              "Je vous envoie l'historique de connexion suspecte. Envoyez le paiement.",
+            text: "Je t'écoute.",
+            next: "step2",
+            reply: "Pas gratuitement. 500 crédits, et je vous dis où allait leur fourgon, la nuit.",
           },
           {
-            text: "Pas de paiement avant la vérification.",
-            next: "step_end_1_r2",
-            reply: "C'est la règle. Payez ou pas d'info. Vous décidez.",
+            text: "Je ne paie pas les indics.",
+            next: "step2",
+            reply: "Tout le monde paie, chef. Même le Commandement. 500 crédits, et je vous dis où allait leur fourgon, la nuit.",
           },
           {
-            text: "Qui a fait la fuite ?",
-            next: "step_end_1_r3",
-            reply:
-              "Je sais qui, mais l'info vaut 500 crédits. Envoyez le paiement.",
+            text: "Qui t'a dit que j'étais sur l'affaire ?",
+            next: "step2",
+            reply: "À Golza, les nouvelles vont plus vite que vos voitures. 500 crédits, et je vous dis où allait leur fourgon, la nuit.",
           },
         ],
       },
-      step_end_1_r1: {
-        bossReply: "J'attends le paiement. Fin de la communication.",
-        end: true,
-        choices: [],
+      step2: {
+        choices: [
+          {
+            text: "D'accord. Mais si c'est faux, tu le regretteras.",
+            next: "end",
+            reply: "Toujours vers l'est, vers l'eau. Jamais par la route du Nord. Pour le reste, revenez avec le double.",
+          },
+          {
+            text: "Donne-moi un indice d'abord.",
+            next: "end",
+            reply: "Un seul, gratuit : ils ne prenaient jamais la route du Nord. Le reste, c'est 500 crédits.",
+          },
+          {
+            text: "Laisse tomber.",
+            next: "end",
+            reply: "Comme vous voulez. Mais vous reviendrez. Ils reviennent tous, quand ils commencent à compter les enfants.",
+          },
+        ],
       },
-      step_end_1_r2: {
-        bossReply: "Pas de paiement, pas de données. Fin de la communication.",
-        end: true,
-        choices: [],
-      },
-      step_end_1_r3: {
-        bossReply: "J'attends le paiement. Fin de la communication.",
-        end: true,
-        choices: [],
-      },
+      end: { end: true, choices: [] },
     },
   },
 
-  // -------------------------------------------------------------------
-  // LUCY : NOUVELLE CONVERSATION À CHOIX MULTIPLES
-  // -------------------------------------------------------------------
+  // LUCIE : l'épouse d'Aaron, infirmière libérale
   lucy: {
+    name: "LUCIE",
     initialMessage:
-      "> Lucy Selina :<br>> &nbsp;&nbsp;Aaron, j'ai trouvé une chose étrange dans ton bureau, ça concerne l'enquête. Peux-tu passer me voir ou en parler par ici ?",
+      "> Lucie Sélina :<br>> &nbsp;&nbsp;Aaron, une de mes patientes habite juste en face de Saint-Joseph. Elle m'a raconté quelque chose ce matin, pendant ses soins. Je ne sais pas si c'est important.",
     currentStep: "step1",
     history: null,
     finished: false,
     typingDelay: 1200,
     conversations: {
       step1: {
-        bossReply:
-          "C'est une photo sous ton bureau. Elle n'est pas récente. J'ai peur pour toi.",
         choices: [
           {
-            text: "De quelle photo parles-tu ?",
-            next: "step2_r1",
-            reply:
-              "Elle est avec les dossiers 'Rivières'. J'ai peur que quelqu'un soit entré.",
+            text: "Raconte-moi.",
+            next: "step2",
+            reply: "Mme Vasseur, 84 ans. Elle dit que le fourgon de l'orphelinat sort souvent la nuit, phares éteints. Depuis des années.",
           },
           {
-            text: "Ce n'est pas important. Ne touche à rien.",
-            next: "step2_r2",
-            reply: "Trop tard, je l'ai. Dis-moi ce que je dois faire.",
+            text: "Je suis débordé, ça peut attendre ce soir ?",
+            next: "step2",
+            reply: "Bien sûr. Juste une phrase, alors : elle dit que le fourgon de l'orphelinat sort la nuit, phares éteints, depuis des années.",
           },
           {
-            text: "Fais-moi un scan tout de suite.",
-            next: "step2_r3",
-            reply: "Le scanner est hors service. Peux-tu venir la chercher ?",
+            text: "Tu es en sécurité, toi ?",
+            next: "step2",
+            reply: "Oui, ne t'en fais pas. C'est elle qui m'inquiète. Elle dit que le fourgon de l'orphelinat sort la nuit, phares éteints, depuis des années. Et que personne ne l'a jamais crue.",
           },
         ],
       },
-
-      step2_r1: {
-        bossReply:
-          "Je suis inquiète, Aaron. Qui est cette personne sur la photo ?",
+      step2: {
         choices: [
           {
-            text: "C'est ma mère. Rien d'important.",
-            next: "step_end_lucy",
-            reply: "OK. Range-la. Je ne veux pas qu'Earl la voie.",
+            text: "Elle a vu qui conduisait ?",
+            next: "end",
+            reply: "Jamais le visage. Mais elle dit qu'il y avait parfois des enfants à l'arrière, en pyjama. Et qu'ils ne revenaient pas toujours.",
           },
           {
-            text: "C'est un témoin. Ne pose pas de questions.",
-            next: "step_end_lucy",
-            reply: "Compris. Je la mets dans un dossier sécurisé.",
+            text: "Note son adresse, j'enverrai quelqu'un l'entendre.",
+            next: "end",
+            reply: "Je te l'envoie. Sois doux avec elle, elle a peur. Elle m'a demandé de fermer ses volets avant de partir.",
           },
           {
-            text: "C'est 'Fallen'. Il est lié aux 'Rivières'.",
-            next: "step_end_lucy",
-            reply:
-              "Quoi ? Tu dois la détruire immédiatement ! Ne la montre à personne.",
+            text: "N'en parle à personne d'autre.",
+            next: "end",
+            reply: "D'accord. Mais Aaron… fais attention. On dirait que tout le monde, à Golza, connaît ces vieilles histoires sans jamais en parler.",
           },
         ],
       },
-
-      step2_r2: {
-        bossReply:
-          "Je l'ai prise. Que dois-je en faire ? Je ne comprends rien à l'enquête.",
-        choices: [
-          {
-            text: "C'est ma mère. Rien d'important.",
-            next: "step_end_lucy",
-            reply: "OK. Range-la. Je ne veux pas qu'Earl la voie.",
-          },
-          {
-            text: "C'est un témoin. Ne pose pas de questions.",
-            next: "step_end_lucy",
-            reply: "Compris. Je la mets dans un dossier sécurisé.",
-          },
-          {
-            text: "C'est 'Fallen'. Il est lié aux 'Rivières'.",
-            next: "step_end_lucy",
-            reply:
-              "Quoi ? Tu dois la détruire immédiatement ! Ne la montre à personne.",
-          },
-        ],
-      },
-
-      step2_r3: {
-        bossReply:
-          "Je suis au bureau A12. Viens vite avant qu'Earl ne revienne.",
-        choices: [
-          {
-            text: "J'arrive tout de suite.",
-            next: "step_end_lucy",
-            reply: "Dépêche-toi.",
-          },
-          {
-            text: "Donne-la à Marc. Je ne peux pas venir.",
-            next: "step_end_lucy",
-            reply: "Marc est en patrouille. Je la garde pour toi.",
-          },
-          {
-            text: "Détruis-la. Je ne veux pas prendre de risque.",
-            next: "step_end_lucy",
-            reply: "C'est fait. Je ne poserai plus de questions.",
-          },
-        ],
-      },
-
-      step_end_lucy: {
-        bossReply: "Fin de la conversation.",
-        end: true,
-        choices: [],
-      },
+      end: { end: true, choices: [] },
     },
   },
 
   lea: {
-    history: `<p>> Léa Dupuis :<br>> &nbsp;&nbsp;Hors ligne.</p>`,
+    history: `<p>> Léa Dupuis :<br>> &nbsp;&nbsp;[Réponse automatique] Absente jusqu'au 20/11. En cas d'urgence, contactez le standard du commissariat.</p>`,
     currentStep: "offline",
     finished: true,
     initialMessage: null,
   },
+
+  // MARC DUBOIS : l'agent en faction devant les ruines
   marc: {
-    history: `<p>> Marc Dubois :<br>> &nbsp;&nbsp;En patrouille. Ne peut pas répondre.</p>`,
-    currentStep: "offline",
-    finished: true,
-    initialMessage: null,
+    name: "MARC DUBOIS",
+    initialMessage:
+      "> Marc Dubois :<br>> &nbsp;&nbsp;Chef, ici Dubois. Je suis en faction devant les ruines de Saint-Joseph depuis minuit. Il s'est passé un truc cette nuit.",
+    currentStep: "step1",
+    history: null,
+    finished: false,
+    typingDelay: 1100,
+    conversations: {
+      step1: {
+        choices: [
+          {
+            text: "Quoi ?",
+            next: "step2",
+            reply: "Vers 3 h, je me suis éloigné de la voiture deux minutes, pas plus. Quand je suis revenu, il y avait des bougies devant la grille. Trente et une. Allumées.",
+          },
+          {
+            text: "Tu as vu quelqu'un ?",
+            next: "step2",
+            reply: "Personne. Je me suis éloigné deux minutes vers 3 h. En revenant : trente et une bougies allumées devant la grille.",
+          },
+          {
+            text: "Fais ton rapport par écrit.",
+            next: "step2",
+            reply: "Je le fais, chef. Mais je préfère vous le dire avant : vers 3 h, trente et une bougies sont apparues devant la grille. Allumées. Personne en vue.",
+          },
+        ],
+      },
+      step2: {
+        choices: [
+          {
+            text: "Pourquoi trente et une ?",
+            next: "end",
+            reply: "Aucune idée, chef. Mais elles brûlent encore. Et elles ne raccourcissent pas.",
+          },
+          {
+            text: "Prends des photos et ramasse-les.",
+            next: "end",
+            reply: "Les photos sont floues. Toutes. Et je préfère ne pas y toucher, chef, sans vouloir vous vexer.",
+          },
+          {
+            text: "Reste à ton poste, j'envoie quelqu'un.",
+            next: "end",
+            reply: "Merci. Et chef… dites-leur de faire vite. Je n'aime pas cet endroit quand le vent se lève.",
+          },
+        ],
+      },
+      end: { end: true, choices: [] },
+    },
   },
+
   sophie: {
-    history: `<p>> Sophie Blanc :<br>> &nbsp;&nbsp;En surveillance. Ne peut pas répondre.</p>`,
+    history: `<p>> Sophie Blanc :<br>> &nbsp;&nbsp;En planque sur le port. Ne peut pas répondre.</p>`,
     currentStep: "offline",
     finished: true,
     initialMessage: null,
@@ -913,6 +740,7 @@ const savedChat = window.OSStore?.get(CHAT_SAVE_KEY, null);
 if (savedChat && savedChat.contacts) {
   Object.entries(savedChat.contacts).forEach(([id, st]) => {
     if (!chatData[id]) return;
+    if (savedChat.cv !== CHAT_CONTENT_VERSION && !CHAT_KEEP_ALWAYS.includes(id)) return;
     Object.assign(chatData[id], st, { pending: false });
     chatData[id]._saved = st;
   });
@@ -1079,7 +907,8 @@ async function handleReplyChoice(contactId, userText, nextStep, contactReply) {
     statusElement.classList.add("online");
   }
 
-  const typingMessage = `<p class="typing-indicator">> ${contactId.toUpperCase()} est en train d'écrire...</p>`;
+  const contactName = data.name || contactId.toUpperCase();
+  const typingMessage = `<p class="typing-indicator">> ${contactName} est en train d'écrire...</p>`;
   if (activeContactId === contactId) chatOutput.insertAdjacentHTML("beforeend", typingMessage);
   data.history += typingMessage;
   chatOutput.scrollTop = chatOutput.scrollHeight;
@@ -1113,7 +942,7 @@ async function handleReplyChoice(contactId, userText, nextStep, contactReply) {
     }
 
     if (finalContactMessage) {
-      const replyHTML = `<p>> ${contactId.toUpperCase()}:<br>> &nbsp;&nbsp;${finalContactMessage}</p>`;
+      const replyHTML = `<p>> ${contactName} :<br>> &nbsp;&nbsp;${finalContactMessage}</p>`;
       data.history += replyHTML;
       if (isActive) {
         data.pending = true;
